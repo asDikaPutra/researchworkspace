@@ -4,11 +4,15 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa
 
 **Tahap proyek** · Perancangan produk. Repositori ini memuat rancangan dan prototipe interaktif lokal. Layanan produksi dan uji pengguna masih perlu dikerjakan.
 
-## AI Architecture · v0.1
+## AI Architecture · v0.2
+
+[Prompt Builder](docs/ai/prompt-builder.html) · [Panduan studio](ai/README.md)
+
+Unduh HTML lalu buka di peramban. Sesuaikan templat, tinjau memori aktif dan uji enam alat dengan materi sintetis. Usulan perubahan memerlukan persetujuan terpisah. Studio hanya untuk demonstrasi lokal. Batas keamanan produksi dan pekerjaan lanjutan tercantum pada bagian 11–15.
 
 [Arsitektur AI](AI_ARCHITECTURE.md) · [PDF](docs/ai-architecture.pdf) · [Simulator](docs/ai/simulator.html) · [Kode, prompt dan pengujian](ai/README.md)
 
-Unduh simulator HTML lalu buka di peramban untuk mencoba 12 skenario. Gunakan Node.js 24 dan jalankan `node --test ai/policy.test.mjs` untuk menguji kebijakan. Simulasi ini memakai data serta penilaian sintetis dan belum terhubung ke model berbayar, PostgreSQL atau editor. Dokumen memisahkan perilaku yang diuji dari kontrak dan migrasi yang masih dibutuhkan.
+Unduh simulator HTML lalu buka di peramban untuk mencoba 12 skenario. Gunakan Node.js 24 dan jalankan `node --test ai/*.test.mjs` untuk menguji kebijakan. Simulasi ini memakai data serta penilaian sintetis dan belum terhubung ke model berbayar, PostgreSQL atau editor. Dokumen memisahkan perilaku yang diuji dari kontrak dan migrasi yang masih dibutuhkan.
 
 ## Database Design & ERD · v0.1
 

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Risetku · Prompt Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fa;color:#213644;font:15px/1.52 system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #dfe7e9}
+main,header>div{max-width:1190px;margin:auto;padding:26px}
+header>div,.row,.split,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header>div,.split{justify-content:space-between}
+header>div{padding-block:16px}
+.brand{font-size:22px;color:#057253;letter-spacing:-.8px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.4px;line-height:1.25}
+h2{font-size:19px;letter-spacing:-.65px}
+h3{font-size:15px}
+p,small,.muted{color:#526675}
+main>p{margin-top:8px;max-width:76ch}
+label,legend{font-weight:680}
+label{display:grid;gap:6px}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid #cdd9df;border-radius:10px;background:white;padding:10px 12px;min-width:0}
+input,select,textarea{width:100%;font-size:14px}
+input[type=checkbox]{width:17px;height:17px;accent-color:#087656;margin:0;flex:none}
+button{font-weight:680;font-size:14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:hover:not(:disabled){background:#f0f9f6;border-color:#07815d}
+button.primary{background:#087954;color:white;border:1px solid #087954;box-shadow:0 2px 0 #035f40}
+button.primary:hover:not(:disabled){background:#055d43}
+:focus-visible{outline:3px solid #448ddb;outline-offset:2px}
+textarea{resize:vertical;min-height:99px}
+#project{width:auto}
+.grid,.cols{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.grid{margin-top:20px}
+.cols{gap:12px}
+.card{background:white;border:1px solid #dce5e9;border-radius:19px;padding:21px;box-shadow:0 2px 0 #2341;min-width:0}
+.stack{display:grid;gap:14px;min-width:0}
+.pill{font-size:12px;font-weight:750;padding:5px 10px;color:#077352;background:#dcf6e9;border-radius:24px}
+.bad{color:#893e14;background:#fff0d9}
+.bar{background:#e4f6ef;border-radius:15px;padding:14px 18px;margin-top:19px}
+.bar label{display:flex;align-items:center;gap:10px}
+#mode{width:auto}
+nav{gap:3px;border-bottom:1px solid #e4ecee;padding-bottom:12px}
+nav button{border:none;font-size:14px;padding:9px 10px}
+nav button[aria-pressed=true]{color:#086846;background:#e4f7ef}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{margin-bottom:10px}
+.tick{display:flex;align-items:center;font-size:14px;gap:9px;font-weight:550;padding:6px 0}
+code{font:13px monospace;color:#574d8b}
+pre{padding:14px;border-radius:12px;background:#f2f5f7;font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:360px;overflow:auto}
+.callout{background:#f1edff;color:#493777;padding:14px;border-radius:12px;font-size:14px}
+.notice{background:#edf6f5;padding:14px;border-radius:12px;font-size:14px;overflow-wrap:anywhere}
+.notice.bad{background:#fff1de}
+.item{border-bottom:1px solid #e3e9ec;padding:12px 0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+summary{cursor:pointer;font-weight:700}
+details>pre{margin-top:10px}
+#status{min-height:22px;font-size:14px;color:#12644d}
+#status.error{color:#aa390f}
+#outcome:empty{display:none}
+hr{height:1px;border:0;background:#e1e8eb;width:100%;margin:1px 0}
+footer{font-size:13px;margin:18px 0;color:#526675}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main,header>div{padding:16px}.card{padding:16px}}
+@media(max-width:520px){.cols{grid-template-columns:1fr;gap:3px}.bar label{display:grid}.bar label,#mode{width:100%}.card{padding:13px}nav button{font-size:13px;padding:8px}.grid{gap:14px}}
+</style>
+<header><div><div class="row"><b class="brand">Risetku</b><span class="pill">Studio AI · Lokal</span></div>
+<select aria-label="Proyek latihan" id="project"><option value="arif">Arif · Tesis S2</option><option value="rani">Rani · Skripsi S1</option></select></div></header>
+<main>
+<h1>Prompt Builder</h1>
+<p>Atur cara mentor membantu, periksa konteks yang boleh dibaca, lalu uji pemanggilan alat. Gunakan data latihan saja. Setelan disimpan di peramban ini. Unduhan JSON juga memuat arahan yang kamu tulis.</p>
+<div class="split bar"><label>Pedoman latihan <select id="mode"><option value="manual">Manual</option><option value="review" selected>Tinjauan saja</option><option value="draft">Draf berbasis sumber</option></select></label><small>Simulasi izin · Proyek produksi dimulai dalam mode manual.</small></div>
+<div class="grid">
+<div class="stack">
+<section class="card stack">
+<div class="split"><h2>Atur templat</h2><span class="pill" id="badge"></span></div>
+<label>Nama templat<input id="name" maxlength="60"></label>
+<div class="cols"><label>Tugas<select id="operation"><option value="review">Tinjau satu bagian</option><option value="draft">Usulkan draf</option></select></label>
+<label>Bahasa jawaban<select id="language"><option value="id">Indonesia</option><option value="en">Inggris</option></select></label></div>
+<label>Gaya mentor<select id="tone"><option value="socratic">Pertanyaan penuntun</option><option value="concise">Ringkas dan langsung</option><option value="formal">Formal akademik</option></select></label>
+<label>Arahan khusus<textarea id="instructions" maxlength="900" rows="4"></textarea></label>
+<small>Variabel yang didukung　<code>{{jenjang}}　{{bagian}}　{{tugas}}</code></small>
+<div class="callout"><b>Aturan terkunci</b><br>Arahan ini tidak dapat mengubah hak akses, mengaktifkan alat terlarang, atau menyetujui perubahan atas nama mahasiswa.</div>
+<fieldset><legend>Memori yang disertakan</legend><div id="memory" class="cols"></div></fieldset>
+<fieldset><legend>Bahan tugas</legend><label class="tick"><input type="checkbox" id="text">Teks bagian aktif</label><label class="tick"><input type="checkbox" id="source">Artikel A · PDF 6 / cetak 4</label></fieldset>
+<fieldset><legend>Alat yang ditawarkan kepada model</legend><div id="tools" class="cols"></div>
+<small>Pengaturan alat membatasi panggilan lanjutan. Untuk mengecualikan data dari prompt, hapus centangnya di Memori atau Bahan tugas.</small></fieldset>
+<div class="row"><button id="save" class="primary">Simpan versi baru</button><button id="export">Unduh JSON</button></div>
+<div id="status" role="status"></div>
+</section>
+<section class="card stack"><h2>Riwayat templat</h2><select aria-label="Versi templat" id="history"></select><div class="row"><button id="restore">Muat ke editor</button><button id="reset">Kembalikan contoh</button></div><small>Versi menyimpan pengaturan tanpa salinan naskah. Memuat versi lama membuat draf untuk ditinjau. Simpan ulang untuk membuat versi baru.</small></section>
+</div>
+<div class="card stack">
+<nav aria-label="Panel pemeriksaan"><button id="show-preview" aria-pressed="true">Pratinjau</button><button id="show-facts" aria-pressed="false">Memori</button><button id="show-calls" aria-pressed="false">Uji alat</button></nav>
+<div class="split"><h2 id="panelTitle">Konteks untuk AI</h2><span class="pill" id="policy"></span></div>
+<div class="notice bad" hidden id="warning"></div>
+<section id="preview" class="stack">
+<div id="payload" class="stack"><h3>Preferensi mahasiswa</h3><pre id="focus"></pre>
+<h3>Memori aktif</h3><div id="active"></div>
+<h3>Bahan yang terpilih</h3><pre id="material"></pre>
+<h3>Alat yang diizinkan</h3><div id="allowed" class="row"></div>
+<details><summary>Aturan tetap dan kontrak hasil</summary><pre id="locked"></pre></details>
+<details><summary>Lihat struktur JSON</summary><pre id="json"></pre></details></div>
+</section>
+<section id="facts" class="stack" hidden><p>Hanya nilai terkonfirmasi terbaru yang masuk konteks. Riwayat lama dan usulan ditolak tetap terlihat untuk pemeriksaan pemilik.</p><div id="log"></div>
+<h3>Tugas yang disetujui</h3><div id="tasks"></div><div class="callout">Coba proyek Arif. Di Uji alat, pilih Usulkan keputusan dan jalankan contoh perubahan ke UMKM. Periksa dampaknya sebelum menyetujui.</div></section>
+<section id="calls" class="stack" hidden>
+<p>Simulasikan satu permintaan alat dari model. Pilihan terlarang juga dapat dicoba untuk melihat alasan penolakan.</p>
+<label>Alat<select id="call"></select></label>
+<label>Argumen JSON<textarea id="args" spellcheck="false"></textarea></label>
+<div class="row"><button class="primary" id="run">Jalankan simulasi</button><button id="restart">Sesi baru</button></div>
+<small id="counter"></small>
+<pre id="outcome" role="status"></pre><div class="stack" id="pending"></div>
+<details><summary>Jejak panggilan tanpa isi privat</summary><pre id="audit"></pre></details>
+</section>
+</div>
+</div>
+<footer>Penyimpanan lokal khusus latihan. Jangan masukkan kunci API, identitas pribadi atau naskah rahasia. <button id="clear">Hapus data latihan proyek ini</button></footer>
+</main>
+<script type="module">
+/* LIBRARY */
+const $=id=>document.getElementById(id);
+const titles={topic:"Topik",question:"Pertanyaan riset",method:"Metode",population:"Populasi",limits:"Batas penelitian",
+read_memory:"Baca memori",read_section:"Baca bagian aktif",find_evidence:"Cari bukti",check_alignment:"Periksa istilah populasi",propose_task:"Usulkan tugas",propose_decision:"Usulkan keputusan",save_section:"Simpan naskah langsung · terlarang",fetch_url:"Buka URL bebas · terlarang"};
+const reasons={sensitive_input:"Ada pola alamat surel atau kredensial. Hapus atau samarkan sebelum melanjutkan.",mode_denied:"Mode proyek atau pedoman melarang tugas ini. Tidak ada pengiriman.",
+ invalid_template:"Isi arahan dengan variabel yang tersedia. Kurung kurawal lain tidak diizinkan.",
+ invalid_config:"Lengkapi nama templat dan pilihan yang sesuai.",missing_evidence:"Pilih sumber untuk draf berbukti.",tool_limit:"Batas enam panggilan tercapai. Mulai sesi latihan baru.",tool_denied:"Alat tidak diizinkan dalam cakupan ini.",invalid_args:"Argumen tidak sesuai kontrak alat atau memori yang dipilih.",source_denied:"Sumber berada di luar pilihan.",context_changed:"Konteks sudah berubah. Mulai sesi baru.",session_closed:"Sesi berakhir. Jalankan sesi baru.",invalid_request:"Permintaan tidak sesuai kontrak.",proposal_unavailable:"Usulan tidak tersedia lagi."};
+const explain=e=>reasons[e.message]||"Masukan tidak valid. Periksa format dan pilihan.";
+const pretty=x=>JSON.stringify(x,null,2);
+function node(tag,txt,cls=""){const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n}
+function boxes(id,items){for(const k of items){const box=node("input","");box.type="checkbox";box.value=k;const l=node("label","","tick");l.append(box,document.createTextNode(titles[k]));$(id).append(l)}}
+boxes("tools",tools);boxes("memory",keys);
+for(const t of [...tools,"save_section","fetch_url"])$("call").add(new Option(titles[t],t));
+function fields(id){return [...$(id).querySelectorAll("input")]}
+function selected(id){return fields(id).filter(x=>x.checked).map(x=>x.value)}
+let ctx,library,session,sessionPrompt;
+const storeKey=()=>"risetku.prompt.lab.v1."+$("project").value;
+function message(txt,bad=false){$("status").textContent=txt;$("status").className=bad?"error":""}
+function persistLocal(){
+ try{localStorage.setItem(storeKey(),JSON.stringify({library,facts:ctx.w.facts,tasks:ctx.w.tasks,decisions:ctx.w.state.decisions}));return true}
+ catch{message("Penyimpanan tidak tersedia. Data hanya bertahan di tab ini.",true);return false}
+}
+function loadConfig(v){
+ for(const k of ["name","tone","language","instructions"])$(k).value=v.config[k];
+ for(const id of ["memory","tools"])for(const el of fields(id))el.checked=v.config[id].includes(el.value);
+ $("text").checked=v.config.includeText;$("operation").value=v.operation;
+}
+function current(){
+ return versionTemplate({name:$("name").value.trim(),tone:$("tone").value,language:$("language").value,instructions:$("instructions").value,
+ memory:selected("memory"),tools:selected("tools"),includeText:$("text").checked},$("operation").value,library.length+1);
+}
+function refreshHistory(){
+ $("history").disabled=$("restore").disabled=!library.length;if(!library.length){$("history").replaceChildren(new Option("Belum ada versi",""));return} $("history").replaceChildren(...library.map(v=>new Option("v"+v.version+" · "+v.config.name,v.version)).reverse());
+}
+function showTab(tab){
+ for(const key of ["preview","facts","calls"]){$(key).hidden=key!==tab;$("show-"+key).setAttribute("aria-pressed",String(key===tab))}
+ $("panelTitle").textContent=({preview:"Konteks untuk AI",facts:"Riwayat penelitian",calls:"Panggilan alat"})[tab];
+}
+function showFacts(){
+ $("log").replaceChildren();
+ for(const fact of [...ctx.w.facts].reverse()){
+  const active=fact.status==="confirmed"&&!ctx.w.facts.some(f=>f.key===fact.key&&f.version>fact.version&&f.status==="confirmed");
+  const line=node("div","","item");
+  line.append(node("b",titles[fact.key]+" · v"+fact.version+"　"),node("span",active?"Aktif":fact.status==="rejected"?"Ditolak":"Riwayat",active?"pill":"pill bad"),node("p",fact.value),node("small",fact.origin));
+  $("log").append(line)
+ }
+ $("tasks").replaceChildren(...(ctx.w.tasks.length?ctx.w.tasks:["Belum ada tugas baru."]).map(x=>node("p",x)));
+}
+function showCalls(){
+ const audit=session?.audit()||[];
+ $("counter").textContent="Panggilan sesi ini · "+Math.min(audit.length,6)+" / 6. Mengubah cakupan membatalkan semua usulan tertunda.";
+ $("audit").textContent=pretty(audit);$("pending").replaceChildren();
+ for(const [id,p] of session?.proposals()||[]){
+  const box=node("div","","callout");
+  const old=sessionPrompt.data.decisions.find(x=>x.key===p.key);
+  const desc=p.kind==="task"?"Tambah tugas · "+p.title:titles[p.key]+" · "+(old?.value||"Belum ditetapkan")+" → "+p.value;
+  box.append(node("b","Menunggu persetujuan · "+id),node("p",desc),node("p",p.kind==="task"?"Tugas baru muncul setelah disetujui.":"Memori aktif berubah. Periksa ulang bagian terkait. Teks naskah tetap utuh."));
+  const row=node("div","","row");
+  for(const action of ["reject","accept"]){
+   const b=node("button",action==="accept"?"Setujui":"Tolak",action==="accept"?"primary":"");
+   b.onclick=()=>{
+    try{session.reviewByUser(id,action);
+      const msg=action==="accept"?"Disetujui. Periksa tab Memori.":"Ditolak. Memori tidak berubah.";
+      if(action==="accept"&&p.kind==="decision"){refresh();persistLocal()}
+      else{showCalls();showFacts();persistLocal()}
+      $("outcome").textContent=msg
+    }catch(e){$("outcome").textContent=explain(e)}
+   };
+   row.append(b)
+  }
+  box.append(row);$("pending").append(box)
+ }
+}
+function refresh(){
+ session?.close();session=null;sessionPrompt=null;message("");
+ const {w,request}=ctx;
+ request.operation=$("operation").value;request.promptVersion=request.operation+"@1";
+ request.sourceIds=$("source").checked?["A"]:[];request.decisions=w.state.decisions;
+ w.state.guidelines=$("mode").value;
+ $("badge").textContent="Draf v"+(library.length+1);
+ $("outcome").textContent="";
+ $("payload").hidden=true;$("warning").hidden=true;
+ for(const key of ["active","focus","material","allowed","locked","json"])$(key).replaceChildren();
+ try{
+  const t=current();
+  if(library.length&&pretty(library.at(-1).config)===pretty(t.config)&&library.at(-1).operation===t.operation){t.version=library.length;$("badge").textContent="Versi "+t.version}
+  session=openSession(request,()=>w,t,$("project").value==="arif"?"S2":"S1");
+  const r=sessionPrompt=session.preview();
+  $("focus").textContent=pretty(r.preferences);
+  $("active").replaceChildren(...r.data.decisions.map(f=>node("p",titles[f.key]+" · v"+f.version+" — "+f.value)));
+  if(!r.data.decisions.length)$("active").textContent="Tidak ada memori terpilih.";
+  $("material").textContent=[r.data.section||"Tanpa teks naskah",...r.data.evidence.map(e=>e.locator+"\n"+e.quote)].join("\n\n");
+  $("allowed").replaceChildren(...r.toolNames.map(t=>node("span",titles[t],"pill")));
+  if(!r.toolNames.length)$("allowed").textContent="Tanpa alat";
+  $("locked").textContent=r.instructions+"\n\n"+r.contract;
+  $("json").textContent=pretty(r);$("policy").textContent="Diizinkan";$("policy").className="pill";$("payload").hidden=false
+ }catch(e){
+  $("warning").hidden=false;$("warning").textContent=explain(e);
+  $("policy").textContent="Dibatasi";$("policy").className="pill bad"
+ }
+ $("run").disabled=!session;showCalls();showFacts()
+}
+function exampleArgs(){
+ $("args").value=pretty(({find_evidence:{source:"A"},propose_task:{title:"Periksa kriteria sampel"},propose_decision:{key:"population",value:$("project").value==="arif"?"UMKM":"Mahasiswa angkatan 2025"}})[$("call").value]||{});
+}
+function init(){
+ ctx=exampleProject($("project").value==="arif");library=[];
+ let failed=false;
+ try{
+  const data=JSON.parse(localStorage.getItem(storeKey())||"null");
+  if(data){
+   const list=data.library.map((v,i)=>versionTemplate(v.config,v.operation,i+1));
+   if(!Array.isArray(data.facts)||!Array.isArray(data.tasks)||!data.facts.every(f=>f.project===ctx.w.state.project&&f.tenant===ctx.w.state.tenant)||!Number.isSafeInteger(data.decisions))throw Error();
+   library=list;ctx.w.facts=data.facts;ctx.w.tasks=data.tasks;ctx.w.state.decisions=data.decisions
+  }
+ }catch{failed=true}
+ $("mode").value="review";$("source").checked=true;
+ loadConfig(library.at(-1)||versionTemplate(preset(),"review",1));refreshHistory();
+ $("call").value="propose_decision";exampleArgs();refresh();showTab("preview");
+ if(failed)message("Data latihan tidak dapat dimuat. Contoh awal digunakan.",true)
+}
+for(const tab of ["preview","calls","facts"])$("show-"+tab).onclick=()=>showTab(tab);
+for(const el of document.querySelectorAll(".grid>div:first-child section:first-child input, .grid>div:first-child section:first-child select, #instructions, #mode"))el.oninput=refresh;
+$("call").onchange=exampleArgs;
+$("run").onclick=()=>{
+ try{$("outcome").textContent=pretty(session.call($("call").value,JSON.parse($("args").value)))}
+ catch(e){$("outcome").textContent=explain(e)}
+ showCalls()
+};
+$("restart").onclick=refresh;
+$("project").onchange=init;
+$("save").onclick=()=>{
+ try{const t=current();library.push(t);refreshHistory();refresh();if(persistLocal())message("Versi "+t.version+" disimpan lokal. Mode dan pilihan sumber tetap mengikuti sesi.")}
+ catch(e){message(explain(e),true)}
+};
+$("export").onclick=()=>{
+ try{const t=current();if($("badge").textContent.startsWith("Versi"))t.version=library.length;
+ const a=node("a","");a.download="templat-risetku-v"+t.version+".json";
+ a.href=URL.createObjectURL(new Blob([pretty(t)],{type:"application/json"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ message("JSON berisi setelan dan arahan yang kamu tulis. Memori dan isi sumber tidak disertakan.")}
+ catch(e){message(explain(e),true)}
+};
+$("restore").onclick=()=>{const t=library[Number($("history").value)-1];if(t){loadConfig(t);refresh();message("Versi "+t.version+" dimuat. Simpan untuk membuat versi baru.")}else message("Belum ada versi tersimpan.",true)};
+$("reset").onclick=()=>{loadConfig(versionTemplate(preset(),"review",1));$("source").checked=true;refresh()};
+$("clear").onclick=()=>{
+ if(confirm("Hapus templat, perubahan memori dan tugas latihan untuk proyek ini?")){
+ try{localStorage.removeItem(storeKey());init()}catch{message("Akses penyimpanan lokal ditolak.",true)}
+ }
+};
+init();
+</script>
+</html>
