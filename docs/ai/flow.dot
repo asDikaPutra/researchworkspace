@@ -1,0 +1,26 @@
+digraph ai {
+graph [bgcolor="transparent" pad=.14 nodesep=.32 ranksep=.31]
+node [shape=box style="filled,rounded" fillcolor="#eef5f8" color="#a6c4cf" fontcolor="#173349" fontname="DejaVu Sans" fontsize=12 margin=".15,.11"]
+edge [color="#59808e" fontcolor="#234859" fontname="DejaVu Sans" fontsize=10 arrowsize=.62]
+ui[label="Next.js · pilih bagian dan bukti" fillcolor="#173349" fontcolor="white"]
+auth[label="API NestJS · akses, mode dan paket"]
+local[label="Jalur manual\nTanpa panggilan AI" fillcolor="#fff0ce"]
+ledger[label="PostgreSQL · reserve_ai\nPekerjaan dan outbox"]
+worker[label="Antrean → Pekerja AI\nPeriksa izin dan versi lagi"]
+context[label="Memori dan bukti terpilih\nPrompt berversi"]
+router[label="Gateway · satu rute sah per percobaan" fillcolor="#eae5ff"]
+verify[label="Validasi struktur, kutipan dan dukungan"]
+ok[label="Simpan hasil · settle_ai\nTagih satu kali" fillcolor="#d7f4e5"]
+hold[label="Status belum jelas\nTahan dan rekonsiliasi" fillcolor="#fff0ce"]
+stop[label="Gagal atau usang\nLepaskan reservasi" fillcolor="#fff0ce"]
+consent[label="Mahasiswa meninjau\nPeriksa ulang sebelum menerapkan" fillcolor="#d7f4e5"]
+ui -> auth
+auth -> local [label="manual / dibatasi"]
+auth -> ledger [label="layak"]
+ledger -> worker -> context -> router
+router -> hold [label="timeout ambigu"]
+router -> verify [label="hasil"]
+verify -> stop [label="tidak sah"]
+verify -> ok [label="lulus"]
+ok -> consent
+}

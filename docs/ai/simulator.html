@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risetku · Simulasi kebijakan AI</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f8f7;color:#183041;font:16px/1.52 system-ui,sans-serif;max-width:1090px;margin:auto;padding:42px 22px}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(29px,4vw,42px);line-height:1.2;letter-spacing:-.04em}
+h2{font-size:19px;letter-spacing:-.02em}
+p,small{color:#526577}
+header{font-weight:800;color:#087654;letter-spacing:1.5px;font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px;align-items:start}
+article,details{border:1px solid #d8e5e0;border-radius:19px;background:#fff;padding:23px;min-width:0}
+select{font:inherit;color:inherit;background:white;width:100%;padding:12px 8px;border:1px solid #93afa6;border-radius:9px}
+label{font-weight:700;display:block;margin-bottom:7px}
+select:focus-visible,summary:focus-visible{outline:3px solid #5483cf}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+button{padding:8px 12px;border:0;border-radius:8px;background:#edf3f5;color:#214258;font:600 14px system-ui;cursor:pointer}
+button:hover{background:#ddf5ed}
+hr{border:none;border-top:1px solid #dce6e6;margin:20px 0}
+blockquote{margin:6px 0;padding:15px;border-left:4px solid #148860;background:#edf8f3;font:18px/1.55 Georgia,serif}
+dt{color:#526577;font-size:14px}
+dd{margin:0 0 12px;font-weight:750}
+#reason{margin-bottom:18px;background:#e3f6eb;color:#115840;border-radius:12px;padding:17px}
+#reason.warn{background:#fff2da;color:#714512}
+#output{white-space:pre-wrap}
+details{margin-top:20px}
+summary{cursor:pointer;font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:730px){body{padding:24px 12px}.grid{grid-template-columns:1fr;gap:12px}article,details{padding:16px}}
+</style>
+<header>RISETKU　 /　 SIMULASI LOKAL</header>
+<h1>Kapan AI boleh membantu?</h1>
+<p>Ikuti satu permintaan Rani untuk memeriksa klaim tentang perpustakaan digital. Semua respons, izin dan penilaian dukungan di sini adalah data latihan. Tidak ada panggilan model atau tagihan.</p>
+<div class="grid">
+<article>
+<label for="case">Pilih skenario</label>
+<select id="case"></select>
+<nav aria-label="Contoh cepat"><button data-key="ready">Draf valid</button><button data-key="causal">Klaim berlebih</button><button data-key="timeout">Timeout</button></nav>
+<h2>Bahan uji</h2>
+<p id="brief"></p>
+<small id="location"></small>
+<blockquote id="quote"></blockquote>
+<hr>
+<small>A, B dan C menandai rute penyedia rekaan. Artikel A adalah sumber latihan yang dipilih Rani. Angka 1 unit mewakili hak penggunaan dalam simulasi.</small>
+</article>
+<article aria-live="polite">
+<h2 id="title"></h2>
+<div id="reason"></div>
+<dl><dt>Rute penyedia yang dicoba</dt><dd id="routes"></dd><dt>Kuota mahasiswa</dt><dd id="quota"></dd></dl>
+<hr><h2>Hasil untuk mahasiswa</h2><p id="output"></p>
+<small>Naskah tetap sama. Mahasiswa perlu meninjau perbedaan sebelum menyetujui revisi.</small>
+</article>
+</div>
+<details><summary>Periksa keputusan teknis</summary><pre id="json"></pre></details>
+<script type="module">
+// Reference policy for a single synthetic job. No HTTP, storage, ledger or live AI.
+// Inputs named State and Assessment are trusted server-side facts, never client or model claims.
+
+const same = (a       , b       ) =>
+  a.tenant === b.tenant && a.project === b.project;
+const text = (v         )              =>
+  typeof v === "string" && v.trim().length > 0;
+const record = (v         )                               =>
+  !!v && typeof v === "object" && !Array.isArray(v);
+const exact = (v                         , keys          ) =>
+  Object.keys(v).length === keys.length &&
+  keys.every((k) => Object.hasOwn(v, k));
+const levels         = ["manual", "review", "draft"];
+
+function guard(r         , s       )                {
+  if (!s.authorized || !same(r, s)) return "scope_denied";
+  if (s.cancelled) return "cancelled";
+  if (
+    !["review", "draft"].includes(r.operation) ||
+    r.promptVersion !== r.operation + "@1" ||
+    r.sections.length !== 1 ||
+    !text(r.sections[0])
+  )
+    return "invalid_request";
+  if (
+    Math.min(levels.indexOf(s.mode), levels.indexOf(s.guidelines)) <
+    levels.indexOf(r.operation)
+  )
+    return "mode_denied";
+  if (
+    r.revision !== s.revision ||
+    r.policy !== s.policy ||
+    r.decisions !== s.decisions
+  )
+    return "context_changed";
+  if (!s.entitled) return "not_entitled";
+  if (!r.sourceIds.length && r.operation === "draft") return "missing_evidence";
+  if (
+    r.sourceIds.some(
+      (id) =>
+        !s.sources.some(
+          (e) =>
+            e.source === id &&
+            same(e, s) &&
+            e.available &&
+            (e.access === "abstract" || e.access === "full") &&
+            text(e.quote) &&
+            text(e.locator),
+        ),
+    )
+  )
+    return "source_unavailable";
+  return null;
+}
+
+// Never pass the full State, unused sources or identifiers of another project to the adapter.
+function retrieve(r         , s       )              {
+  if (guard(r, s)) return [];
+  return s.sources
+    .filter(
+      (e) =>
+        same(e, s) &&
+        r.sourceIds.includes(e.source) &&
+        e.available &&
+        ["abstract", "full"].includes(e.access) &&
+        text(e.quote) &&
+        text(e.locator),
+    )
+    .map(({ id, source, version, locator, quote }) => ({
+      id,
+      source,
+      version,
+      locator,
+      quote,
+    }));
+}
+
+function eligible(r         , s       , route       ) {
+  return (
+    route.enabled &&
+    route.evaluated &&
+    route.privacyApproved &&
+    s.allowed.includes(route.name) &&
+    route.operations.includes(r.operation) &&
+    Number.isFinite(route.estimate) &&
+    route.estimate >= 0 &&
+    Number.isFinite(s.budget) &&
+    route.estimate <= s.budget
+  );
+}
+
+function validate(
+  r         ,
+  result         ,
+  refs             ,
+  assess        ,
+)                {
+  if (!record(result) || result.kind !== r.operation) return "invalid_output";
+  if (result.kind === "review")
+    return exact(result, ["kind", "question"]) && text(result.question)
+      ? null
+      : "invalid_output";
+  if (
+    !exact(result, ["kind", "claims"]) ||
+    !Array.isArray(result.claims) ||
+    !result.claims.length
+  )
+    return "invalid_output";
+  for (const claim of result.claims) {
+    if (
+      !record(claim) ||
+      !exact(claim, ["text", "references"]) ||
+      !text(claim.text) ||
+      !Array.isArray(claim.references) ||
+      !claim.references.length
+    )
+      return "missing_citation";
+    for (const ref of claim.references) {
+      if (
+        !record(ref) ||
+        !exact(ref, ["id", "source", "version", "quote", "locator"]) ||
+        !refs.some(
+          (e) =>
+            e.id === ref.id &&
+            e.version === ref.version &&
+            e.source === ref.source &&
+            e.locator === ref.locator &&
+            e.quote === ref.quote,
+        )
+      )
+        return "citation_mismatch";
+    }
+    // The verdict is external to the generator. A missing assessment blocks release.
+    if (assess(claim         ) !== "full") return "unsupported_claim";
+  }
+  return null;
+}
+
+function simulate(
+  r         ,
+  load             ,
+  routes         ,
+  invoke         ,
+  assess        ,
+)           {
+  const attempts           = [];
+  const stop = (
+    status                    ,
+    reason        ,
+    quota                   ,
+  )           => ({ status, reason, quota, attempts });
+  const start = load(),
+    block = guard(r, start);
+  if (block) return stop("blocked", block, "untouched");
+  if (!(start.quota >= 1))
+    return stop("blocked", "quota_exhausted", "untouched");
+  const candidates = routes
+    .filter((a) => eligible(r, start, a))
+    .sort((a, b) => a.priority - b.priority || a.estimate - b.estimate);
+  if (!candidates.length)
+    return stop("blocked", "no_approved_route", "untouched");
+  const initial = retrieve(r, start);
+  for (const route of candidates) {
+    if (attempts.length >= 3) break;
+    const current = load(),
+      problem = guard(r, current);
+    if (
+      problem ||
+      JSON.stringify(initial) !== JSON.stringify(retrieve(r, current))
+    )
+      return stop("stale", problem || "context_changed", "released");
+    if (!eligible(r, current, route)) continue;
+    attempts.push(route.name);
+    let attempt         ;
+    try {
+      attempt = invoke(route.name, structuredClone(initial));
+    } catch {
+      return stop("unknown", "reconcile_first", "reserved");
+    }
+    if (attempt.kind === "refused_before_processing") continue;
+    if (attempt.kind === "failed")
+      return stop("failed", "provider_failed", "released");
+    if (attempt.kind !== "completed")
+      return stop("unknown", "reconcile_first", "reserved");
+    const latest = load(),
+      invalid = guard(r, latest);
+    if (
+      invalid ||
+      !latest.allowed.includes(route.name) ||
+      JSON.stringify(initial) !== JSON.stringify(retrieve(r, latest))
+    )
+      return stop("stale", invalid || "context_changed", "released");
+    let issue               ;
+    try {
+      issue = validate(r, attempt.result, initial, assess);
+    } catch {
+      return stop("failed", "assessment_unavailable", "released");
+    }
+    if (issue) return stop("failed", issue, "released");
+    const afterCheck = load();
+    if (
+      guard(r, afterCheck) ||
+      !eligible(r, afterCheck, route) ||
+      JSON.stringify(initial) !== JSON.stringify(retrieve(r, afterCheck))
+    )
+      return stop("stale", "context_changed", "released");
+    return {
+      ...stop(
+        "succeeded",
+        r.operation === "draft" ? "awaiting_confirmation" : "review_ready",
+        "charged",
+      ),
+      output: structuredClone(attempt.result)            ,
+    };
+  }
+  return stop("failed", "no_safe_fallback", "released");
+}
+
+const scenarios = [
+  ["ready", "Bukti sesuai dan draf siap ditinjau"],
+  ["manual", "Pedoman kampus hanya mengizinkan mode manual"],
+  ["review", "Tinjauan berupa pertanyaan"],
+  ["metadata", "Hanya metadata jurnal yang tersedia"],
+  ["causal", "Korelasi diubah menjadi sebab-akibat"],
+  ["wrong", "Kutipan mengarah ke halaman yang salah"],
+  ["fallback", "A menolak sebelum memproses, B diizinkan"],
+  ["private", "A menolak, B tidak diizinkan"],
+  ["timeout", "A tidak memberi kepastian setelah pengiriman"],
+  ["changed", "Keputusan penelitian berubah saat AI bekerja"],
+  ["deleted", "Sumber dihapus saat AI bekerja"],
+  ["quota", "Kuota pelanggan habis"],
+];
+
+function fixture() {
+  const scope = { tenant: "demo", project: "rani" };
+  const request          = {
+    ...scope,
+    operation: "draft",
+    policy: 1,
+    revision: 4,
+    decisions: 2,
+    sourceIds: ["A"],
+    sections: ["intro"],
+    promptVersion: "draft@1",
+  };
+  const state        = {
+    ...scope,
+    mode: "draft",
+    guidelines: "draft",
+    authorized: true,
+    policy: 1,
+    revision: 4,
+    decisions: 2,
+    entitled: true,
+    quota: 1,
+    budget: 100,
+    allowed: ["A", "B"],
+    cancelled: false,
+    sources: [
+      {
+        ...scope,
+        id: "e1",
+        source: "A",
+        version: 1,
+        locator: "PDF 6 / cetak 4",
+        quote:
+          "Pada sampel satu fakultas, kemudahan penggunaan berkorelasi positif dengan niat memakai perpustakaan digital.",
+        access: "full",
+        available: true,
+      },
+    ],
+  };
+  const routes          = ["A", "B", "C"].map((name, i) => ({
+    name,
+    priority: i,
+    enabled: true,
+    privacyApproved: true,
+    evaluated: true,
+    operations: ["review", "draft"],
+    estimate: 40 + i * 10,
+  }));
+  return { request, state, routes };
+}
+
+function scenario(key        ) {
+  if (!scenarios.some(([k]) => k === key)) throw new Error("Unknown scenario");
+  const { state, request, routes } = fixture();
+  if (key === "manual") state.guidelines = "manual";
+  if (key === "review") {
+    state.mode = "review";
+    request.operation = "review";
+    request.promptVersion = "review@1";
+  }
+  if (key === "metadata") state.sources[0].access = "metadata";
+  if (key === "private") state.allowed = ["A"];
+  if (key === "quota") state.quota = 0;
+  const assessment             = key === "causal" ? "partial" : "full";
+  return simulate(
+    request,
+    () => state,
+    routes,
+    (name, refs)          => {
+      if (name === "A" && ["fallback", "private"].includes(key))
+        return { kind: "refused_before_processing" };
+      if (key === "timeout") return { kind: "unknown" };
+      if (key === "deleted") state.sources[0].available = false;
+      if (key === "changed") state.decisions++;
+      if (key === "wrong") refs[0].locator = "PDF 66";
+      if (key === "review")
+        return {
+          kind: "completed",
+          result: {
+            kind: "review",
+            question:
+              "Apakah desain survei ini dapat membuktikan hubungan sebab-akibat?",
+          },
+        };
+      const text =
+        key === "causal"
+          ? "Kemudahan menyebabkan kenaikan niat semua mahasiswa Indonesia."
+          : "Pada sampel satu fakultas, kemudahan dan niat pakai berkorelasi positif.";
+      return {
+        kind: "completed",
+        result: { kind: "draft", claims: [{ text, references: refs }] },
+      };
+    },
+    () => assessment,
+  );
+}
+
+const $=id=>document.getElementById(id);
+const descriptions={
+ ready:"Setiap klaim memiliki bukti yang dipilih. Penilaian contoh menandai dukungan penuh. Usulan menunggu persetujuan.",
+ manual:"Aturan kampus lebih ketat daripada pilihan mahasiswa. Hentikan sebelum mengirim isi proyek.",
+ review:"Mode tinjauan mengizinkan pertanyaan penuntun. Tidak ada paragraf siap sisip.",
+ metadata:"Judul dan DOI saja belum menjelaskan hasil studi. Tambahkan teks yang dapat diperiksa.",
+ causal:"Kutipan cocok, tetapi kesimpulan melampaui jenis hubungan serta cakupan sampel. Tahan draf.",
+ wrong:"Referensi menunjuk halaman 66, sedangkan lokasi yang dipilih adalah halaman 6. Tahan draf.",
+ fallback:"A memastikan permintaan belum diproses. B sudah disetujui dan lolos pemeriksaan ulang.",
+ private:"A menolak sebelum memproses. B dan C tidak mendapat izin. Pekerjaan berakhir tanpa meneruskan data.",
+ timeout:"A mungkin sudah memproses permintaan. Tahan pengulangan sampai statusnya jelas.",
+ changed:"Hasil dibuat dari keputusan yang sudah berubah. Tawarkan tinjauan baru dengan konteks terbaru.",
+ deleted:"Bukti sudah tidak tersedia saat hasil kembali. Jangan terbitkan usulan lama.",
+ quota:"Sisa kuota nol. Pengguna tetap dapat menulis, membuka bahan tersimpan dan mengambil karyanya."
+};
+for(const [key,label] of scenarios)$("case").add(new Option(label,key));
+function render(){
+ const key=$("case").value, r=scenario(key);
+ $("title").textContent=({succeeded:"Hasil siap diperiksa",failed:"Hasil ditahan",unknown:"Menunggu rekonsiliasi",stale:"Konteks kedaluwarsa",blocked:"Permintaan dibatasi"})[r.status];
+ $("brief").textContent=key==="causal"?"Klaim contoh menyebut bahwa kemudahan menyebabkan kenaikan niat seluruh mahasiswa Indonesia.":key==="review"?"Mahasiswa meminta tinjauan atas satu kalimat.":"Mahasiswa meminta usulan untuk satu subbagian berdasarkan Artikel A.";
+ $("quote").hidden=["metadata","deleted"].includes(key);
+ $("quote").textContent=$("quote").hidden?"":fixture().state.sources[0].quote;
+ $("location").textContent=key==="metadata"?"Artikel A · Hanya metadata":key==="deleted"?"Artikel A · Akses dicabut":"Artikel A · Halaman PDF 6 / cetak 4";
+ $("reason").className=r.status==="succeeded"?"":"warn";
+ $("reason").textContent=descriptions[key];
+ $("routes").textContent=r.attempts.join(" → ")||"Tidak ada pengiriman";
+ $("quota").textContent=({reserved:"1 unit ditahan sementara",charged:"1 unit digunakan",untouched:"Tidak berubah",released:"Reservasi 1 unit dilepas"})[r.quota];
+ $("output").textContent=r.output?.question||r.output?.claims?.[0]?.text||"Belum ada hasil yang bisa digunakan.";
+ $("json").textContent=JSON.stringify(r,null,2);
+}
+$("case").onchange=render;
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>{$("case").value=b.dataset.key;render()});
+render();
+</script>
+</html>

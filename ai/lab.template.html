@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risetku · Simulasi kebijakan AI</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f8f7;color:#183041;font:16px/1.52 system-ui,sans-serif;max-width:1090px;margin:auto;padding:42px 22px}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(29px,4vw,42px);line-height:1.2;letter-spacing:-.04em}
+h2{font-size:19px;letter-spacing:-.02em}
+p,small{color:#526577}
+header{font-weight:800;color:#087654;letter-spacing:1.5px;font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px;align-items:start}
+article,details{border:1px solid #d8e5e0;border-radius:19px;background:#fff;padding:23px;min-width:0}
+select{font:inherit;color:inherit;background:white;width:100%;padding:12px 8px;border:1px solid #93afa6;border-radius:9px}
+label{font-weight:700;display:block;margin-bottom:7px}
+select:focus-visible,summary:focus-visible{outline:3px solid #5483cf}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+button{padding:8px 12px;border:0;border-radius:8px;background:#edf3f5;color:#214258;font:600 14px system-ui;cursor:pointer}
+button:hover{background:#ddf5ed}
+hr{border:none;border-top:1px solid #dce6e6;margin:20px 0}
+blockquote{margin:6px 0;padding:15px;border-left:4px solid #148860;background:#edf8f3;font:18px/1.55 Georgia,serif}
+dt{color:#526577;font-size:14px}
+dd{margin:0 0 12px;font-weight:750}
+#reason{margin-bottom:18px;background:#e3f6eb;color:#115840;border-radius:12px;padding:17px}
+#reason.warn{background:#fff2da;color:#714512}
+#output{white-space:pre-wrap}
+details{margin-top:20px}
+summary{cursor:pointer;font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:730px){body{padding:24px 12px}.grid{grid-template-columns:1fr;gap:12px}article,details{padding:16px}}
+</style>
+<header>RISETKU　 /　 SIMULASI LOKAL</header>
+<h1>Kapan AI boleh membantu?</h1>
+<p>Ikuti satu permintaan Rani untuk memeriksa klaim tentang perpustakaan digital. Semua respons, izin dan penilaian dukungan di sini adalah data latihan. Tidak ada panggilan model atau tagihan.</p>
+<div class="grid">
+<article>
+<label for="case">Pilih skenario</label>
+<select id="case"></select>
+<nav aria-label="Contoh cepat"><button data-key="ready">Draf valid</button><button data-key="causal">Klaim berlebih</button><button data-key="timeout">Timeout</button></nav>
+<h2>Bahan uji</h2>
+<p id="brief"></p>
+<small id="location"></small>
+<blockquote id="quote"></blockquote>
+<hr>
+<small>A, B dan C menandai rute penyedia rekaan. Artikel A adalah sumber latihan yang dipilih Rani. Angka 1 unit mewakili hak penggunaan dalam simulasi.</small>
+</article>
+<article aria-live="polite">
+<h2 id="title"></h2>
+<div id="reason"></div>
+<dl><dt>Rute penyedia yang dicoba</dt><dd id="routes"></dd><dt>Kuota mahasiswa</dt><dd id="quota"></dd></dl>
+<hr><h2>Hasil untuk mahasiswa</h2><p id="output"></p>
+<small>Naskah tetap sama. Mahasiswa perlu meninjau perbedaan sebelum menyetujui revisi.</small>
+</article>
+</div>
+<details><summary>Periksa keputusan teknis</summary><pre id="json"></pre></details>
+<script type="module">
+/* POLICY */
+const $=id=>document.getElementById(id);
+const descriptions={
+ ready:"Setiap klaim memiliki bukti yang dipilih. Penilaian contoh menandai dukungan penuh. Usulan menunggu persetujuan.",
+ manual:"Aturan kampus lebih ketat daripada pilihan mahasiswa. Hentikan sebelum mengirim isi proyek.",
+ review:"Mode tinjauan mengizinkan pertanyaan penuntun. Tidak ada paragraf siap sisip.",
+ metadata:"Judul dan DOI saja belum menjelaskan hasil studi. Tambahkan teks yang dapat diperiksa.",
+ causal:"Kutipan cocok, tetapi kesimpulan melampaui jenis hubungan serta cakupan sampel. Tahan draf.",
+ wrong:"Referensi menunjuk halaman 66, sedangkan lokasi yang dipilih adalah halaman 6. Tahan draf.",
+ fallback:"A memastikan permintaan belum diproses. B sudah disetujui dan lolos pemeriksaan ulang.",
+ private:"A menolak sebelum memproses. B dan C tidak mendapat izin. Pekerjaan berakhir tanpa meneruskan data.",
+ timeout:"A mungkin sudah memproses permintaan. Tahan pengulangan sampai statusnya jelas.",
+ changed:"Hasil dibuat dari keputusan yang sudah berubah. Tawarkan tinjauan baru dengan konteks terbaru.",
+ deleted:"Bukti sudah tidak tersedia saat hasil kembali. Jangan terbitkan usulan lama.",
+ quota:"Sisa kuota nol. Pengguna tetap dapat menulis, membuka bahan tersimpan dan mengambil karyanya."
+};
+for(const [key,label] of scenarios)$("case").add(new Option(label,key));
+function render(){
+ const key=$("case").value, r=scenario(key);
+ $("title").textContent=({succeeded:"Hasil siap diperiksa",failed:"Hasil ditahan",unknown:"Menunggu rekonsiliasi",stale:"Konteks kedaluwarsa",blocked:"Permintaan dibatasi"})[r.status];
+ $("brief").textContent=key==="causal"?"Klaim contoh menyebut bahwa kemudahan menyebabkan kenaikan niat seluruh mahasiswa Indonesia.":key==="review"?"Mahasiswa meminta tinjauan atas satu kalimat.":"Mahasiswa meminta usulan untuk satu subbagian berdasarkan Artikel A.";
+ $("quote").hidden=["metadata","deleted"].includes(key);
+ $("quote").textContent=$("quote").hidden?"":fixture().state.sources[0].quote;
+ $("location").textContent=key==="metadata"?"Artikel A · Hanya metadata":key==="deleted"?"Artikel A · Akses dicabut":"Artikel A · Halaman PDF 6 / cetak 4";
+ $("reason").className=r.status==="succeeded"?"":"warn";
+ $("reason").textContent=descriptions[key];
+ $("routes").textContent=r.attempts.join(" → ")||"Tidak ada pengiriman";
+ $("quota").textContent=({reserved:"1 unit ditahan sementara",charged:"1 unit digunakan",untouched:"Tidak berubah",released:"Reservasi 1 unit dilepas"})[r.quota];
+ $("output").textContent=r.output?.question||r.output?.claims?.[0]?.text||"Belum ada hasil yang bisa digunakan.";
+ $("json").textContent=JSON.stringify(r,null,2);
+}
+$("case").onchange=render;
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>{$("case").value=b.dataset.key;render()});
+render();
+</script>
+</html>
