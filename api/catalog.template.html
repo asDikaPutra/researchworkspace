@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'"
+  />
+  <title>Risetku · Katalog API</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color: #173750;
+      background: #f6f9f9;
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+      --green: #066959;
+      --line: #d7e4e4;
+    }
+    body,
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    header,
+    section,
+    article,
+    aside {
+      min-width: 0;
+    }
+    header {
+      background: #102f43;
+      color: white;
+    }
+    .top,
+    main {
+      max-width: 1360px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 4vw;
+    }
+    .logo {
+      background: #a7f0cc;
+      color: #123c39;
+      border-radius: 12px;
+      padding: 4px 12px;
+      font-size: 22px;
+      font-weight: 900;
+      transform: rotate(-5deg);
+    }
+    header strong {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+    }
+    header span:last-child {
+      margin-left: auto;
+      color: #bfe6e5;
+      font-size: 13px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(290px, 32%) 1fr;
+      align-items: start;
+      padding-block: 30px;
+      gap: 34px;
+    }
+    article {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      padding-bottom: 40px;
+    }
+    aside {
+      position: sticky;
+      top: 12px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .filters {
+      padding: 15px;
+      display: grid;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    input,
+    select,
+    button {
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 9px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 10px;
+    }
+    button,
+    summary,
+    select {
+      cursor: pointer;
+    }
+    nav {
+      max-height: calc(100vh - 260px);
+      overflow: auto;
+      padding: 6px;
+    }
+    nav button {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      text-align: left;
+      gap: 10px;
+      align-items: start;
+      width: 100%;
+      font-size: 14px;
+      font-weight: 550;
+      border-color: transparent;
+      padding-block: 12px;
+    }
+    button:hover,
+    summary:hover {
+      background: #eff7f5;
+    }
+    button[aria-current="true"] {
+      background: #dcf5eb;
+      border-color: #9fd8c7;
+      color: #075c4e;
+    }
+    b {
+      background: #e0f3ea;
+      color: var(--green);
+      font: bold 12px/1.6 monospace;
+      border-radius: 5px;
+      padding: 2px 5px;
+      text-align: center;
+      display: inline-block;
+    }
+    b.GET {
+      color: #205597;
+      background: #e4efff;
+    }
+    b.PATCH,
+    b.PUT {
+      color: #885000;
+      background: #fff0cd;
+    }
+    nav p,
+    small {
+      display: block;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--green);
+      text-transform: uppercase;
+    }
+    nav p {
+      padding: 14px 10px 6px;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.18;
+      letter-spacing: -1px;
+      margin: 10px 0 18px;
+    }
+    h2 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+    .route {
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+    .route b {
+      margin-right: 8px;
+    }
+    article p {
+      color: #486174;
+      margin-block: 10px;
+    }
+    section {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-top: 18px;
+    }
+    pre {
+      background: #112f42;
+      color: #dbf5ef;
+      font:
+        14px/1.65 ui-monospace,
+        monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding: 18px;
+      border-radius: 10px;
+      margin: 12px 0 0;
+    }
+    details {
+      border-top: 1px solid var(--line);
+      padding-block: 8px;
+      margin-top: 12px;
+    }
+    summary {
+      font-size: 14px;
+      color: var(--green);
+      font-weight: 600;
+      padding: 6px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .row button {
+      font: bold 14px monospace;
+      padding: 8px 10px;
+    }
+    .param {
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 0;
+      gap: 8px;
+    }
+    .param code {
+      font-weight: bold;
+    }
+    .param span {
+      color: #4d6879;
+    }
+    :focus-visible {
+      outline: 3px solid #c0741b;
+      outline-offset: -2px;
+    }
+    #count {
+      font-size: 13px;
+      color: #496477;
+    }
+    @media (max-width: 820px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 16px;
+      }
+      aside {
+        position: static;
+      }
+      nav {
+        max-height: 176px;
+      }
+      .top {
+        gap: 12px;
+      }
+      header span:last-child {
+        font-size: 11px;
+        text-align: right;
+      }
+      header strong {
+        font-size: 17px;
+      }
+      .filters {
+        gap: 7px;
+        padding: 12px;
+      }
+      section {
+        padding: 14px;
+      }
+      pre {
+        font-size: 13px;
+        padding: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div class="top">
+      <span class="logo">R</span><strong>Risetku &nbsp; / &nbsp; API</strong
+      ><span>OpenAPI 3.1 · Draf 0.1<br />Contoh lokal · Tanpa koneksi</span>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <div class="filters">
+        <input
+          type="search"
+          placeholder="Cari operasi, metode atau jalur"
+          aria-label="Cari operasi"
+          id="search"
+        />
+        <select aria-label="Kelompok API" id="filter">
+          <option value="">Semua modul</option>
+        </select>
+        <div id="count" aria-live="polite"></div>
+      </div>
+      <nav aria-label="Operasi"></nav>
+    </aside>
+    <article tabindex="-1"></article>
+  </main>
+  <script>
+    const docs = SPEC_PLACEHOLDER;
+    const el = (tag, txt, parent, cl) => {
+      const e = document.createElement(tag);
+      if (txt !== null) e.textContent = txt;
+      if (cl) e.className = cl;
+      parent.append(e);
+      return e;
+    };
+    const $ = (s) => document.querySelector(s),
+      nav = $("nav"),
+      page = $("article");
+    const entries = docs.flatMap((d, i) =>
+      Object.entries(d.paths).flatMap(([path, ms]) =>
+        Object.entries(ms).map(([method, o]) => ({
+          d,
+          i,
+          path,
+          method: method.toUpperCase(),
+          o,
+          tag: o.tags[0],
+          id: o.operationId,
+        })),
+      ),
+    );
+    for (const [i, d] of docs.entries())
+      for (const t of d.tags)
+        el("option", (i ? "Internal · " : "") + t.name, $("#filter")).value =
+          t.name;
+    let active =
+      entries.find((x) => x.id === location.hash.slice(1)) ||
+      entries.find((x) => x.id === "previewDecision");
+    function list() {
+      const term = $("#search").value.toLowerCase().trim(),
+        tag = $("#filter").value;
+      const matches = entries.filter(
+        (x) =>
+          (!tag || tag === x.tag) &&
+          [x.path, x.method, x.id, x.o.summary, x.tag]
+            .join(" ")
+            .toLowerCase()
+            .includes(term),
+      );
+      $("#count").textContent =
+        matches.length + " dari " + entries.length + " operasi";
+      nav.replaceChildren();
+      let group = "";
+      for (const x of matches) {
+        if (group !== x.tag) {
+          group = x.tag;
+          el("p", (x.i ? "Internal · " : "") + x.tag, nav);
+        }
+        const button = el("button", null, nav);
+        el("b", x.method, button, x.method);
+        el("span", x.o.summary, button);
+        button.dataset.id = x.id;
+        button.onclick = () => {
+          active = x;
+          location.hash = x.id;
+          show();
+          page.focus({ preventScroll: true });
+          page.scrollIntoView({ block: "start" });
+        };
+      }
+      if (!matches.length) el("p", "Coba kata yang lebih singkat.", nav);
+      if (matches.length && !matches.includes(active)) {
+        active = matches[0];
+        history.replaceState(null, "", "#" + active.id);
+        show();
+      }
+      mark();
+    }
+    function mark() {
+      for (const b of nav.querySelectorAll("button"))
+        b.setAttribute("aria-current", b.dataset.id === active.id);
+    }
+    function show() {
+      const { o, d, method, path, i, id, tag } = active;
+      const resolve = (x) =>
+        x.$ref
+          ? x.$ref
+              .split("/")
+              .slice(1)
+              .reduce((a, k) => a[k], d)
+          : x;
+      const json = (x, p) =>
+        el(
+          "pre",
+          JSON.stringify(x, (k, v) => (v && v.$ref ? resolve(v) : v), 2),
+          p,
+        );
+      const detail = (p, title, obj) => {
+        const t = el("details", null, p);
+        el("summary", title, t);
+        json(obj, t);
+      };
+      const render = (part, p) => {
+        if (part.description) el("p", part.description, p);
+        for (const [mime, m] of Object.entries(part.content || {})) {
+          el("code", mime, p);
+          if (m.example) json(m.example, p);
+          detail(p, "Skema lengkap", m.schema);
+        }
+        if (part.headers) detail(p, "Header respons", part.headers);
+      };
+      mark();
+      page.replaceChildren();
+      el(
+        "small",
+        (i ? "Internal" : "Aplikasi") + " · " + tag + " / " + id,
+        page,
+      );
+      el("h1", o.summary, page);
+      const route = el("div", null, page, "route");
+      el("b", method, route, method);
+      el("code", d.servers[0].url + path, route);
+      if (o.description) el("p", o.description, page);
+      const req = el("section", null, page);
+      el("h2", "Permintaan", req);
+      el(
+        "p",
+        i
+          ? "mTLS dan token sewa pekerja"
+          : o.security
+            ? "Redirect OIDC · Tanpa sesi aplikasi"
+            : method === "GET"
+              ? "Kuki sesi aktif"
+              : "Kuki sesi aktif dan Origin tepercaya",
+        req,
+      );
+      for (const x of o.parameters || []) {
+        const a = resolve(x),
+          row = el("div", null, req, "param");
+        el("code", a.name, row);
+        el(
+          "span",
+          [
+            a.in,
+            a.schema.format || a.schema.type,
+            a.required ? "wajib" : "opsional",
+          ].join(" · "),
+          row,
+        );
+      }
+      if (o.parameters) detail(req, "Ketentuan parameter", o.parameters);
+      if (o.requestBody) render(o.requestBody, req);
+      const resp = el("section", null, page);
+      el("h2", "Respons", resp);
+      const bar = el("div", null, resp, "row"),
+        view = el("div", null, resp);
+      for (const [status, r] of Object.entries(o.responses)) {
+        const b = el("button", status, bar);
+        b.onclick = () => {
+          for (const k of bar.children) k.setAttribute("aria-current", k === b);
+          view.replaceChildren();
+          render(resolve(r), view);
+        };
+      }
+      bar.firstChild.click();
+    }
+    window.onhashchange = () => {
+      const x = entries.find((x) => x.id === location.hash.slice(1));
+      if (x && x !== active) {
+        active = x;
+        $("#search").value = "";
+        $("#filter").value = "";
+        list();
+        show();
+      }
+    };
+    document.querySelector("#search").oninput = list;
+    document.querySelector("#filter").onchange = list;
+    list();
+    show();
+  </script>
+</html>

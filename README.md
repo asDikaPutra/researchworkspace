@@ -4,6 +4,26 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa
 
 **Tahap proyek** · Perancangan produk. Repositori ini memuat rancangan dan prototipe interaktif lokal. Layanan produksi dan uji pengguna masih perlu dikerjakan.
 
+## API Specification · v0.1
+
+[Panduan API](API_SPECIFICATION.md) · [PDF](docs/api-specification.pdf) · [Katalog interaktif](docs/api.html) · [OpenAPI aplikasi](api/openapi.yaml) · [OpenAPI internal](api/internal.yaml)
+
+Unduh HTML dan buka secara lokal. Cari `previewDecision` untuk menelusuri revisi Arif atau `saveSection` lalu pilih 409 untuk melihat konflik dua tab. Kontrak memisahkan 65 operasi aplikasi dari dua operasi pekerja. Semua contoh sintetis. Layanan HTTP belum diimplementasikan.
+
+### Validasi dan pembuatan katalog
+
+Dari direktori utama gunakan Python 3.12 dalam lingkungan virtual dan Node.js 24. YAML merupakan sumber utama skema dan contoh. Setelah mengubahnya, jalankan perintah berikut dan sertakan hasil katalog di commit.
+
+~~~bash
+python -m pip install -r api/requirements.txt
+python api/check.py
+python api/build.py
+~~~
+
+Pengujian tampilan opsional memakai Playwright Python dan Chromium lokal. Jalankan `python api/check_catalog.py` setelah keduanya terpasang. Seluruh rute peramban dicegat secara lokal.
+
+Untuk menghasilkan tipe klien Next.js, gunakan `npx --yes openapi-typescript@7.13.0 api/openapi.yaml -o risetku-api.d.ts`. Tipe ini membantu kompilasi. Backend tetap harus memvalidasi masukan dan memeriksa otorisasi pada setiap permintaan. Kontrak internal hanya untuk layanan tepercaya.
+
 ## AI Architecture · v0.2
 
 [Prompt Builder](docs/ai/prompt-builder.html) · [Panduan studio](ai/README.md)

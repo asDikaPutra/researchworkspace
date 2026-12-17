@@ -1,0 +1,680 @@
+openapi: 3.1.0
+info:
+  title: Risetku · Pekerja internal
+  version: 0.1.0
+  description: Draf kontrak. Jaringan privat saja. mTLS dan token sewa wajib bersamaan.
+servers:
+- url: /internal/v1
+security:
+- WorkerTLS: []
+  Lease: []
+tags:
+- name: Alat
+  description: Khusus pekerja AI dengan sewa aktif. Model tidak menerima token.
+- name: Rekonsiliasi
+  description: Hanya layanan rekonsiliasi dengan mandat khusus. Klien dan model tidak dapat menetapkan hasil.
+paths:
+  /jobs/{jobId}/tools:
+    post:
+      tags:
+      - Alat
+      operationId: invokeTool
+      summary: Panggil satu alat dalam batas pekerjaan
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolResult'
+              example:
+                name: propose_decision
+                result:
+                  pending: 1
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      description: Scope tools:invoke. Periksa kepemilikan sewa, percobaan, urutan monoton dan izin efektif. Maksimal
+        enam panggilan unik per pekerjaan termasuk penolakan. Duplikat identik memerlukan izin yang masih berlaku.
+        pending menunjuk nomor urut. Usulan belum mengubah data penelitian.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Invocation'
+            example:
+              callId: 00000000-0000-4000-8000-000000000015
+              sequence: 1
+              attempt: 1
+              call:
+                name: propose_decision
+                arguments:
+                  key: population
+                  value: UMKM
+  /jobs/{jobId}/reconcile:
+    post:
+      tags:
+      - Rekonsiliasi
+      operationId: reconcileJob
+      summary: Verifikasi ulang operasi yang belum pasti
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+              example:
+                state: unknown
+                usage: reserved
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      description: Scope jobs:reconcile. Hanya untuk unknown. Ambil bukti status dari penyedia berdasarkan referensi
+        tersimpan. Kunci percobaan, validasi hasil, periksa izin dan selesaikan kuota satu kali. Jika belum pasti,
+        tetap unknown tanpa mengirim permintaan generasi baru.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recheck'
+            example:
+              requestId: 00000000-0000-4000-8000-000000000001
+              attempt: 1
+components:
+  securitySchemes:
+    WorkerTLS:
+      type: mutualTLS
+      description: Sertifikat layanan dengan identitas pekerja tepercaya.
+    Lease:
+      type: http
+      scheme: bearer
+      description: Token singkat khusus pekerjaan, pemegang sewa, tujuan dan percobaan.
+  parameters: {}
+  responses:
+    Error400:
+      description: Permintaan tidak terbaca
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:invalid_request
+            title: Permintaan tidak terbaca
+            status: 400
+            code: invalid_request
+            requestId: 00000000-0000-4000-8000-000000000063
+    Error401:
+      description: Autentikasi diperlukan
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:unauthenticated
+            title: Autentikasi diperlukan
+            status: 401
+            code: unauthenticated
+            requestId: 00000000-0000-4000-8000-000000000063
+    Error403:
+      description: Aksi tidak diizinkan
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:forbidden
+            title: Aksi tidak diizinkan
+            status: 403
+            code: forbidden
+            requestId: 00000000-0000-4000-8000-000000000063
+    Error404:
+      description: Objek tidak tersedia
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:not_found
+            title: Objek tidak tersedia
+            status: 404
+            code: not_found
+            requestId: 00000000-0000-4000-8000-000000000063
+    Error409:
+      description: Versi atau keadaan berubah
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:stale_version
+            title: Versi atau keadaan berubah
+            status: 409
+            code: stale_version
+            requestId: 00000000-0000-4000-8000-000000000063
+            currentVersion: 4
+    Error413:
+      description: Muatan terlalu besar
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:too_large
+            title: Muatan terlalu besar
+            status: 413
+            code: too_large
+            requestId: 00000000-0000-4000-8000-000000000063
+    Error415:
+      description: Jenis media tidak didukung
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:unsupported_media
+            title: Jenis media tidak didukung
+            status: 415
+            code: unsupported_media
+            requestId: 00000000-0000-4000-8000-000000000063
+    Error422:
+      description: Isian tidak valid
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:invalid_input
+            title: Isian tidak valid
+            status: 422
+            code: invalid_input
+            requestId: 00000000-0000-4000-8000-000000000063
+    Error429:
+      description: Batas permintaan terlampaui
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:rate_limited
+            title: Batas permintaan terlampaui
+            status: 429
+            code: rate_limited
+            requestId: 00000000-0000-4000-8000-000000000063
+      headers:
+        Retry-After:
+          description: Jeda minimum dalam detik.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+    Error503:
+      description: Layanan sementara tidak tersedia
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:risetku:error:unavailable
+            title: Layanan sementara tidak tersedia
+            status: 503
+            code: unavailable
+            requestId: 00000000-0000-4000-8000-000000000063
+      headers:
+        Retry-After:
+          description: Jeda minimum dalam detik.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+  schemas:
+    Problem:
+      type: object
+      additionalProperties: false
+      required:
+      - type
+      - title
+      - status
+      - code
+      - requestId
+      properties:
+        type:
+          type: string
+          minLength: 1
+          maxLength: 160
+          format: uri
+        title:
+          type: string
+          minLength: 1
+          maxLength: 140
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        code:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[a-z][a-z_]*$
+        requestId:
+          type: string
+          format: uuid
+        currentVersion:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        field:
+          type: string
+          minLength: 1
+          maxLength: 100
+        resetAt:
+          type: string
+          format: date-time
+    ToolCall:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - arguments
+        properties:
+          name:
+            type: string
+            const: read_memory
+          arguments:
+            type: object
+            additionalProperties: false
+            properties: {}
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - arguments
+        properties:
+          name:
+            type: string
+            const: read_section
+          arguments:
+            type: object
+            additionalProperties: false
+            properties: {}
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - arguments
+        properties:
+          name:
+            type: string
+            const: find_evidence
+          arguments:
+            type: object
+            additionalProperties: false
+            required:
+            - source
+            properties:
+              source:
+                type: string
+                format: uuid
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - arguments
+        properties:
+          name:
+            type: string
+            const: check_alignment
+          arguments:
+            type: object
+            additionalProperties: false
+            properties: {}
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - arguments
+        properties:
+          name:
+            type: string
+            const: propose_task
+          arguments:
+            type: object
+            additionalProperties: false
+            required:
+            - title
+            properties:
+              title:
+                type: string
+                minLength: 1
+                maxLength: 140
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - arguments
+        properties:
+          name:
+            type: string
+            const: propose_decision
+          arguments:
+            type: object
+            additionalProperties: false
+            required:
+            - key
+            - value
+            properties:
+              key:
+                type: string
+                enum:
+                - topic
+                - question
+                - method
+                - population
+                - limits
+              value:
+                type: string
+                minLength: 1
+                maxLength: 400
+    Invocation:
+      type: object
+      additionalProperties: false
+      required:
+      - callId
+      - sequence
+      - attempt
+      - call
+      properties:
+        callId:
+          type: string
+          format: uuid
+        sequence:
+          type: integer
+          minimum: 1
+          maximum: 6
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 3
+        call:
+          $ref: '#/components/schemas/ToolCall'
+    ToolResult:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - result
+        properties:
+          name:
+            type: string
+            const: read_memory
+          result:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+              - key
+              - value
+              - origin
+              - version
+              properties:
+                key:
+                  type: string
+                  enum:
+                  - topic
+                  - question
+                  - method
+                  - population
+                  - limits
+                value:
+                  type: string
+                  minLength: 1
+                  maxLength: 800
+                origin:
+                  type: string
+                  minLength: 1
+                  maxLength: 120
+                version:
+                  type: integer
+                  minimum: 1
+                  maximum: 2147483647
+            minItems: 0
+            maxItems: 5
+            uniqueItems: true
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - result
+        properties:
+          name:
+            type: string
+            const: read_section
+          result:
+            type: object
+            additionalProperties: false
+            required:
+            - section
+            - revision
+            properties:
+              section:
+                type: string
+                minLength: 0
+                maxLength: 6000
+              revision:
+                type: integer
+                minimum: 1
+                maximum: 2147483647
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - result
+        properties:
+          name:
+            type: string
+            const: find_evidence
+          result:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+              - id
+              - source
+              - version
+              - locator
+              - quote
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                source:
+                  type: string
+                  format: uuid
+                version:
+                  type: integer
+                  minimum: 1
+                  maximum: 2147483647
+                locator:
+                  type: string
+                  minLength: 1
+                  maxLength: 240
+                quote:
+                  type: string
+                  minLength: 1
+                  maxLength: 3000
+            minItems: 0
+            maxItems: 8
+            uniqueItems: true
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - result
+        properties:
+          name:
+            type: string
+            const: check_alignment
+          result:
+            type: object
+            additionalProperties: false
+            required:
+            - status
+            - revision
+            properties:
+              status:
+                type: string
+                enum:
+                - missing
+                - term_found
+                - inspect
+              revision:
+                type: integer
+                minimum: 1
+                maximum: 2147483647
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - result
+        properties:
+          name:
+            type: string
+            const: propose_task
+          result:
+            type: object
+            additionalProperties: false
+            required:
+            - pending
+            properties:
+              pending:
+                type: integer
+                minimum: 1
+                maximum: 6
+      - type: object
+        additionalProperties: false
+        required:
+        - name
+        - result
+        properties:
+          name:
+            type: string
+            const: propose_decision
+          result:
+            type: object
+            additionalProperties: false
+            required:
+            - pending
+            properties:
+              pending:
+                type: integer
+                minimum: 1
+                maximum: 6
+    Recheck:
+      type: object
+      additionalProperties: false
+      required:
+      - requestId
+      - attempt
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 3
+    Settlement:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        required:
+        - state
+        - usage
+        properties:
+          state:
+            type: string
+            const: unknown
+          usage:
+            type: string
+            const: reserved
+      - type: object
+        additionalProperties: false
+        required:
+        - state
+        - usage
+        properties:
+          state:
+            type: string
+            const: succeeded
+          usage:
+            type: string
+            const: charged
+      - type: object
+        additionalProperties: false
+        required:
+        - state
+        - usage
+        properties:
+          state:
+            type: string
+            enum:
+            - failed
+            - cancelled
+            - stale
+          usage:
+            type: string
+            const: released
