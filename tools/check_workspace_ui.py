@@ -33,16 +33,53 @@ def check_workspace(page, base):
             re.I,
         )
         if output := os.getenv("WORKSPACE_SCREENSHOTS"):
-            page.screenshot(path=Path(output) / f"{name}-{width}.png", full_page=True)
+            page.screenshot(
+                path=Path(output) / f"{name}-{width}.png",
+                full_page=not page.locator("dialog[open]").count(),
+            )
 
     expect(page.locator(".vista")).to_contain_text("Buat proyek")
     expect(page.locator("main h1")).to_contain_text("Halo")
     layout(1440, "beranda")
+    create = page.get_by_role("dialog", name="Buat proyek penelitian")
+    start = page.get_by_role("button", name="Buat proyek", exact=True)
+    start.click()
+    expect(create).to_be_visible()
+    expect(page).to_have_url(base + "/beranda")
+    expect(create.locator('[name="name"]')).to_be_focused()
+    expect(create.locator('[name="stage"]')).to_have_value("explore")
+    fill("name", "   ")
+    click("Buat dan lanjutkan")
+    expect(create).to_be_visible()
+    # A rejected save keeps the fields available for correction and retry.
+    fill("name", "Riset mandiri")
+    page.route(
+        "**/api/v1/projects",
+        lambda route: route.fulfill(
+            status=422, json={"code": "invalid_input", "title": "Periksa isian."}
+        ),
+        times=1,
+    )
+    click("Buat dan lanjutkan")
+    expect(create.get_by_role("alert")).to_contain_text("Periksa isian.")
+    expect(create.locator('[name="name"]')).to_have_value("Riset mandiri")
+    page.keyboard.press("Escape")
+    expect(create).to_be_hidden()
+    expect(start).to_be_focused()
+    page.goto(base + "/proyek/baru?jalur=draft")
+    expect(create).to_be_visible()
+    expect(page).to_have_url(base + "/beranda")
+    expect(create.locator('[name="stage"]')).to_have_value("proposal")
+    create.get_by_role("button", name="Tutup").click()
+    page.reload()
+    expect(start).to_be_visible()
+    expect(create).to_have_count(0)
     click("Saya sudah punya draf")
+    expect(page).to_have_url(base + "/beranda")
     expect(page.locator('[name="stage"]')).to_have_value("proposal")
     fill("name", "Skripsi Rani")
     layout(360, "buat")
-    click("Lanjutkan")
+    click("Buat dan lanjutkan")
     click("Lanjutkan tanpa AI")
     expect(page.locator(".choice:has-text('Sudah punya draf') input")).to_be_checked()
     layout(360, "mulai")
@@ -50,6 +87,16 @@ def check_workspace(page, base):
     expect(page).to_have_url(re.compile("/naskah$"))
     root = page.url.removesuffix("/naskah")
     fill("body", "Perpustakaan digital dan kebiasaan membaca mahasiswa.")
+    # Cancelling a new project must leave the current editor and its text intact.
+    page.click(".mini-project")
+    click("Buat proyek baru")
+    expect(create).to_be_visible()
+    expect(page.locator("dialog[open]")).to_have_count(1)
+    expect(page).to_have_url(root + "/naskah")
+    click("Batal")
+    expect(page.locator('[name="body"]')).to_have_value(
+        re.compile("Perpustakaan digital")
+    )
     click("Simpan naskah")
     saved()
     page.reload()
@@ -125,9 +172,20 @@ def check_workspace(page, base):
         ("Sudah punya topik", "eksplorasi", "Minat baca mahasiswa"),
         ("Belum tahu topiknya", "eksplorasi", "Media belajar"),
     ]:
-        page.goto(base + "/proyek/baru")
+        if route == "pustaka":
+            page.click(".switch")
+            click("Buat proyek baru")
+            expect(page).to_have_url(root)
+        elif entry == "Sudah punya topik":
+            page.goto(base + "/proyek")
+            start.click()
+            expect(page).to_have_url(base + "/proyek")
+        else:
+            page.goto(base + "/proyek/baru")
+            expect(page).to_have_url(base + "/beranda")
+        expect(create).to_be_visible()
         fill("name", title)
-        click("Lanjutkan")
+        click("Buat dan lanjutkan")
         if route == "pustaka":
             click("Atur nanti")
             expect(page.locator(".vista")).to_contain_text("Lanjutkan persiapan")
@@ -156,9 +214,7 @@ def check_workspace(page, base):
     menu = page.get_by_role("dialog", name="Proyek saya")
     expect(menu.locator(".pick")).to_have_count(4)
     expect(menu.locator(".pick[aria-current]")).to_contain_text("Media belajar")
-    expect(menu.get_by_text("Buat proyek baru")).to_have_attribute(
-        "href", "/proyek/baru"
-    )
+    expect(menu.get_by_role("button", name="Buat proyek baru")).to_be_visible()
     layout(1440, "pilih-proyek")
     page.set_viewport_size({"width": 1024, "height": 620})
     assert menu.evaluate("el=>el.getBoundingClientRect().bottom <= innerHeight")
@@ -172,6 +228,16 @@ def check_workspace(page, base):
     page.goto(base + "/beranda")
     expect(page.locator(".switch")).to_contain_text("Skripsi Rani")
     expect(page.locator(".vista a")).to_have_attribute("href", re.compile("/tinjauan$"))
+    page.click(".switch")
+    click("Buat proyek baru")
+    expect(create).to_be_visible()
+    expect(create.locator('[name="name"]')).to_have_value("")
+    for width in (1440, 768, 390, 360):
+        layout(width, "modal-proyek")
+        assert create.evaluate("el=>el.scrollWidth <= el.clientWidth")
+    click("Batal")
+    expect(page).to_have_url(base + "/beranda")
+    expect(page.locator("progress")).to_have_attribute("value", "13")
     page.set_viewport_size({"width": 390, "height": 844})
     page.click(".mini-project")
     expect(menu.locator(".pick")).to_have_count(4)

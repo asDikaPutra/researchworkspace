@@ -62,7 +62,7 @@ try {
   await check("/api/v1/projects", /unauthenticated/, 401);
   await check("/masuk", /Selamat datang/);
   await check("/proyek", /Proyek saya/);
-  await check("/proyek/baru", /Buat proyek baru/);
+  await check("/proyek/baru", /Beranda/);
   await check("/", /Dari ide sampai seminar/);
   await check("/beranda", /Beranda/);
   await check("/lab/workspace/index.html", /./, 404);

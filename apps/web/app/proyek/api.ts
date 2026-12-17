@@ -61,7 +61,7 @@ export class ApiError extends Error {
 
 export function safeNextPath(raw: string | null | undefined): string | null {
   if (!raw) return null;
-  if (raw === "/beranda") return raw;
+  if (/^\/beranda(?:\?buat=(?:proyek|draf))?$/.test(raw)) return raw;
   if (!/^\/proyek(?:\/[A-Za-z0-9-]+)*$/.test(raw)) return null;
   return raw;
 }
@@ -70,7 +70,10 @@ export function redirectToLogin(currentPath?: string) {
   const path =
     currentPath ??
     (typeof window !== "undefined" ? window.location.pathname : "/proyek");
-  const safe = safeNextPath(path);
+  const safe =
+    path === "/beranda" && typeof window !== "undefined"
+      ? (safeNextPath(path + window.location.search) ?? path)
+      : safeNextPath(path);
   const params = new URLSearchParams({ sesi: "habis" });
   if (safe) params.set("next", safe);
   window.location.replace("/masuk?" + params.toString());

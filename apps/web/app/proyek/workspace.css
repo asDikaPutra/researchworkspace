@@ -1084,3 +1084,90 @@ body:has(dialog[open]) {
     }
   }
 }
+
+.rw dialog.create-project {
+  width: min(608px, 94vw);
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+.rw .create-project > .stack {
+  padding: 24px 28px 0;
+  gap: 16px;
+}
+.rw .create-project h2 {
+  font-size: 23px;
+  color: #193e3b;
+}
+.rw .create-project > .stack > .spread {
+  flex-wrap: nowrap;
+}
+.rw .create-project #project-hint {
+  margin-top: -10px;
+}
+.rw .create-project form {
+  gap: 18px;
+}
+.rw .create-project fieldset {
+  gap: 16px;
+}
+.rw .create-project .pair {
+  gap: 16px;
+}
+.rw .create-project :is(input, select) {
+  padding: 10px 12px;
+}
+.rw .create-project .create-actions {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 23px;
+  position: sticky;
+  bottom: 0;
+  background: white;
+  align-items: center;
+}
+.rw .create-actions .text {
+  align-self: center;
+  padding-inline: 8px;
+  min-height: 44px;
+}
+@media (max-width: 550px) {
+  .rw .create-project > .stack {
+    padding: 16px 18px 0;
+    gap: 12px;
+  }
+  .rw .create-project h2 {
+    font-size: 19px;
+  }
+  .rw .create-project #project-hint {
+    margin-top: -6px;
+    font-size: 14px;
+  }
+  .rw .create-project label {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .rw .create-project :is(form, fieldset, .pair) {
+    gap: 12px;
+  }
+  .rw .create-project .create-actions {
+    padding: 12px 0 16px;
+    gap: 5px;
+  }
+  .rw .create-actions .action {
+    font-size: 14px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+}
+.rw .create-project::backdrop {
+  background: #112f3e66;
+  backdrop-filter: blur(3px);
+}
+.rw .create-project :is(input, select):focus-visible {
+  border-color: var(--green);
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 4px #0aa9731c;
+}
+.rw .create-project :is(input, select) {
+  scroll-margin-bottom: 88px;
+}

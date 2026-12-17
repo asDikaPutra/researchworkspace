@@ -1,15 +1,16 @@
+import { CreateButton } from "./create-project";
 import { Art, LineIcon } from "./art";
 
-export function NewLinks() {
+export function NewProjectActions() {
   return (
     <div className="row">
-      <a href="/proyek/baru" className="action">
+      <CreateButton className="action">
         <LineIcon name="plus" />
         Buat proyek
-      </a>
-      <a className="text" href="/proyek/baru?jalur=draft">
+      </CreateButton>
+      <CreateButton draft className="text">
         Saya sudah punya draf <LineIcon name="arrowRight" />
-      </a>
+      </CreateButton>
     </div>
   );
 }
@@ -26,7 +27,7 @@ export function Welcome({ name }: { name: string }) {
             Mulai dari ide, sumber bacaan, atau draf yang sudah kamu tulis.
             Judul penelitian bisa menyusul.
           </p>
-          <NewLinks />
+          <NewProjectActions />
         </div>
       </section>
       <div className="benefits">

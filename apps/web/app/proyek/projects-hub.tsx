@@ -8,7 +8,7 @@ import {
 } from "./api";
 import { Art, LineIcon } from "./art";
 import { Shell, Restore, useAction, useData } from "./shell";
-import { NewLinks } from "./welcome";
+import { NewProjectActions } from "./welcome";
 
 async function loadProjects(signal: AbortSignal) {
   const session = await fetchSession(signal);
@@ -36,7 +36,7 @@ export function ProjectsHub() {
       )}
       <div className="spread">
         <h1>{title}</h1>
-        {!archived && <NewLinks />}
+        {!archived && <NewProjectActions />}
       </div>
 
       <section className="card stack">

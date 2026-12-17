@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
-import { CreateProject } from "./create-project";
-import "../workspace.css";
+// Keep bookmarked links working without rendering a separate creation screen.
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Buat proyek baru · Risetku",
-  referrer: "no-referrer",
-};
-
-export default function BaruPage() {
-  return <CreateProject />;
+export default async function LegacyCreateProject({
+  searchParams,
+}: {
+  searchParams: Promise<{ jalur?: string | string[] }>;
+}) {
+  const { jalur } = await searchParams;
+  redirect(jalur === "draft" ? "/beranda?buat=draf" : "/beranda?buat=proyek");
 }

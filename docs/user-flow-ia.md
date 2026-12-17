@@ -52,7 +52,7 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 | U04 · Pemulihan | /pulihkan | Minta tautan, ganti kata sandi, lalu masuk ulang di U03. |
 | A01 · Beranda | /beranda | Tampilkan I01 langsung untuk proyek terakhir atau tawarkan A03 jika tidak ada proyek aktif. |
 | A02 · Proyek saya | /proyek | Cari proyek aktif, pulihkan arsip, atau buka I01. |
-| A03 · Buat proyek | /proyek/baru | Simpan nama kerja, jenjang, bidang, bahasa dan tahap. Lanjut ke A04. |
+| A03 · Buat proyek | Modal di Beranda, Proyek saya atau pemilih proyek | Isi nama kerja, jenjang, bidang, bahasa dan tahap. Setelah tersimpan, lanjut ke A04. |
 | A04 · Persiapan | P/mulai | Tentukan pedoman dan titik masuk ke E01, P01 atau N01. |
 | A05 · Akun | /akun | Kelola akses, ambil data pribadi, keluar atau hapus akun dengan autentikasi ulang. |
 | I01 · Beranda proyek | P | Tautan langsung ke Beranda untuk proyek tertentu. Lihat progres dan buka tugas prioritas. |
@@ -61,6 +61,8 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 | E01 · Eksplorasi | P/eksplorasi | Bandingkan topik, lanjut ke I03 atau cari literatur di P01. |
 
 **Pemilihan proyek.** Saat masuk tanpa tautan khusus, buka proyek terakhir yang masih aktif untuk akun itu di peramban ini. Jika pilihan tidak tersedia, buka proyek aktif yang paling baru dibuat. Tautan langsung tetap merujuk pada proyek yang dipilih di tab tersebut.
+
+**Modal pembuatan.** Tombol Batal, tombol tutup dan Escape mengembalikan pengguna ke halaman sebelumnya tanpa menghapus isian halaman itu. Saat penyimpanan berlangsung, formulir terkunci. Tautan lama `/proyek/baru` membuka modal di Beranda dan tetap mengenali `?jalur=draft`.
 
 **Keadaan kosong.** Beranda pertama menawarkan “Buat proyek” dan “Saya sudah punya draf”. Pilihan kedua mengisi titik masuk A04 tanpa melewati penetapan pemilik atau pedoman. Jika persiapan ditunda, proyek tersimpan menawarkan “Lanjutkan persiapan”.
 
