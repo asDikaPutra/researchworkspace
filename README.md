@@ -1,8 +1,21 @@
 # Research Workspace
 
-Ruang kerja penelitian untuk mahasiswa S1 dan S2. Mahasiswa dapat menelusuri alasan keputusan, memeriksa bukti dan menilai dampak revisi sebelum mengubah proposal.
+Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa dapat menelusuri alasan keputusan, memeriksa bukti dan menilai dampak revisi sebelum mengubah proposal.
 
-**Tahap proyek** · Perancangan produk. Repositori ini berisi dokumen rancangan. Implementasi aplikasi dan uji pengguna belum dilakukan di sini.
+**Tahap proyek** · Perancangan produk. Repositori ini memuat rancangan dan prototipe interaktif lokal. Layanan produksi dan uji pengguna masih perlu dikerjakan.
+
+## UI/UX · Risetku v0.1
+
+[Panduan desain](DESIGN.md) · [Kode prototipe](prototype/) · [Pratinjau PDF](docs/risetku-ui.pdf)
+
+Buka `prototype/index.html` setelah mengunduh seluruh repositori, atau buat satu berkas mandiri dari direktori utama dengan `python tools/bundle.py Risetku.html`. Buka berkas tersebut di peramban. Semua aset tersedia lokal.
+
+- **S1** · Buka Pustaka, tautkan Artikel A dan perbaiki klaim di Naskah. Periksa riwayat versi dan ekspor draf dari Seminar.
+- **S2** · Klik Skripsi Rani dan beralih ke tesis Arif. Buka Tinjauan, lihat dampak dan batalkan. Ulangi dengan konfirmasi, perbarui kriteria sampel dan konfirmasi hasil.
+- **Mentor** · Pilih Simulasi tinjauan di Pengaturan untuk melihat respons tetap. Tidak ada koneksi AI atau pengiriman data.
+- **Penyimpanan** · Data latihan disimpan di peramban jika tersedia. Perilaku berkas lokal bisa berbeda antarperamban. Gunakan satu tab dan data sintetis. Pengaturan menyediakan penghapusan seluruh latihan.
+
+Untuk mengulang uji interaksi, gunakan Python dengan Playwright dan Chromium pada PATH. Jalankan `python tools/check_ui.py folder-hasil` dengan direktori keluaran baru di luar repositori. Skrip membuat paket HTML, tangkapan layar dan DOCX latihan. Uji memakai rute lokal yang dicegat Playwright tanpa membuka situs eksternal.
 
 ## User Flow & Information Architecture v0.1
 
