@@ -2,7 +2,25 @@
 
 Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa dapat menelusuri alasan keputusan, memeriksa bukti dan menilai dampak revisi sebelum mengubah proposal.
 
-**Tahap proyek** · Perancangan produk. Repositori ini memuat rancangan dan prototipe interaktif lokal. Layanan produksi dan uji pengguna masih perlu dikerjakan.
+**Tahap proyek** · Sprint 0. Next.js menyajikan beranda latihan. NestJS dengan Fastify memeriksa kesiapan PostgreSQL dan pgvector. Prototipe penelitian masih menyimpan perubahan di peramban. Akun dan operasi bisnis akan diimplementasikan mulai Sprint 1.
+
+## Implementation Roadmap & Engineering Setup · v0.1
+
+[Roadmap](IMPLEMENTATION_ROADMAP.md) · [PDF delapan halaman](docs/implementation-roadmap.pdf) · [Instalasi, pengujian dan migrasi](ENGINEERING.md)
+
+Gunakan Node.js 24, npm 11, Python 3.12 dan Docker Compose v2. Jalankan dari akar repositori dengan Bash.
+
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r infra/requirements.txt
+npm ci
+npm run setup
+npm run db:up
+npm run dev
+~~~
+
+Buka [Risetku lokal](http://127.0.0.1:3000) dan [status kesiapan](http://127.0.0.1:3000/health/ready). Gunakan data contoh. Hentikan server dev lebih dulu sebelum menjalankan pemeriksaan lengkap di panduan pengembangan.
 
 ## API Specification · v0.1
 

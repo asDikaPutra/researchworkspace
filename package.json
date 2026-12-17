@@ -1,0 +1,38 @@
+{
+  "name": "risetku",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "24.x",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "setup": "node tools/setup.mjs",
+    "db:up": "node tools/prepare-db.mjs && docker compose up -d --wait --wait-timeout 120 db",
+    "db:stop": "docker compose stop db",
+    "db:test": "python tools/test_db.py",
+    "generate": "npm run generate -w @risetku/contracts && node tools/prepare-lab.mjs",
+    "dev": "npm run generate && concurrently -k -n api,web \"npm run dev -w @risetku/api\" \"npm run dev -w @risetku/web\"",
+    "build": "npm run generate && npm run build -w @risetku/api && npm run build -w @risetku/web",
+    "start": "concurrently -k -n api,web \"npm start -w @risetku/api\" \"npm start -w @risetku/web\"",
+    "lint": "eslint apps tools/*.mjs",
+    "typecheck": "npm run generate && npm run typecheck --workspaces --if-present",
+    "test": "node --test ai/*.test.mjs && npm test -w @risetku/api",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && python api/check.py",
+    "smoke": "node tools/smoke.mjs",
+    "format": "prettier --write apps packages tools/{prepare-db,prepare-lab,setup,smoke}.mjs eslint.config.mjs package.json",
+    "format:check": "prettier --check apps packages tools/{prepare-db,prepare-lab,setup,smoke}.mjs eslint.config.mjs package.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.50.0"
+  }
+}

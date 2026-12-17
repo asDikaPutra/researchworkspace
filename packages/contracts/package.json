@@ -1,0 +1,13 @@
+{
+  "name": "@risetku/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "types": "public.d.ts",
+  "scripts": {
+    "generate": "openapi-typescript ../../api/openapi.yaml -o public.d.ts && openapi-typescript ../../api/internal.yaml -o internal.d.ts",
+    "typecheck": "tsc --noEmit --strict --target es2022 --module nodenext public.d.ts internal.d.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0"
+  }
+}
