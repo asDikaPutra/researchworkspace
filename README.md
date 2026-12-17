@@ -2,7 +2,7 @@
 
 Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa dapat menelusuri alasan keputusan, memeriksa bukti dan menilai dampak revisi sebelum mengubah proposal.
 
-**Ruang kerja** · Setelah masuk, buka Beranda untuk melanjutkan proyek terakhir atau membuat proyek. Pilih pedoman kampus dan mulai dari ide, topik, sumber, atau draf. Ikhtisar merangkum tugas wajib, hasil yang dikonfirmasi dan prioritas. Materi penelitian tersimpan di PostgreSQL melalui API proyek. Peramban hanya menyimpan ID proyek terakhir per akun. Jalankan `npm run db:up` sebelum menjalankan versi ini agar migrasi 007 diterapkan.
+**Ruang kerja** · Setelah masuk, Beranda langsung menampilkan progres dan prioritas proyek terakhir yang dibuka di peramban ini. Jika proyek itu sudah diarsipkan atau tidak dapat diakses, Beranda membuka proyek aktif terbaru. Tanpa proyek aktif, kamu bisa membuat proyek dari ide, topik, sumber, atau draf. Klik nama proyek untuk berpindah, membuat proyek baru, atau membuka **Kelola semua proyek**. Materi penelitian tersimpan di PostgreSQL melalui API proyek. Peramban hanya menyimpan ID proyek terakhir per akun. Jalankan `npm run db:up` sebelum menjalankan versi ini agar migrasi 007 diterapkan.
 
 Alur manual mencakup referensi yang dimasukkan sendiri, naskah per bagian, catatan bimbingan dan pencetakan. Pembaca PDF, ekspor DOCX dan percakapan Mentor AI masih terpisah dari aplikasi. Pengaturan menampilkan izin AI efektif dan kuota bila tersedia.
 

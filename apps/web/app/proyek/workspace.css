@@ -1042,3 +1042,45 @@ body:has(dialog[open]) {
     max-width: 74%;
   }
 }
+
+.rw .project-list {
+  display: grid;
+  gap: 6px;
+  max-height: 37dvh;
+  overflow: auto;
+  padding: 5px;
+  margin: -5px;
+}
+.rw .project-list .pick[aria-current] {
+  background: var(--active);
+  border-color: #aadfc6;
+  color: var(--brand);
+}
+.rw .project-menu {
+  width: min(348px, 94vw);
+  border: 1px solid var(--line);
+}
+.rw .project-menu > .stack {
+  padding: 16px;
+  gap: 10px;
+}
+.rw .project-menu .action {
+  width: 100%;
+  margin-block: 5px;
+}
+@media (min-width: 981px) and (min-height: 600px) {
+  @supports (position-anchor: --switcher) {
+    .rw .switch {
+      anchor-name: --switcher;
+    }
+    .rw dialog.project-menu {
+      position-anchor: --switcher;
+      margin: 0;
+      inset: calc(anchor(bottom) + 8px) auto auto anchor(left);
+      max-height: calc(100dvh - 192px);
+    }
+    .rw .project-menu::backdrop {
+      background: #162f411a;
+    }
+  }
+}

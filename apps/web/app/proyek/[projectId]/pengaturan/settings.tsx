@@ -35,7 +35,7 @@ function Settings({ ctx }: { ctx: Context }) {
       <div className="spread">
         <h1>Pengaturan proyek</h1>
         <a className="text" href={root}>
-          Ke ikhtisar
+          Ke Beranda
         </a>
       </div>
       <form

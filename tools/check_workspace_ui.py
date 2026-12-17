@@ -35,7 +35,7 @@ def check_workspace(page, base):
         if output := os.getenv("WORKSPACE_SCREENSHOTS"):
             page.screenshot(path=Path(output) / f"{name}-{width}.png", full_page=True)
 
-    page.goto(base + "/beranda")
+    expect(page.locator(".vista")).to_contain_text("Buat proyek")
     expect(page.locator("main h1")).to_contain_text("Halo")
     layout(1440, "beranda")
     click("Saya sudah punya draf")
@@ -61,10 +61,10 @@ def check_workspace(page, base):
     click("Tandai selesai")
     expect(page.locator(".done")).to_have_count(1)
     page.click(".mobile")
-    page.locator("dialog nav").get_by_text("Ikhtisar").click()
+    page.locator("dialog nav").get_by_text("Beranda").click()
     expect(page.locator("progress")).to_have_attribute("value", "14")
     for width in (360, 390, 768, 1024, 1440):
-        layout(width, "ikhtisar")
+        layout(width, "beranda-proyek")
         assert page.locator(".desktop:visible, .mobile:visible").count() == 1
     click("Lanjutkan riset")
     fill("topic", "Literasi digital")
@@ -97,8 +97,13 @@ def check_workspace(page, base):
     expect(page.locator(".printout")).to_be_visible()
     page.emulate_media(media="screen")
     page.goto(base + "/beranda")
-    click("Lanjutkan riset")
-    expect(page).to_have_url(root)
+    expect(page.locator(".top h2")).to_have_text("Beranda")
+    expect(page.locator(".rail nav a[aria-current]")).to_have_text("Beranda")
+    expect(page.locator(".switch")).to_contain_text("Skripsi Rani")
+    expect(page.locator(".journey")).to_be_visible()
+    expect(page.locator(".vista a")).to_have_attribute(
+        "href", re.compile("/eksplorasi$")
+    )
     expect(page.locator("progress")).to_have_attribute("value", "13")
     click("Lihat semua")
     page.get_by_role("button", name="Prioritaskan Tinjau sampel", exact=True).click()
@@ -108,19 +113,25 @@ def check_workspace(page, base):
     click("Pengaturan")
     click("Arsipkan proyek")
     click("Ya, arsipkan")
+    expect(page.get_by_text("Pulihkan", exact=True)).to_be_visible()
+    page.goto(base + "/beranda")
+    expect(page.locator(".vista")).to_contain_text("Buat proyek")
+    click("Arsip")
     click("Pulihkan")
     expect(page).to_have_url(root)
     expect(page.locator("progress")).to_have_attribute("value", "13")
-    for entry, route in [
-        ("Punya sumber bacaan", "pustaka"),
-        ("Sudah punya topik", "eksplorasi"),
-        ("Belum tahu topiknya", "eksplorasi"),
+    for entry, route, title in [
+        ("Punya sumber bacaan", "pustaka", "Literasi digital"),
+        ("Sudah punya topik", "eksplorasi", "Minat baca mahasiswa"),
+        ("Belum tahu topiknya", "eksplorasi", "Media belajar"),
     ]:
         page.goto(base + "/proyek/baru")
-        fill("name", entry)
+        fill("name", title)
         click("Lanjutkan")
         if route == "pustaka":
             click("Atur nanti")
+            expect(page.locator(".vista")).to_contain_text("Lanjutkan persiapan")
+            page.goto(base + "/beranda")
             click("Lanjutkan persiapan")
             page.locator('input[type="checkbox"]').first.check()
             fill("origin", "Pedoman Fakultas")
@@ -133,6 +144,58 @@ def check_workspace(page, base):
         click("Mulai riset")
         expect(page).to_have_url(re.compile("/" + route + "$"))
         expect(page.locator(".editor")).to_be_visible()
+    # A stale ID must not expose an inaccessible project or force manual selection.
+    page.evaluate("""() => {
+      const key=Object.keys(localStorage).find(k=>k.startsWith("risetku:last:"));
+      localStorage.setItem(key,crypto.randomUUID());
+    }""")
+    # Reopen an older project and verify the chosen one wins over creation order.
+    page.goto(base + "/beranda")
+    expect(page.locator(".switch")).to_contain_text("Media belajar")
+    page.click(".switch")
+    menu = page.get_by_role("dialog", name="Proyek saya")
+    expect(menu.locator(".pick")).to_have_count(4)
+    expect(menu.locator(".pick[aria-current]")).to_contain_text("Media belajar")
+    expect(menu.get_by_text("Buat proyek baru")).to_have_attribute(
+        "href", "/proyek/baru"
+    )
+    layout(1440, "pilih-proyek")
+    page.set_viewport_size({"width": 1024, "height": 620})
+    assert menu.evaluate("el=>el.getBoundingClientRect().bottom <= innerHeight")
+    page.keyboard.press("Escape")
+    expect(menu).to_be_hidden()
+    page.set_viewport_size({"width": 1440, "height": 960})
+    page.click(".switch")
+    menu.get_by_text("Skripsi Rani").click()
+    expect(page).to_have_url(root)
+    expect(page.locator("progress")).to_have_attribute("value", "13")
+    page.goto(base + "/beranda")
+    expect(page.locator(".switch")).to_contain_text("Skripsi Rani")
+    expect(page.locator(".vista a")).to_have_attribute("href", re.compile("/tinjauan$"))
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.click(".mini-project")
+    expect(menu.locator(".pick")).to_have_count(4)
+    layout(390, "pilih-proyek")
+    menu.get_by_text("Kelola semua proyek").click()
+    expect(page).to_have_url(base + "/proyek")
+    page.fill('input[name="q"]', "Skripsi Rani")
+    click("Cari")
+    expect(page.locator("main .item")).to_have_count(1)
+    click("Skripsi Rani")
+    expect(page.locator("progress")).to_have_attribute("value", "13")
+    page.set_viewport_size({"width": 1440, "height": 960})
+    click("Pengaturan")
+    click("Arsipkan proyek")
+    click("Ya, arsipkan")
+    expect(page.get_by_text("Pulihkan", exact=True)).to_be_visible()
+    page.goto(base + "/beranda")
+    expect(page.locator(".switch")).to_contain_text("Media belajar")
+    expect(page.locator("progress")).to_have_attribute("value", "0")
+    page.click(".switch")
+    expect(menu.locator(".pick")).to_have_count(3)
+    menu.get_by_text("Literasi digital").click()
+    expect(page.locator(".switch")).to_contain_text("Literasi digital")
+    expect(page.locator(".vista a")).to_have_attribute("href", re.compile("/pustaka$"))
     assert not errors, errors
     print(
         "OK · proyek, persiapan, tujuh bagian, tugas, arsip, pemulihan dan empat titik awal"

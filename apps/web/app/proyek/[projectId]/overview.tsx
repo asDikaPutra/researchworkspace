@@ -115,20 +115,20 @@ function Profile({ ctx }: { ctx: Context }) {
 }
 export function ProjectOverview({
   projectId,
-  area = "ikhtisar",
+  area = "beranda",
 }: {
-  projectId: string;
-  area?: "ikhtisar" | "tugas" | "profil" | Area;
+  projectId?: string;
+  area?: "beranda" | "tugas" | "profil" | Area;
 }) {
   return (
     <ProjectFrame projectId={projectId} section={area}>
       {(ctx) =>
-        area === "ikhtisar" ? (
+        area === "beranda" ? (
           <Dashboard ctx={ctx} />
         ) : area === "profil" || area === "tugas" ? (
           <>
-            <nav className="row tabs" aria-label="Ikhtisar">
-              <a href={ctx.root}>Ikhtisar</a>
+            <nav className="row tabs" aria-label="Beranda">
+              <a href={ctx.root}>Beranda</a>
               <a
                 aria-current={area === "tugas" ? "page" : undefined}
                 href={ctx.root + "/tugas"}

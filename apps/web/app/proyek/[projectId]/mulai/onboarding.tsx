@@ -52,7 +52,7 @@ function Setup({ ctx }: { ctx: Context }) {
           <h1>Mulai dari mana?</h1>
           <p>
             {MODE_LABELS[policy.effectiveMode]} · Semua bagian bisa kamu buka
-            kembali dari Ikhtisar.
+            kembali dari Beranda.
           </p>
           <fieldset className="pair">
             <legend className="sr">Pilih titik awal</legend>

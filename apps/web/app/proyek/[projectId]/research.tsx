@@ -406,7 +406,7 @@ export function ResearchArea({ area, ctx }: { area: Area; ctx: Context }) {
   return (
     <>
       <a href={ctx.root} className="text">
-        ← Kembali ke ikhtisar
+        ← Kembali ke Beranda
       </a>
       <div className="columns">
         <section className="card stack editor">

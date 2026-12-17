@@ -3,7 +3,7 @@ import { ProjectOverview } from "./overview";
 import "../workspace.css";
 
 export const metadata: Metadata = {
-  title: "Ikhtisar proyek · Risetku",
+  title: "Beranda · Risetku",
   referrer: "no-referrer",
 };
 

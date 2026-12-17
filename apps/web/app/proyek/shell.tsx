@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Welcome } from "./welcome";
 import { Art, LineIcon, type ArtName } from "./art";
 import {
   ApiError,
@@ -28,7 +29,7 @@ export const modules = {
 export type Area = keyof typeof modules;
 export const areas = Object.keys(modules) as Area[];
 export const subpages = {
-  ikhtisar: "Ikhtisar",
+  beranda: "Beranda",
   tugas: "Peta kerja",
   profil: "Profil penelitian",
   pengaturan: "Pengaturan proyek",
@@ -46,7 +47,7 @@ export type Context = {
 export function field(data: FormData, key: string) {
   return String(data.get(key) ?? "").trim();
 }
-export function lastKey(session: Session) {
+function lastKey(session: Session) {
   return "risetku:last:" + session.accountId;
 }
 function message(error: unknown) {
@@ -138,11 +139,13 @@ export function Modal({
   close,
   children,
   drawer = false,
+  anchored = false,
 }: {
   title: string;
   close: () => void;
   children: ReactNode;
   drawer?: boolean;
+  anchored?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -154,7 +157,7 @@ export function Modal({
     <dialog
       ref={ref}
       aria-label={title}
-      className={drawer ? "drawer" : ""}
+      className={drawer ? "drawer" : anchored ? "project-menu" : ""}
       onCancel={close}
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
@@ -174,31 +177,41 @@ export function Modal({
 }
 function Switcher({ project }: { project: Project }) {
   const { data, error } = useData(recent);
+  const others = data?.items.filter((p) => p.id !== project.id) ?? [];
   return (
     <>
+      <div className="project-list">
+        {[project, ...others].map((p) => (
+          <a
+            key={p.id}
+            href={"/proyek/" + p.id}
+            className="pick"
+            aria-current={p.id === project.id ? "true" : undefined}
+          >
+            <Art name="cap" />
+            <span className="grow">
+              {p.name}
+              <small>
+                {p.degree}
+                {p.field && " · " + p.field}
+              </small>
+            </span>
+            {p.id === project.id && <LineIcon name="check" />}
+          </a>
+        ))}
+        {!data && <p role="status">{error || "Memuat proyek…"}</p>}
+      </div>
+      <a className="action outline" href="/proyek/baru">
+        <LineIcon name="plus" /> Buat proyek baru
+      </a>
+      <a className="text" href="/proyek">
+        <Art name="books" size={20} />
+        Kelola semua proyek
+      </a>
       <a className="text" href={"/proyek/" + project.id + "/pengaturan"}>
         <LineIcon name="settings" />
         Pengaturan proyek ini
       </a>
-      {data ? (
-        data.items.map((p) => (
-          <a className="pick" key={p.id} href={"/proyek/" + p.id}>
-            <Art name="cap" />
-            {p.name}
-            {p.id === project.id && <LineIcon name="check" />}
-          </a>
-        ))
-      ) : (
-        <p>{error || "Memuat proyek…"}</p>
-      )}
-      <div className="spread">
-        <a className="text" href="/proyek">
-          Semua proyek
-        </a>
-        <a className="action" href="/proyek/baru">
-          Buat proyek
-        </a>
-      </div>
     </>
   );
 }
@@ -264,13 +277,15 @@ export function Shell({
   }
   const nav = (
     <>
-      <a className="brand" href="/beranda">
+      <a className="brand" href={root || "/beranda"}>
         <Art name="logo" size={35} />
         Risetku
       </a>
       {project && (
         <button
           className="switch"
+          aria-haspopup="dialog"
+          aria-expanded={modal === "Proyek saya"}
           aria-label={"Ganti proyek, " + project.name}
           onClick={() => show("Proyek saya")}
         >
@@ -291,10 +306,10 @@ export function Shell({
         {project ? (
           <>
             {link(
-              "Ikhtisar",
+              "Beranda",
               "home",
               root,
-              ["ikhtisar", "tugas", "profil", "mulai"].includes(section ?? ""),
+              ["beranda", "tugas", "profil", "mulai"].includes(section ?? ""),
             )}
             {areas.map((key) =>
               link(
@@ -325,7 +340,7 @@ export function Shell({
         )}
         <a href="/akun">
           <LineIcon name="shield" size={20} />
-          Keamanan akun
+          Akun saya
         </a>
       </nav>
     </>
@@ -360,9 +375,11 @@ export function Shell({
               {project && (
                 <button
                   className="mini-project"
+                  aria-haspopup="dialog"
+                  aria-label={"Ganti proyek, " + project.name}
                   onClick={() => show("Proyek saya")}
                 >
-                  {project.name}
+                  {project.name} <LineIcon name="chevronDown" size={13} />
                 </button>
               )}
             </div>
@@ -401,6 +418,7 @@ export function Shell({
           key={modal}
           title={modal}
           drawer={modal === "Menu"}
+          anchored={modal === "Proyek saya" && !compact}
           close={() => show("")}
         >
           {modal === "Menu" ? (
@@ -431,7 +449,7 @@ export function Shell({
                 <b>{session.name}</b>
                 <p>{session.email}</p>
               </div>
-              <a className="pick" href="/beranda">
+              <a className="pick" href={root || "/beranda"}>
                 Beranda
               </a>
               <a className="pick" href="/proyek">
@@ -483,20 +501,44 @@ export function Restore({
     </div>
   );
 }
+const projectIdPattern = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+
+// The saved ID is only a hint. Recheck access and archive status on every visit.
+async function currentProject(session: Session, signal: AbortSignal) {
+  let lastId: string | null = null;
+  try {
+    lastId = localStorage.getItem(lastKey(session));
+  } catch {}
+  if (lastId && projectIdPattern.test(lastId)) {
+    try {
+      const project = await getProject(lastId, signal);
+      if (!project.archived) return project;
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 404)) throw error;
+    }
+  }
+  const { items } = await listProjects({ archived: false, limit: 1 }, signal);
+  return items[0];
+}
+
 export function ProjectFrame({
   projectId,
   section,
   children,
 }: {
-  projectId: string;
+  projectId?: string;
   section: Section;
   children: (ctx: Context) => ReactNode;
 }) {
   const [load] = useState(() => async (signal: AbortSignal) => {
     const session = await fetchSession(signal);
-    if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(projectId))
+    if (projectId !== undefined && !projectIdPattern.test(projectId))
       throw new ApiError(404, "not_found", "Proyek tidak tersedia.");
-    const project = await getProject(projectId, signal);
+    const project =
+      projectId === undefined
+        ? await currentProject(session, signal)
+        : await getProject(projectId, signal);
+    if (!project) return { session };
     const work = project.archived
       ? undefined
       : await getWorkspace(project.id, signal);
@@ -510,6 +552,12 @@ export function ProjectFrame({
   const [updated, replace] = useState<Workspace>();
   if (!data) return waiting;
   const { session, project } = data;
+  if (!project)
+    return (
+      <Shell session={session} title="Beranda">
+        <Welcome name={session.name} />
+      </Shell>
+    );
   const work = updated ?? data.work;
   const root = "/proyek/" + project.id;
   if (!work)

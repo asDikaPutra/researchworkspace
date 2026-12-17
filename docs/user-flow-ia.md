@@ -28,7 +28,7 @@ Bagaimana mahasiswa memulai penelitian, menemukan bukti dan menuntaskan revisi t
 
 | Tujuan utama | Hal yang dicari mahasiswa | Lokasi di dalamnya |
 | --- | --- | --- |
-| Ikhtisar | Apa yang perlu saya kerjakan sekarang? | Ringkasan, peta kerja, profil dan keputusan |
+| Beranda | Apa yang perlu saya kerjakan sekarang? | Ringkasan, peta kerja, profil dan keputusan |
 | Eksplorasi | Topik mana yang layak? | Kendala, pilihan topik, kelayakan |
 | Pustaka | Di mana bukti untuk tulisan saya? | Koleksi, pembaca sumber, matriks |
 | Rancangan | Bagaimana menjawab pertanyaan ini? | Pemetaan, metode, kontribusi |
@@ -36,7 +36,7 @@ Bagaimana mahasiswa memulai penelitian, menemukan bukti dan menuntaskan revisi t
 | Tinjauan | Apa yang perlu diperbaiki? | Temuan, catatan bimbingan, dampak |
 | Seminar | Apa yang siap saya bawa? | Kesiapan, ekspor, latihan P1 |
 
-**Keputusan desain.** Peta kerja dan profil menjadi tab Ikhtisar. Revisi berada di Tinjauan. Ekspor tersedia dari Seminar dan pintasan Naskah. Pengaturan proyek diakses dari nama proyek. Menu akun tetap terpisah agar perubahan mode AI berlaku hanya pada proyek yang dipilih.
+**Keputusan desain.** Beranda akun dan ikhtisar proyek menjadi satu layar. Peta kerja dan profil menjadi tab Beranda. Klik nama proyek untuk berpindah proyek, membuat proyek baru atau membuka pengelolaan semua proyek. Revisi berada di Tinjauan. Ekspor tersedia dari Seminar dan pintasan Naskah. Pengaturan proyek diakses dari nama proyek. Menu akun tetap terpisah agar perubahan mode AI berlaku hanya pada proyek yang dipilih.
 
 Aktivitas menampung hasil pekerjaan yang tertunda. Usulan notifikasi lintas proyek ditunda untuk mengurangi risiko memperlihatkan isi proyek lain. Mentor dapat ditutup dan selalu menunjukkan cakupan aktif.
 
@@ -50,15 +50,17 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 | U02 · Daftar | /daftar | Masukkan surel dan kata sandi. Verifikasi lewat tautan lalu masuk di U03. |
 | U03 · Masuk | /masuk | Buka A01 atau lanjutkan tautan internal yang masih diizinkan. |
 | U04 · Pemulihan | /pulihkan | Minta tautan, ganti kata sandi, lalu masuk ulang di U03. |
-| A01 · Beranda | /beranda | Lanjutkan proyek terakhir di I01 atau mulai di A03. |
+| A01 · Beranda | /beranda | Tampilkan I01 langsung untuk proyek terakhir atau tawarkan A03 jika tidak ada proyek aktif. |
 | A02 · Proyek saya | /proyek | Cari proyek aktif, pulihkan arsip, atau buka I01. |
 | A03 · Buat proyek | /proyek/baru | Simpan nama kerja, jenjang, bidang, bahasa dan tahap. Lanjut ke A04. |
 | A04 · Persiapan | P/mulai | Tentukan pedoman dan titik masuk ke E01, P01 atau N01. |
 | A05 · Akun | /akun | Kelola akses, ambil data pribadi, keluar atau hapus akun dengan autentikasi ulang. |
-| I01 · Ikhtisar | P | Lihat hambatan, progres dan satu prioritas. Buka lokasi tugas. |
+| I01 · Beranda proyek | P | Tautan langsung ke Beranda untuk proyek tertentu. Lihat progres dan buka tugas prioritas. |
 | I02 · Peta kerja | P/tugas | Periksa prasyarat, tenggat dan hasil. Tautkan tugas ke bagian terkait. |
 | I03 · Profil | P/profil | Periksa asal, status dan riwayat keputusan. Perubahan aktif menuju T03. |
 | E01 · Eksplorasi | P/eksplorasi | Bandingkan topik, lanjut ke I03 atau cari literatur di P01. |
+
+**Pemilihan proyek.** Saat masuk tanpa tautan khusus, buka proyek terakhir yang masih aktif untuk akun itu di peramban ini. Jika pilihan tidak tersedia, buka proyek aktif yang paling baru dibuat. Tautan langsung tetap merujuk pada proyek yang dipilih di tab tersebut.
 
 **Keadaan kosong.** Beranda pertama menawarkan “Buat proyek” dan “Saya sudah punya draf”. Pilihan kedua mengisi titik masuk A04 tanpa melewati penetapan pemilik atau pedoman. Jika persiapan ditunda, proyek tersimpan menawarkan “Lanjutkan persiapan”.
 
