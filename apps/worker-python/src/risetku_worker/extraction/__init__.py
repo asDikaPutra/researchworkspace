@@ -1,0 +1,1 @@
+"""Kontrak antrean ekstraksi PDF."""

@@ -1,0 +1,15 @@
+name: risetku-worker
+services:
+  worker:
+    image: risetku-worker:local
+    build: .
+    network_mode: none
+    read_only: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 16
+    restart: "no"

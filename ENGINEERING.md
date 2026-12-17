@@ -53,6 +53,19 @@ npm run smoke
 - **build** menghasilkan dist API dan .next web. **smoke** menjalankan kedua hasil build sementara, memeriksa live, ready, beranda, aset latihan serta respons 404 jalur internal, lalu menutup keduanya. Gunakan `npm start` untuk menjalankan hasil build secara lokal lebih lama.
 - **generate** juga menyalin prototipe dan dua simulator ke public/lab. Edit sumber di prototype atau ai, lalu jalankan generator terkait di [panduan AI](ai/README.md) dan ulangi `npm run generate`. Jangan mengedit salinan di public/lab.
 
+## Worker Python terisolasi
+
+Worker memakai lingkungan uv sendiri agar dependensi pemrosesan dokumen terpisah dari pengujian database dan OpenAPI. Dari akar repositori dengan venv utama aktif, jalankan rangkaian berikut setelah npm ci.
+
+~~~bash
+python -m pip install uv==0.13.9
+npm run worker:check
+npm run worker:build
+npm run worker:smoke
+~~~
+
+GitHub Actions menjalankan pemeriksaan ini pada job worker terpisah. Perintah npm run dev hanya menjalankan web dan API. Worker saat ini memproses satu pesan validasi melalui stdin lalu keluar. Lihat [protokol dan batas keamanan](apps/worker-python/README.md) sebelum menambah pekerjaan.
+
 ## Mengelola migrasi
 
 Perintah db:up menyusun infra/local.sql dari bootstrap, database/migrations berurutan dan infra/init.sql. PostgreSQL membacanya **hanya ketika volume pertama dibuat**. Gunakan nama migrasi tiga digit berurutan. Periksa SQL terlebih dahulu, cadangkan volume lama dan terapkan hanya migrasi yang belum dijalankan. Catat nomor terakhir. Pengujian database kosong tidak membuktikan upgrade data lama aman.

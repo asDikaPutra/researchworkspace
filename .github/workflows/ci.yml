@@ -49,3 +49,27 @@ jobs:
       - name: Remove temporary runner resources
         if: always()
         run: if [ -f .env.api ]; then docker compose down -v; fi
+  worker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install worker tools and NestJS dependencies
+        run: |
+          python -m pip install uv==0.13.9
+          npm ci
+      - name: Check locked dependencies, Ruff, Pytest and shared schemas
+        run: npm run worker:check
+      - name: Test NestJS against the isolated Python container
+        run: |
+          npm run worker:build
+          npm run worker:smoke

@@ -25,7 +25,12 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && python api/check.py",
     "smoke": "node tools/smoke.mjs",
     "format": "prettier --write apps packages tools/{prepare-db,prepare-lab,setup,smoke}.mjs eslint.config.mjs package.json",
-    "format:check": "prettier --check apps packages tools/{prepare-db,prepare-lab,setup,smoke}.mjs eslint.config.mjs package.json"
+    "format:check": "prettier --check apps packages tools/{prepare-db,prepare-lab,setup,smoke}.mjs eslint.config.mjs package.json",
+    "worker:setup": "env -u VIRTUAL_ENV uv sync --directory apps/worker-python --locked",
+    "worker:check": "npm run worker:setup && cd apps/worker-python && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/python -m pytest",
+    "worker:schema": "env -u VIRTUAL_ENV uv run --directory apps/worker-python --locked python export_schemas.py",
+    "worker:build": "docker build -t risetku-worker:local ${SSL_CERT_FILE:+--secret \"id=ca_bundle,src=$SSL_CERT_FILE\"} apps/worker-python",
+    "worker:smoke": "npm run test:worker -w @risetku/api"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

@@ -11,6 +11,7 @@ import { NestFactory } from "@nestjs/core";
 import { FastifyAdapter } from "@nestjs/platform-fastify";
 import type { NestFastifyApplication } from "@nestjs/platform-fastify";
 import { Database } from "./database.js";
+import { ExtractionContract } from "./extraction-contract.js";
 
 @Controller("health")
 class HealthController {
@@ -34,7 +35,10 @@ class HealthController {
   }
 }
 
-@Module({ controllers: [HealthController], providers: [Database] })
+@Module({
+  controllers: [HealthController],
+  providers: [Database, ExtractionContract],
+})
 class AppModule {}
 
 export async function createApp() {

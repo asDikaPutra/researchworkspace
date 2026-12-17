@@ -4,6 +4,12 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa
 
 **Tahap proyek** · Sprint 0. Next.js menyajikan beranda latihan. NestJS dengan Fastify memeriksa kesiapan PostgreSQL dan pgvector. Prototipe penelitian masih menyimpan perubahan di peramban. Akun dan operasi bisnis akan diimplementasikan mulai Sprint 1.
 
+## Python Worker · Sprint 0
+
+[Panduan dan contoh pesan](apps/worker-python/README.md) · [Skema pesan ekstraksi](packages/contracts/worker/extraction-v1.schema.json) · [Kontrak NestJS](apps/api/src/extraction-contract.ts)
+
+Python 3.12 memakai uv, Pydantic, Ruff dan Pytest. Setelah npm ci dan instalasi uv, jalankan `npm run worker:check`, `npm run worker:build` lalu `npm run worker:smoke`. Container sekali jalan hanya memvalidasi pesan pekerjaan sintetis. Implementasi antrean dan ekstraksi PDF dijadwalkan pada S4.
+
 ## Implementation Roadmap & Engineering Setup · v0.1
 
 [Roadmap](IMPLEMENTATION_ROADMAP.md) · [PDF delapan halaman](docs/implementation-roadmap.pdf) · [Instalasi, pengujian dan migrasi](ENGINEERING.md)

@@ -4,3 +4,5 @@
 apps/web/public/
 **/*.d.ts
 package-lock.json
+apps/worker-python/
+packages/contracts/worker/
