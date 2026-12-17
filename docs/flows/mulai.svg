@@ -1,0 +1,145 @@
+<svg width="479pt" height="380pt"
+ viewBox="0.00 0.00 478.72 379.72" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(9.36 370.36)">
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#567785" d="M236,-324.68C236,-318.58 236,-311.6 236,-305.04"/>
+<polygon fill="#567785" stroke="#567785" points="238.28,-304.65 236,-298.15 233.73,-304.65 238.28,-304.65"/>
+</g>
+<!-- b&#45;&gt;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="#567785" d="M194.38,-261.85C176.1,-254.31 154.53,-245.42 135.61,-237.62"/>
+<polygon fill="#567785" stroke="#567785" points="136.18,-235.4 129.31,-235.03 134.45,-239.61 136.18,-235.4"/>
+</g>
+<!-- b&#45;&gt;d -->
+<g id="edge3" class="edge">
+<title>b&#45;&gt;d</title>
+<path fill="none" stroke="#567785" d="M236,-261.68C236,-255.58 236,-248.6 236,-242.04"/>
+<polygon fill="#567785" stroke="#567785" points="238.28,-241.65 236,-235.15 233.73,-241.65 238.28,-241.65"/>
+</g>
+<!-- b&#45;&gt;e -->
+<g id="edge4" class="edge">
+<title>b&#45;&gt;e</title>
+<path fill="none" stroke="#567785" d="M274.25,-261.85C290.9,-254.38 310.52,-245.58 327.79,-237.83"/>
+<polygon fill="#567785" stroke="#567785" points="329.04,-239.76 334.04,-235.03 327.18,-235.61 329.04,-239.76"/>
+</g>
+<!-- c&#45;&gt;f -->
+<g id="edge5" class="edge">
+<title>c&#45;&gt;f</title>
+<path fill="none" stroke="#567785" d="M84.03,-198.68C82.59,-192.45 80.96,-185.3 79.42,-178.62"/>
+<polygon fill="#567785" stroke="#567785" points="81.61,-177.98 77.94,-172.15 77.17,-178.99 81.61,-177.98"/>
+</g>
+<!-- d&#45;&gt;g -->
+<g id="edge6" class="edge">
+<title>d&#45;&gt;g</title>
+<path fill="none" stroke="#567785" d="M236,-198.68C236,-192.58 236,-185.6 236,-179.04"/>
+<polygon fill="#567785" stroke="#567785" points="238.28,-178.65 236,-172.15 233.73,-178.65 238.28,-178.65"/>
+</g>
+<!-- e&#45;&gt;h -->
+<g id="edge7" class="edge">
+<title>e&#45;&gt;h</title>
+<path fill="none" stroke="#567785" d="M377.68,-198.68C379.72,-192.45 382.06,-185.3 384.25,-178.62"/>
+<polygon fill="#567785" stroke="#567785" points="386.51,-179.03 386.38,-172.15 382.19,-177.62 386.51,-179.03"/>
+</g>
+<!-- f&#45;&gt;i -->
+<g id="edge8" class="edge">
+<title>f&#45;&gt;i</title>
+<path fill="none" stroke="#567785" d="M119.56,-135.85C139.83,-128.21 163.79,-119.19 184.69,-111.32"/>
+<polygon fill="#567785" stroke="#567785" points="185.5,-113.45 190.78,-109.03 183.9,-109.19 185.5,-113.45"/>
+</g>
+<!-- g&#45;&gt;i -->
+<g id="edge9" class="edge">
+<title>g&#45;&gt;i</title>
+<path fill="none" stroke="#567785" d="M236,-135.68C236,-129.58 236,-122.6 236,-116.04"/>
+<polygon fill="#567785" stroke="#567785" points="238.28,-115.65 236,-109.15 233.73,-115.65 238.28,-115.65"/>
+</g>
+<!-- h&#45;&gt;i -->
+<g id="edge10" class="edge">
+<title>h&#45;&gt;i</title>
+<path fill="none" stroke="#567785" d="M348.13,-135.85C328.69,-128.25 305.73,-119.27 285.67,-111.42"/>
+<polygon fill="#567785" stroke="#567785" points="286.42,-109.27 279.54,-109.03 284.77,-113.51 286.42,-109.27"/>
+</g>
+<!-- i&#45;&gt;j -->
+<g id="edge11" class="edge">
+<title>i&#45;&gt;j</title>
+<path fill="none" stroke="#567785" d="M213.73,-72.81C200.96,-62.96 184.83,-50.51 171.3,-40.07"/>
+<polygon fill="#567785" stroke="#567785" points="172.6,-38.2 166.07,-36.03 169.82,-41.8 172.6,-38.2"/>
+<text text-anchor="middle" x="222" y="-52" font-family="DejaVu Sans" font-size="10.00" fill="#234353">Konfirmasi</text>
+</g>
+<!-- i&#45;&gt;k -->
+<g id="edge12" class="edge">
+<title>i&#45;&gt;k</title>
+<path fill="none" stroke="#567785" d="M258.51,-72.81C271.42,-62.96 287.73,-50.51 301.4,-40.07"/>
+<polygon fill="#567785" stroke="#567785" points="302.91,-41.78 306.69,-36.03 300.15,-38.16 302.91,-41.78"/>
+<text text-anchor="middle" x="303.5" y="-52" font-family="DejaVu Sans" font-size="10.00" fill="#234353">Tunda</text>
+</g>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<path fill="#17394c" stroke="#acc4cd" d="M289.5,-361C289.5,-361 182.5,-361 182.5,-361 176.5,-361 170.5,-355 170.5,-349 170.5,-349 170.5,-337 170.5,-337 170.5,-331 176.5,-325 182.5,-325 182.5,-325 289.5,-325 289.5,-325 295.5,-325 301.5,-331 301.5,-337 301.5,-337 301.5,-349 301.5,-349 301.5,-355 295.5,-361 289.5,-361"/>
+<text text-anchor="middle" x="236" y="-339.9" font-family="DejaVu Sans" font-size="12.00" fill="white">A03 &#160;&#160;Buat proyek</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<path fill="#f0f6fa" stroke="#acc4cd" d="M340,-298C340,-298 132,-298 132,-298 126,-298 120,-292 120,-286 120,-286 120,-274 120,-274 120,-268 126,-262 132,-262 132,-262 340,-262 340,-262 346,-262 352,-268 352,-274 352,-274 352,-286 352,-286 352,-292 346,-298 340,-298"/>
+<text text-anchor="middle" x="236" y="-276.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">A04 &#160;&#160;Pilih pedoman dan titik mulai</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<path fill="#f0f6fa" stroke="#acc4cd" d="M146.5,-235C146.5,-235 29.5,-235 29.5,-235 23.5,-235 17.5,-229 17.5,-223 17.5,-223 17.5,-211 17.5,-211 17.5,-205 23.5,-199 29.5,-199 29.5,-199 146.5,-199 146.5,-199 152.5,-199 158.5,-205 158.5,-211 158.5,-211 158.5,-223 158.5,-223 158.5,-229 152.5,-235 146.5,-235"/>
+<text text-anchor="middle" x="88" y="-213.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">E01 &#160;&#160;Ide atau topik</text>
+</g>
+<!-- d -->
+<g id="node4" class="node">
+<title>d</title>
+<path fill="#f0f6fa" stroke="#acc4cd" d="M277,-235C277,-235 195,-235 195,-235 189,-235 183,-229 183,-223 183,-223 183,-211 183,-211 183,-205 189,-199 195,-199 195,-199 277,-199 277,-199 283,-199 289,-205 289,-211 289,-211 289,-223 289,-223 289,-229 283,-235 277,-235"/>
+<text text-anchor="middle" x="236" y="-213.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">P01 &#160;&#160;Sumber</text>
+</g>
+<!-- e -->
+<g id="node5" class="node">
+<title>e</title>
+<path fill="#f0f6fa" stroke="#acc4cd" d="M403,-235C403,-235 341,-235 341,-235 335,-235 329,-229 329,-223 329,-223 329,-211 329,-211 329,-205 335,-199 341,-199 341,-199 403,-199 403,-199 409,-199 415,-205 415,-211 415,-211 415,-223 415,-223 415,-229 409,-235 403,-235"/>
+<text text-anchor="middle" x="372" y="-213.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">N01 &#160;&#160;Draf</text>
+</g>
+<!-- f -->
+<g id="node6" class="node">
+<title>f</title>
+<path fill="#f0f6fa" stroke="#acc4cd" d="M136,-172C136,-172 12,-172 12,-172 6,-172 0,-166 0,-160 0,-160 0,-148 0,-148 0,-142 6,-136 12,-136 12,-136 136,-136 136,-136 142,-136 148,-142 148,-148 148,-148 148,-160 148,-160 148,-166 142,-172 136,-172"/>
+<text text-anchor="middle" x="74" y="-150.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">Pilih arah yang layak</text>
+</g>
+<!-- g -->
+<g id="node7" class="node">
+<title>g</title>
+<path fill="#f0f6fa" stroke="#acc4cd" d="M292,-172C292,-172 180,-172 180,-172 174,-172 168,-166 168,-160 168,-160 168,-148 168,-148 168,-142 174,-136 180,-136 180,-136 292,-136 292,-136 298,-136 304,-142 304,-148 304,-148 304,-160 304,-160 304,-166 298,-172 292,-172"/>
+<text text-anchor="middle" x="236" y="-150.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">Tandai bukti di P02</text>
+</g>
+<!-- h -->
+<g id="node8" class="node">
+<title>h</title>
+<path fill="#f0f6fa" stroke="#acc4cd" d="M448,-172C448,-172 336,-172 336,-172 330,-172 324,-166 324,-160 324,-160 324,-148 324,-148 324,-142 330,-136 336,-136 336,-136 448,-136 448,-136 454,-136 460,-142 460,-148 460,-148 460,-160 460,-160 460,-166 454,-172 448,-172"/>
+<text text-anchor="middle" x="392" y="-150.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">Tempel per bagian</text>
+</g>
+<!-- i -->
+<g id="node9" class="node">
+<title>i</title>
+<path fill="#d6f3e9" stroke="#acc4cd" d="M302,-109C302,-109 170,-109 170,-109 164,-109 158,-103 158,-97 158,-97 158,-85 158,-85 158,-79 164,-73 170,-73 170,-73 302,-73 302,-73 308,-73 314,-79 314,-85 314,-85 314,-97 314,-97 314,-103 308,-109 302,-109"/>
+<text text-anchor="middle" x="236" y="-87.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">I03 &#160;&#160;Tinjau keputusan</text>
+</g>
+<!-- j -->
+<g id="node10" class="node">
+<title>j</title>
+<path fill="#f0f6fa" stroke="#acc4cd" d="M223,-36C223,-36 65,-36 65,-36 59,-36 53,-30 53,-24 53,-24 53,-12 53,-12 53,-6 59,0 65,0 65,0 223,0 223,0 229,0 235,-6 235,-12 235,-12 235,-24 235,-24 235,-30 229,-36 223,-36"/>
+<text text-anchor="middle" x="144" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">I02 &#160;&#160;Simpan tugas berikut</text>
+</g>
+<!-- k -->
+<g id="node11" class="node">
+<title>k</title>
+<path fill="#f0f6fa" stroke="#acc4cd" d="M390.5,-36C390.5,-36 267.5,-36 267.5,-36 261.5,-36 255.5,-30 255.5,-24 255.5,-24 255.5,-12 255.5,-12 255.5,-6 261.5,0 267.5,0 267.5,0 390.5,0 390.5,0 396.5,0 402.5,-6 402.5,-12 402.5,-12 402.5,-24 402.5,-24 402.5,-30 396.5,-36 390.5,-36"/>
+<text text-anchor="middle" x="329" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#14334a">I01 &#160;&#160;Lanjutkan nanti</text>
+</g>
+</g>
+</svg>

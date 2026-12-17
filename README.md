@@ -4,6 +4,22 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2. Mahasiswa dapat menelusuri ala
 
 **Tahap proyek** · Perancangan produk. Repositori ini berisi dokumen rancangan. Implementasi aplikasi dan uji pengguna belum dilakukan di sini.
 
+## User Flow & Information Architecture v0.1
+
+[Baca spesifikasi](docs/user-flow-ia.md) · [Lihat PDF](docs/user-flow-ia.pdf) · [Unduh sumber wireframe](docs/wireframe.html)
+
+Dokumen memetakan 28 layar dan panel, 12 alur pengguna serta hubungan dengan PRD. Empat diagram di [folder alur](docs/flows/) memperlihatkan navigasi, persiapan proyek, pemeriksaan klaim dan revisi.
+
+### Mencoba wireframe
+
+Unduh berkas HTML melalui **Download raw file** di GitHub lalu buka di peramban. Gunakan data latihan saja. Wireframe berjalan secara lokal tanpa instalasi atau koneksi ke layanan lain. Memuat ulang menghapus perubahan sementara.
+
+- **Rani / S1** · Bandingkan topik, konfirmasi pemetaan, tautkan bukti dan revisi klaim. Simpan kalimat Anda, lalu konfirmasi batasnya.
+- **Arif / S2** · Buka Tinjauan, lihat dampak, batalkan dan ulangi. Setelah konfirmasi, ubah kriteria sampel di Naskah dan konfirmasi hasil. Periksa progres di Ikhtisar.
+- **Titik masuk lain** · Pilih jenjang dan bahan awal di layar Skenario untuk mencoba ide, sumber atau draf.
+
+Simulasi menggunakan contoh tetap. Editor menyimpan versi secara manual di memori tab. Belum ada akun, penyimpanan server, layanan AI atau ekspor berkas nyata. Pengujian navigasi ini terpisah dari validasi akademik dan pengujian peserta.
+
 ## Product Blueprint v0.1
 
 [Baca di GitHub](docs/product-blueprint.md) · [Buka PDF 13 halaman](docs/product-blueprint.pdf)

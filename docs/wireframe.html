@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Workspace · Wireframe S1 dan S2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193449;background:#f5f7f8;font:16px/1.55 system-ui,sans-serif}
+header,.row,.bar,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#142f44;color:white;padding:16px 5%;justify-content:space-between}
+header strong{letter-spacing:-.5px;font-size:19px}
+header small{color:#c4d6e2}
+nav{gap:4px;max-width:1030px;margin:auto;padding:14px 0}
+nav button{background:none;border:none;padding:10px 14px;color:#324b5e}
+nav [aria-current]{background:#e0f0ec;color:#09594f}
+main,footer{max-width:1030px;margin:0 auto;padding:34px 0}
+main{border-top:1px solid #cedae0}
+footer{color:#536b7d;font-size:14px;border-top:1px solid #cedae0}
+button,textarea,select{font:inherit;border:1px solid #aabcc6;border-radius:7px;background:white;color:#153649;padding:10px 15px;max-width:100%}
+button,select{font-size:15px;min-height:44px;cursor:pointer;font-weight:600}
+button:hover,select:hover{background:#eff5f6;border-color:#28786d}
+button.primary{background:#086557;color:white;border-color:#086557}
+button.primary:hover{background:#064c42}
+:focus-visible{outline:3px solid #d68a13;outline-offset:3px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.14;margin:8px 0 18px;letter-spacing:-.04em}
+h1:focus{outline:none}
+h2{font-size:21px;line-height:1.3;margin:0 0 15px;letter-spacing:-.02em}
+p{margin:0 0 16px}
+.kicker{font-size:12px;letter-spacing:1.5px;font-weight:750;color:#096456;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin:20px 0}
+article{background:white;padding:24px;border:1px solid #cedae0;border-radius:12px;min-width:0}
+article p:last-child{margin:0}
+label{display:block;font-weight:600}
+select,textarea{display:block;margin:8px 0 16px;width:100%}
+textarea{resize:vertical;min-height:150px;font-weight:400}
+blockquote,.notice{margin:16px 0;padding:16px 20px;border-left:4px solid #087466;background:#e5f4ef;color:#124d44}
+blockquote{font:20px/1.5 Georgia,serif}
+.bar{justify-content:space-between;margin:18px 0}
+progress{width:100%;height:14px;accent-color:#086557}
+#status:empty{display:none}
+li{margin:9px 0}
+hr{border:0;border-top:1px solid #cedae0;margin:20px 0}
+@media(max-width:1090px){main,footer,nav{margin:0 5%}}
+@media(max-width:640px){nav{display:grid;grid-template-columns:1fr 1fr}nav button{text-align:left;padding:7px}main{padding:22px 0}article{padding:18px}header{gap:6px}nav[hidden]{display:none}}
+</style>
+<header><div><strong>Research Workspace</strong>　<small>Wireframe 0.1</small></div><div class="row"><span id="project">Mode manual</span><button id="reset">Skenario</button></div></header>
+<nav aria-label="Menu proyek" hidden></nav>
+<main><div class="kicker" id="code"></div><h1 tabindex="-1"></h1><div id="status" class="notice" role="status"></div><div id="view"></div></main>
+<footer>Simulasi lokal · Gunakan data latihan saja. Muat ulang untuk menghapus perubahan. Tidak ada pengiriman data, layanan AI atau unduhan naskah.</footer>
+<script>
+const $ = q => document.querySelector(q);
+const pages = ['Ikhtisar','Eksplorasi','Pustaka','Rancangan','Naskah','Tinjauan','Seminar'];
+const ids = ['I01','E01','P02','R01','N01','T02','S01'];
+const original = 'Kemudahan penggunaan menyebabkan kenaikan niat pakai seluruh mahasiswa Indonesia.';
+const corrected = 'Pada sampel satu fakultas, kemudahan penggunaan berkorelasi positif dengan niat memakai perpustakaan digital.';
+const oldSample = 'Partisipan berasal dari perusahaan besar yang telah menggunakan sistem informasi selama satu tahun.';
+const newSample = 'Partisipan berasal dari UMKM yang telah menggunakan sistem informasi selama satu tahun.';
+let state,screen,returnTo;
+const button=(label,action,primary=false)=>'<button data-action="'+action+'" class="'+(primary?'primary':'')+'">'+label+'</button>';
+const card=(title,content)=>'<article><h2>'+title+'</h2>'+content+'</article>';
+const grid=(...items)=>'<div class="grid">'+items.join('')+'</div>';
+const row=(...items)=>'<div class="row">'+items.join('')+'</div>';
+const text=value=>'<p>'+value+'</p>';
+const escapeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function begin(level,entry){
+ const arif=level==='S2';
+ const saved=arif?oldSample:original;
+ state={arif,entry,changed:false,fixed:false,reviewed:false,linked:false,topic:false,mapped:false,saved,draft:saved,version:1};
+ returnTo=4;
+ go(entry==='Sumber'?2:entry==='Draf'?4:entry==='Ide'?1:0);
+}
+function go(id,message=''){
+ screen=id;
+ const s=state,a=s?.arif;
+ const n=a?5-Number(s.changed&&!s.fixed):s?Number(s.topic)+Number(s.mapped)+Number(s.linked)+Number(s.reviewed):0;
+ const total=a?8:4;
+ const progress=n+'/'+total+' · '+Math.round(100*n/total)+'%';
+ const population=a?(s.changed?'UMKM':'Perusahaan besar'):'Mahasiswa satu fakultas';
+ const changed=s?.saved!==s?.draft;
+ let title=pages[id],code=ids[id],html='';
+ $('nav').hidden=id===-1;
+ $('nav').innerHTML=id===-1?'':pages.map((name,i)=>button(name,i)).join('');
+ const current=$('nav button[data-action="'+(id===7?5:id)+'"]');
+ if(current)current.setAttribute('aria-current','page');
+ $('#project').textContent=id===-1?'Mode manual':(a?'Arif · S2':'Rani · S1')+' / Manual';
+ if(id===-1){
+  title='Mulai dari mana?';code='A03 – A04 · Proyek latihan';
+  html=text('Pilih contoh penelitian. Setiap skenario memuat proyek sintetis yang dapat diubah selama sesi ini.')+
+   grid(card('Rani · Skripsi S1',text('Pilih topik yang layak dengan akses satu fakultas. Periksa batas klaim dari artikel latihan.')+button('Mulai sebagai Rani','rani',true)),
+   card('Arif · Tesis S2',text('Tinjau permintaan perubahan populasi dari pembimbing dan periksa bagian yang terdampak.')+button('Mulai sebagai Arif','arif',true)))+
+   card('Atur titik masuk',grid('<label>Jenjang<select id="level"><option>S1</option><option>S2</option></select></label>','<label>Bahan awal<select id="entry"><option>Ide</option><option>Sumber</option><option>Draf</option></select></label>')+text('Gunakan contoh sesuai jenjang. Pilihan ini mengubah layar pertama. Pedoman latihan membatasi bantuan ke mode manual.')+button('Buka proyek latihan','custom',true))+
+   (s?'<hr>'+button('Kembali ke proyek saat ini','back'):'');
+ }else if(id===0){
+  title=a?'Adopsi sistem informasi':'Perpustakaan digital';
+  const action=a?(!s.changed?['Tinjau arahan pembimbing',5,'Perubahan populasi dapat memengaruhi sampel.']:!s.fixed?['Periksa kriteria sampel',4,'Populasi berubah. Tugas yang sebelumnya selesai perlu ditinjau.']:['Periksa arahan terbuka',5,'Kriteria sudah diperbarui. Dua arahan masih menunggu tindak lanjut.']):
+   !s.topic?['Bandingkan topik',1,'Akses penelitian terbatas pada satu fakultas.']:!s.mapped?['Petakan pertanyaan',3,'Tujuan dan metode perlu dihubungkan.']:!s.linked?['Periksa sumber',2,'Klaim memerlukan bukti.']:!s.reviewed?['Tinjau klaim',4,'Periksa batas hubungan dan populasi.']:['Lihat kesiapan',6,'Empat tugas latihan telah selesai.'];
+  html=grid(card('Progres · '+progress,'<progress value="'+n+'" max="'+total+'"></progress>'+text('Tugas wajib dalam contoh ini.')),card('Keputusan aktif',text(!a&&!s.topic?'Belum ada topik terpilih.':population)+text(a&&s.changed?'Sebelumnya perusahaan besar. Perubahan mengikuti arahan pembimbing.':a?'Dari profil tesis awal.':'Akses data terbatas pada satu fakultas.')))+
+   card('Tugas berikutnya',text(action[2])+button(action[0],action[1],true))+'<hr>'+text('Naskah v'+s.version+' · '+(changed?'Perubahan belum disimpan':'Versi latihan tersimpan'));
+ }else if(id===1){
+  html=a?card('Objek penelitian',text(population)+text('Studi perusahaan besar tetap dapat digunakan sebagai pembanding.')+button('Periksa arahan',5,true)):
+   grid(card('Survei satu fakultas',text('Sesuai akses data. Kesimpulan dibatasi pada sampel yang diteliti.')+button(s.topic?'Lihat rancangan':'Konfirmasi topik dan simpan tugas','topic',true)),
+   card('Survei lintas kampus',text('Izin lokasi lain belum tersedia. Periksa akses sebelum memperluas populasi.')+button('Periksa kendala','scope')));
+ }else if(id===2){
+  const source=a?'Perusahaan besar dalam studi ini menggunakan sistem informasi untuk pemantauan operasi.':corrected;
+  html=card('Artikel latihan A · v1',text('Teks lengkap · Halaman PDF 6 / cetak 4')+'<blockquote>'+source+'</blockquote>'+text(a?'Konteks pembanding. Sumber ini tidak menentukan kriteria peserta penelitian Arif.':'Periksa jenis hubungan dan cakupan sampel sebelum mengutip.')+row(button(s.linked?'Kembali ke naskah':'Tautkan bukti ke naskah','link',true),button('Kembali tanpa perubahan',returnTo)))+'<hr>'+card('Artikel latihan B',text('Hanya metadata. Hasil penelitian belum dapat dirangkum.'));
+ }else if(id===3){
+  html=card('Pemetaan pertanyaan',text('<b>Populasi</b> · '+population)+text(a?'Bagaimana pelaku usaha menggunakan sistem informasi?':'Bagaimana hubungan kemudahan penggunaan dan niat memakai perpustakaan digital?')+'<hr>'+text(a?'Tujuan · Menggambarkan penggunaan sistem informasi.':'Tujuan · Mengukur hubungan dua variabel pada sampel lokal.')+text(a?'Data · Jawaban survei pengguna. Analisis · Statistik deskriptif.':'Data · Skor kemudahan dan niat pakai dari survei. Analisis · Korelasi.')+
+   (a?button('Tinjau arahan',5,true):s.topic?button(s.mapped?'Lihat bukti':'Konfirmasi pemetaan','map',true):button('Pilih topik dahulu',1,true)));
+ }else if(id===4){
+  html=card((a?'Kriteria sampel':'Latar belakang')+' · v'+s.version,
+   text('Populasi · '+population)+(a&&s.changed&&!s.fixed?'<p class="notice">Tugas sampel perlu ditinjau. Keputusan baru belum mengubah tulisan Anda.</p>':'')+
+   '<label>Teks latihan<textarea id="draft">'+escapeText(s.draft)+'</textarea></label><p id="saved">'+(changed?'Belum tersimpan':'Tersimpan di sesi ini')+'</p>'+
+   row(button('Simpan versi','save',true),button(s.linked?'Buka bukti tertaut':'Buka sumber',2),button('Ringkasan ekspor',6))+
+   (!a||s.changed?'<hr>'+text('Contoh penyuntingan manual untuk latihan. Tinjau teks sebelum menyimpan.')+button('Isi contoh perbaikan','fill'):'<hr>'+button('Lihat catatan bimbingan',5))+
+   (!a&&s.linked&&!s.reviewed?'<hr>'+text('Pastikan kalimat hanya menyatakan hubungan pada sampel satu fakultas. Anda dapat menggunakan kalimat sendiri.')+button('Konfirmasi batas klaim','review',true):'')+
+   (a&&s.changed&&!s.fixed?'<hr>'+button('Konfirmasi hasil tugas sampel','finish',true):'')+
+   (a?'<hr>'+text('Studi pembanding · Penelitian terdahulu membahas perusahaan besar.'):''));
+ }else if(id===5){
+  html=a?'<blockquote>“Ubah sasaran dari perusahaan besar ke UMKM. Jelaskan alasan pemilihan survei.”</blockquote>'+
+   grid(card('01 · Perubahan populasi',text(s.changed?'UMKM disetujui. Instrumen dan batas klaim masih perlu ditinjau.':'Periksa dampak sebelum mengganti keputusan aktif.')+button(s.changed?'Buka kriteria sampel':'Lihat dampak',s.changed?4:7,true)),
+   card('02 · Alasan survei',text('Terbuka. Arahan ini memerlukan penjelasan tersendiri.')+button('Lihat rancangan',3)))+
+   text('Progres · '+progress+' · '+(s.fixed?'Kriteria sampel diperbarui.':s.changed?'Kriteria sampel perlu ditinjau.':'Kriteria sampel selesai.')):
+   card('Batas klaim',text(s.reviewed?'Anda telah meninjau batas klaim pada versi ini.':'Bandingkan jenis hubungan dan populasi dengan bukti artikel A.')+button('Periksa bukti',2,true));
+ }else if(id===6){
+  const issues=a?['Dua arahan pembimbing masih terbuka.',...(s.changed&&!s.fixed?['Periksa kriteria sampel.']:[])]:[...(!s.topic?['Pilih topik.']:[]),...(!s.mapped?['Lengkapi pemetaan.']:[]),...(!s.linked?['Bukti belum ditautkan.']:[]),...(!s.reviewed?['Tinjau batas klaim.']:[])];
+  html=card('Ringkasan ekspor · DOCX v'+s.version,text('Cuplikan versi tersimpan')+'<blockquote>'+escapeText(s.saved)+'</blockquote>'+text(changed?'Perubahan lokal belum masuk versi ini.':'Versi terakhir di sesi latihan.')+text(issues.length?'Status draf · '+issues.join(' '):'Tugas latihan lengkap. Mutu akademik tetap perlu diperiksa.')+row(button('Kembali ke naskah',4),button('Lihat ikhtisar',0)))+'<hr>'+text('P0 · Pratinjau saja. Ekspor berkas dan latihan seminar tidak dijalankan.');
+ }else if(id===7){
+  title='Perusahaan besar → UMKM';code='T03 · Pratinjau dampak';
+  html=text('Progres saat ini 5/8 · Sesudah konfirmasi 4/8. Isi naskah tetap utuh.')+
+   grid(card('Perlu ditinjau',text('Kriteria sampel masih mensyaratkan perusahaan besar. Tugas ini akan dibuka kembali.')+text('Instrumen dan batas klaim masih dikerjakan.')),card('Tetap berlaku',text('Studi perusahaan besar dipakai sebagai pembanding. Empat tugas selesai lain tidak berubah.')))+row(button('Batalkan',5),button('Konfirmasi perubahan','confirm',true));
+ }
+ $('h1').textContent=title;
+ $('#code').textContent=code+(ids[id]?' · '+pages[id]:'');
+ $('#view').innerHTML=html;
+ $('#status').textContent=message;
+ $('h1').focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+let previous=0;
+$('#reset').onclick=()=>{if(screen!==-1)previous=screen;go(-1,state?'Memulai skenario baru akan menggantikan contoh saat ini.':'')};
+document.addEventListener('input',e=>{
+ if(e.target.id==='draft'){
+  state.draft=e.target.value;
+  $('#saved').textContent=state.draft===state.saved?'Tersimpan di sesi ini':'Belum tersimpan';
+  $('#status').textContent='';
+ }
+});
+document.addEventListener('click',e=>{
+ const key=e.target.dataset.action;
+ if(key===undefined)return;
+ const s=state;
+ if(/^\d+$/.test(key)){if(key==='2'&&screen!==2)returnTo=screen;go(Number(key));return}
+ switch(key){
+  case 'rani':begin('S1','Mulai');break;
+  case 'arif':begin('S2','Mulai');break;
+  case 'custom':begin($('#level').value,$('#entry').value);break;
+  case 'back':go(previous);break;
+  case 'scope':go(1,'Akses baru tersedia di satu fakultas. Pilih cakupan lokal untuk latihan ini.');break;
+  case 'topic':s.topic=true;go(3,'Arah studi lokal disimpan bersama tugas pemetaan.');break;
+  case 'map':s.mapped=true;returnTo=3;go(2,'Pemetaan tersimpan.');break;
+  case 'link':if(!s.linked)s.reviewed=false;s.linked=true;go(4,'Bukti tertaut. Periksa sendiri apakah isi klaim didukung.');break;
+  case 'confirm':s.changed=true;go(5,'Keputusan UMKM disimpan. Satu tugas dibuka kembali.');break;
+  case 'fill':s.draft=s.arif?newSample:corrected;go(4,'Contoh dimasukkan. Periksa sebelum menyimpan.');break;
+  case 'save':
+   if(!s.draft.trim())return go(4,'Teks latihan masih kosong.');
+   if(s.saved!==s.draft){s.version++;s.saved=s.draft;if(s.arif&&s.changed)s.fixed=false;s.reviewed=false}
+   go(4,'Versi v'+s.version+' tersimpan di sesi ini.');break;
+  case 'review':
+   if(s.saved!==s.draft||s.saved===original)return go(4,'Perbaiki dan simpan klaim sebelum mengonfirmasi.');
+   s.reviewed=true;go(0,'Anda telah mengonfirmasi batas klaim.');break;
+  case 'finish':
+   if(s.saved!==s.draft||s.saved===oldSample)return go(4,'Simpan kriteria baru yang menyebut UMKM terlebih dahulu.');
+   s.fixed=true;go(0,'Kriteria sampel dikonfirmasi. Progres kembali ke 5/8.');break;
+ }
+});
+go(-1);
+</script>
+</html>
