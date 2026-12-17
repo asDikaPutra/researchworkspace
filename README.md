@@ -4,6 +4,12 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa
 
 **Tahap proyek** · Perancangan produk. Repositori ini memuat rancangan dan prototipe interaktif lokal. Layanan produksi dan uji pengguna masih perlu dikerjakan.
 
+## Database Design & ERD · v0.1
+
+[Rancangan](DATABASE_DESIGN.md) · [PDF](docs/database-design.pdf) · [ERD lengkap](docs/database/erd.pdf) · [SVG](docs/database/all.svg) · [Kamus data](docs/database/dictionary.md) · [Migrasi dan uji](database/README.md)
+
+Skema PostgreSQL dengan pgvector ini sudah diuji secara lokal untuk isolasi proyek, penulisan berversi, revisi, klaim, bukti dan konkurensi kuota. Prototipe HTML masih terpisah dari basis data.
+
 ## Arsitektur teknis · Usulan v0.1
 
 [Baca rancangan](TECHNICAL_ARCHITECTURE.md) · [Dokumen PDF](docs/technical-architecture.pdf) · [Diagram](docs/architecture/system.svg) · [Simulasi kapasitas dan biaya](docs/architecture/capacity.html)

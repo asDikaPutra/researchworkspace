@@ -1,0 +1,229 @@
+<svg width="716pt" height="410pt"
+ viewBox="0.00 0.00 716.28 410.28" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(8.64 401.64)">
+<polygon fill="white" stroke="transparent" points="-8.64,8.64 -8.64,-401.64 707.64,-401.64 707.64,8.64 -8.64,8.64"/>
+<!-- projects -->
+<g id="node1" class="node">
+<title>projects</title>
+<polygon fill="#126e5c" stroke="transparent" points="276,-370 276,-392 337,-392 337,-370 276,-370"/>
+<text text-anchor="start" x="281" y="-379.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">projects</text>
+<text text-anchor="start" x="281" y="-356.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<polygon fill="none" stroke="#b3c6cc" points="274.5,-347 274.5,-393 337.5,-393 337.5,-347 274.5,-347"/>
+</g>
+<!-- snapshots -->
+<g id="node2" class="node">
+<title>snapshots</title>
+<polygon fill="#203c53" stroke="transparent" points="193,-291 193,-313 279,-313 279,-291 193,-291"/>
+<text text-anchor="start" x="204" y="-300.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">snapshots</text>
+<text text-anchor="start" x="198" y="-277.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="198" y="-255.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<polygon fill="none" stroke="#b3c6cc" points="192,-246 192,-314 280,-314 280,-246 192,-246"/>
+</g>
+<!-- snapshots&#45;&gt;projects -->
+<g id="edge1" class="edge">
+<title>snapshots&#45;&gt;projects</title>
+<path fill="none" stroke="#537d89" d="M262.26,-314.02C269.33,-322.89 276.89,-332.41 283.71,-340.98"/>
+<polygon fill="#537d89" stroke="#537d89" points="282.21,-342.91 288.3,-346.75 285.93,-339.95 282.21,-342.91"/>
+</g>
+<!-- snapshot_sections -->
+<g id="node3" class="node">
+<title>snapshot_sections</title>
+<polygon fill="#203c53" stroke="transparent" points="1,-67 1,-89 125,-89 125,-67 1,-67"/>
+<text text-anchor="start" x="6" y="-76.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">snapshot_sections</text>
+<text text-anchor="start" x="6" y="-53.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="6" y="-31.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;snapshot_id</text>
+<text text-anchor="start" x="6" y="-9.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;section_id</text>
+<polygon fill="none" stroke="#b3c6cc" points="0,0 0,-90 126,-90 126,0 0,0"/>
+</g>
+<!-- snapshot_sections&#45;&gt;snapshots -->
+<g id="edge3" class="edge">
+<title>snapshot_sections&#45;&gt;snapshots</title>
+<path fill="none" stroke="#537d89" d="M76.53,-90.31C91.64,-139.79 114,-213 114,-213 114,-213 152.12,-233.62 185.74,-251.81"/>
+<polygon fill="#537d89" stroke="#537d89" points="184.84,-254.03 191.96,-255.17 187.11,-249.84 184.84,-254.03"/>
+</g>
+<!-- section_versions -->
+<g id="node4" class="node">
+<title>section_versions</title>
+<polygon fill="#203c53" stroke="transparent" points="124,-190 124,-212 237,-212 237,-190 124,-190"/>
+<text text-anchor="start" x="129" y="-199.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">section_versions</text>
+<text text-anchor="start" x="129" y="-176.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="129" y="-154.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;section_id</text>
+<text text-anchor="start" x="129" y="-132.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
+<polygon fill="none" stroke="#b3c6cc" points="122.5,-123 122.5,-213 237.5,-213 237.5,-123 122.5,-123"/>
+</g>
+<!-- snapshot_sections&#45;&gt;section_versions -->
+<g id="edge2" class="edge">
+<title>snapshot_sections&#45;&gt;section_versions</title>
+<path fill="none" stroke="#537d89" d="M105.57,-90.03C114.28,-99.03 123.5,-108.57 132.38,-117.75"/>
+<polygon fill="#537d89" stroke="#537d89" points="130.83,-119.57 137.26,-122.8 134.25,-116.26 130.83,-119.57"/>
+</g>
+<!-- jobs -->
+<g id="node5" class="node">
+<title>jobs</title>
+<polygon fill="#126e5c" stroke="transparent" points="256,-179 256,-201 342,-201 342,-179 256,-179"/>
+<text text-anchor="start" x="286" y="-188.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">jobs</text>
+<text text-anchor="start" x="261" y="-165.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="261" y="-143.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<polygon fill="none" stroke="#b3c6cc" points="255,-134 255,-202 343,-202 343,-134 255,-134"/>
+</g>
+<!-- jobs&#45;&gt;projects -->
+<g id="edge5" class="edge">
+<title>jobs&#45;&gt;projects</title>
+<path fill="none" stroke="#537d89" d="M300.16,-202.03C301.5,-240.41 303.7,-303.15 304.98,-339.81"/>
+<polygon fill="#537d89" stroke="#537d89" points="302.61,-340.07 305.22,-346.78 307.36,-339.9 302.61,-340.07"/>
+</g>
+<!-- jobs&#45;&gt;snapshots -->
+<g id="edge4" class="edge">
+<title>jobs&#45;&gt;snapshots</title>
+<path fill="none" stroke="#537d89" d="M280.1,-202C273.31,-213.86 265.58,-227.35 258.52,-239.69"/>
+<polygon fill="#537d89" stroke="#537d89" points="256.42,-238.56 255.11,-245.64 260.55,-240.92 256.42,-238.56"/>
+</g>
+<!-- outbox -->
+<g id="node6" class="node">
+<title>outbox</title>
+<polygon fill="#203c53" stroke="transparent" points="249,-56 249,-78 335,-78 335,-56 249,-56"/>
+<text text-anchor="start" x="270.5" y="-65.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">outbox</text>
+<text text-anchor="start" x="254" y="-42.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="254" y="-20.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
+<polygon fill="none" stroke="#b3c6cc" points="248,-11 248,-79 336,-79 336,-11 248,-11"/>
+</g>
+<!-- outbox&#45;&gt;jobs -->
+<g id="edge6" class="edge">
+<title>outbox&#45;&gt;jobs</title>
+<path fill="none" stroke="#537d89" d="M293.91,-79.06C294.77,-93.87 295.79,-111.46 296.69,-127"/>
+<polygon fill="#537d89" stroke="#537d89" points="294.32,-127.33 297.09,-133.98 299.07,-127.05 294.32,-127.33"/>
+</g>
+<!-- usage_entries -->
+<g id="node7" class="node">
+<title>usage_entries</title>
+<polygon fill="#203c53" stroke="transparent" points="459,-56 459,-78 555,-78 555,-56 459,-56"/>
+<text text-anchor="start" x="464" y="-65.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">usage_entries</text>
+<text text-anchor="start" x="464" y="-42.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="464" y="-20.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
+<polygon fill="none" stroke="#b3c6cc" points="458,-11 458,-79 556,-79 556,-11 458,-11"/>
+</g>
+<!-- usage_entries&#45;&gt;jobs -->
+<g id="edge8" class="edge">
+<title>usage_entries&#45;&gt;jobs</title>
+<path fill="none" stroke="#537d89" d="M464.09,-79.12C455.99,-85.37 450,-90 450,-90 450,-90 352,-123 352,-123 352,-123 349,-125.49 344.42,-129.3"/>
+<polygon fill="#537d89" stroke="#537d89" points="342.61,-127.7 338.9,-133.88 345.65,-131.36 342.61,-127.7"/>
+</g>
+<!-- quota_periods -->
+<g id="node8" class="node">
+<title>quota_periods</title>
+<polygon fill="#203c53" stroke="transparent" points="467,-179 467,-201 564,-201 564,-179 467,-179"/>
+<text text-anchor="start" x="472" y="-188.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">quota_periods</text>
+<text text-anchor="start" x="472" y="-165.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;tenant_id</text>
+<text text-anchor="start" x="472" y="-143.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<polygon fill="none" stroke="#b3c6cc" points="465.5,-134 465.5,-202 564.5,-202 564.5,-134 465.5,-134"/>
+</g>
+<!-- usage_entries&#45;&gt;quota_periods -->
+<g id="edge7" class="edge">
+<title>usage_entries&#45;&gt;quota_periods</title>
+<path fill="none" stroke="#537d89" d="M509.19,-79.06C510.16,-93.87 511.33,-111.46 512.36,-127"/>
+<polygon fill="#537d89" stroke="#537d89" points="509.99,-127.35 512.82,-133.98 514.74,-127.03 509.99,-127.35"/>
+</g>
+<!-- ai_routes -->
+<g id="node9" class="node">
+<title>ai_routes</title>
+<polygon fill="#203c53" stroke="transparent" points="603,-168 603,-190 670,-190 670,-168 603,-168"/>
+<text text-anchor="start" x="608" y="-177.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">ai_routes</text>
+<text text-anchor="start" x="608" y="-154.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<polygon fill="none" stroke="#b3c6cc" points="601.5,-145 601.5,-191 670.5,-191 670.5,-145 601.5,-145"/>
+</g>
+<!-- provider_attempts -->
+<g id="node10" class="node">
+<title>provider_attempts</title>
+<polygon fill="#203c53" stroke="transparent" points="574,-67 574,-89 698,-89 698,-67 574,-67"/>
+<text text-anchor="start" x="579" y="-76.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">provider_attempts</text>
+<text text-anchor="start" x="579" y="-53.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="579" y="-31.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
+<text text-anchor="start" x="579" y="-9.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;attempt</text>
+<polygon fill="none" stroke="#b3c6cc" points="573,0 573,-90 699,-90 699,0 573,0"/>
+</g>
+<!-- provider_attempts&#45;&gt;jobs -->
+<g id="edge9" class="edge">
+<title>provider_attempts&#45;&gt;jobs</title>
+<path fill="none" stroke="#537d89" d="M572.87,-85.12C568.04,-88.11 565,-90 565,-90 565,-90 352,-123 352,-123 352,-123 349,-125.49 344.42,-129.3"/>
+<polygon fill="#537d89" stroke="#537d89" points="342.61,-127.7 338.9,-133.88 345.65,-131.36 342.61,-127.7"/>
+</g>
+<!-- provider_attempts&#45;&gt;ai_routes -->
+<g id="edge10" class="edge">
+<title>provider_attempts&#45;&gt;ai_routes</title>
+<path fill="none" stroke="#537d89" d="M636,-90.03C636,-105.91 636,-123.43 636,-137.74"/>
+<polygon fill="#537d89" stroke="#537d89" points="633.62,-138.1 636,-144.9 638.38,-138.1 633.62,-138.1"/>
+</g>
+<!-- job_results -->
+<g id="node11" class="node">
+<title>job_results</title>
+<polygon fill="#203c53" stroke="transparent" points="354,-56 354,-78 440,-78 440,-56 354,-56"/>
+<text text-anchor="start" x="363.5" y="-65.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">job_results</text>
+<text text-anchor="start" x="359" y="-42.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="359" y="-20.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
+<polygon fill="none" stroke="#b3c6cc" points="353,-11 353,-79 441,-79 441,-11 353,-11"/>
+</g>
+<!-- job_results&#45;&gt;jobs -->
+<g id="edge11" class="edge">
+<title>job_results&#45;&gt;jobs</title>
+<path fill="none" stroke="#537d89" d="M370.22,-79.06C357.8,-94.4 342.96,-112.73 330.04,-128.67"/>
+<polygon fill="#537d89" stroke="#537d89" points="328.18,-127.19 325.75,-133.98 331.88,-130.19 328.18,-127.19"/>
+</g>
+<!-- conversations -->
+<g id="node12" class="node">
+<title>conversations</title>
+<polygon fill="#203c53" stroke="transparent" points="347,-291 347,-313 445,-313 445,-291 347,-291"/>
+<text text-anchor="start" x="352" y="-300.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">conversations</text>
+<text text-anchor="start" x="352" y="-277.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="352" y="-255.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<polygon fill="none" stroke="#b3c6cc" points="346,-246 346,-314 446,-314 446,-246 346,-246"/>
+</g>
+<!-- conversations&#45;&gt;projects -->
+<g id="edge12" class="edge">
+<title>conversations&#45;&gt;projects</title>
+<path fill="none" stroke="#537d89" d="M362.23,-314.02C352.8,-323.24 342.67,-333.14 333.65,-341.97"/>
+<polygon fill="#537d89" stroke="#537d89" points="331.95,-340.3 328.75,-346.75 335.28,-343.7 331.95,-340.3"/>
+</g>
+<!-- messages -->
+<g id="node13" class="node">
+<title>messages</title>
+<polygon fill="#203c53" stroke="transparent" points="361,-179 361,-201 447,-201 447,-179 361,-179"/>
+<text text-anchor="start" x="373" y="-188.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">messages</text>
+<text text-anchor="start" x="366" y="-165.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="366" y="-143.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<polygon fill="none" stroke="#b3c6cc" points="360,-134 360,-202 448,-202 448,-134 360,-134"/>
+</g>
+<!-- messages&#45;&gt;conversations -->
+<g id="edge13" class="edge">
+<title>messages&#45;&gt;conversations</title>
+<path fill="none" stroke="#537d89" d="M401.6,-202C400.76,-213.54 399.81,-226.61 398.93,-238.67"/>
+<polygon fill="#537d89" stroke="#537d89" points="396.55,-238.68 398.43,-245.64 401.29,-239.03 396.55,-238.68"/>
+</g>
+<!-- suggestions -->
+<g id="node14" class="node">
+<title>suggestions</title>
+<polygon fill="#203c53" stroke="transparent" points="144,-56 144,-78 230,-78 230,-56 144,-56"/>
+<text text-anchor="start" x="149.5" y="-65.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">suggestions</text>
+<text text-anchor="start" x="149" y="-42.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="149" y="-20.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<polygon fill="none" stroke="#b3c6cc" points="143,-11 143,-79 231,-79 231,-11 143,-11"/>
+</g>
+<!-- suggestions&#45;&gt;section_versions -->
+<g id="edge15" class="edge">
+<title>suggestions&#45;&gt;section_versions</title>
+<path fill="none" stroke="#537d89" d="M179.67,-79.06C178.5,-90.4 177.57,-103.37 177.03,-115.79"/>
+<polygon fill="#537d89" stroke="#537d89" points="174.65,-115.74 176.76,-122.63 179.4,-115.93 174.65,-115.74"/>
+</g>
+<!-- suggestions&#45;&gt;section_versions -->
+<g id="edge16" class="edge">
+<title>suggestions&#45;&gt;section_versions</title>
+<path fill="none" stroke="#537d89" d="M191.18,-79.06C191.11,-90.4 190.55,-103.37 189.64,-115.79"/>
+<polygon fill="#537d89" stroke="#537d89" points="187.26,-115.66 189.1,-122.63 192.01,-116.04 187.26,-115.66"/>
+</g>
+<!-- suggestions&#45;&gt;jobs -->
+<g id="edge14" class="edge">
+<title>suggestions&#45;&gt;jobs</title>
+<path fill="none" stroke="#537d89" d="M217.6,-79.06C231.8,-94.4 248.76,-112.73 263.52,-128.67"/>
+<polygon fill="#537d89" stroke="#537d89" points="262.07,-130.6 268.43,-133.98 265.56,-127.37 262.07,-130.6"/>
+</g>
+</g>
+</svg>
