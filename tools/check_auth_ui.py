@@ -47,7 +47,10 @@ with sync_playwright() as pw:
     page.fill("#confirm", password)
     page.click("form button.primary")
     expect(page.locator("h1")).to_have_text("Periksa kotak masuk")
-    page.goto(link("verify"))
+    alias = "http://localhost:3000"
+    page.goto(link("verify").replace(base, alias))
+    expect(page).to_have_url(base + "/verifikasi")
+    expect(page.locator("form button.primary")).to_be_enabled()
     page.click("form button.primary")
     expect(page.get_by_role("status")).to_contain_text("diverifikasi")
 
@@ -59,6 +62,8 @@ with sync_playwright() as pw:
         page.goto(base + "/akun")
         expect(page.locator(".person")).to_contain_text(email)
 
+    page.goto(alias + "/masuk?next=%2Fberanda")
+    expect(page).to_have_url(base + "/masuk?next=%2Fberanda")
     login(password)
     check_workspace(page, base)
     page.goto(base + "/akun")

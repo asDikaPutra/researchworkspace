@@ -4843,6 +4843,11 @@ components:
           maxLength: 43
         googleEnabled:
           type: boolean
+        localOrigin:
+          type: string
+          format: uri
+          pattern: '^http://(127\.0\.0\.1|localhost)(:[0-9]{1,5})?$'
+          description: Alamat loopback kanonis pada pengembangan HTTP. Tidak dikirim pada HTTPS.
     Registration:
       type: object
       additionalProperties: false

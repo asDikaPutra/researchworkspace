@@ -140,6 +140,17 @@ async function request<T>(
   return res.status === 204 ? (undefined as T) : res.json();
 }
 
+// Use one cookie jar for both local spellings. Never navigate to an
+// arbitrary URL supplied by the API, or switch schemes or ports.
+function localAlias(expected?: string) {
+  if (!expected || location.protocol !== "http:") return;
+  const target = new URL(location.href);
+  if (target.hostname === "localhost") target.hostname = "127.0.0.1";
+  else if (target.hostname === "127.0.0.1") target.hostname = "localhost";
+  else return;
+  if (target.origin === expected) return target;
+}
+
 export function Access({ screen }: { screen: Screen }) {
   const login = screen === "masuk",
     signup = screen === "daftar",
@@ -157,10 +168,12 @@ export function Access({ screen }: { screen: Screen }) {
   const [notice, setNotice] = useState("");
   const [nextPath, setNextPath] = useState<string | null>(null);
   const active = useRef(false);
+  const linkToken = useRef("");
   useEffect(() => {
     let alive = true;
     const hashToken = new URLSearchParams(location.hash.slice(1)).get("token");
     if (hashToken && (verify || reset)) {
+      linkToken.current = hashToken;
       setToken(hashToken);
       history.replaceState(null, "", location.pathname);
     }
@@ -201,7 +214,18 @@ export function Access({ screen }: { screen: Screen }) {
     } else {
       request<Config>("auth/config")
         .then((c) => {
-          if (alive) setConfig(c);
+          if (!alive) return;
+          const target = localAlias(c.localOrigin);
+          if (target) {
+            // Verification and reset tokens must stay out of HTTP requests.
+            if (linkToken.current)
+              target.hash = new URLSearchParams({
+                token: linkToken.current,
+              }).toString();
+            location.replace(target.href);
+            return;
+          }
+          setConfig(c);
         })
         .catch(fail);
     }

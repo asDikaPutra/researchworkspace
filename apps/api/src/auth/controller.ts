@@ -105,6 +105,10 @@ export class AuthController {
     return reply.header("set-cookie", csrf.cookie).send({
       csrfToken: csrf.token,
       googleEnabled: !!this.identity.config.google,
+      // Configuration permits HTTP only on development loopback hosts.
+      ...(this.identity.config.origin.startsWith("http://")
+        ? { localOrigin: this.identity.config.origin }
+        : {}),
     });
   }
 

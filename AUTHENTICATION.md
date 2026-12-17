@@ -6,6 +6,8 @@ Better Auth berjalan di NestJS. Next.js hanya meneruskan rute akun pada origin a
 
 Ikuti [instalasi](ENGINEERING.md). Jika sudah memakai Sprint 0, cadangkan volume lalu jalankan `npm ci`, `npm run setup`, `npm run db:up` dan `npm run dev`. Gunakan alamat IP di bawah secara konsisten agar Origin dan kuki sesuai.
 
+Dengan konfigurasi bawaan, formulir autentikasi di `http://localhost:3000` mengarahkan peramban ke `http://127.0.0.1:3000` terlebih dahulu. Gunakan alamat yang sama selama sesi karena cookie terpisah per host. Pengalihan hanya berlaku antara kedua nama loopback pada port HTTP yang sama. API tetap memeriksa Origin dan token CSRF untuk setiap permintaan yang mengubah data.
+
 1. Buka [Daftar](http://127.0.0.1:3000/daftar) dengan email sintetis dan kata sandi unik sepanjang 12–128 karakter.
 2. Tanpa SMTP, API menyimpan pesan lokal sebagai JSON di `apps/api/.auth-mail/`. Buka alamat pada kolom `link` di peramban dan tekan **Verifikasi email** dalam satu jam. Hapus pesan setelah dipakai. Jangan bagikan isi direktori ini.
 3. [Masuk](http://127.0.0.1:3000/masuk) untuk membuka Beranda. Dari menu akun, lihat nama, email, dan waktu berakhir sesi di [Keamanan akun](http://127.0.0.1:3000/akun). Coba profil peramban kedua untuk membandingkan kedua tombol keluar.

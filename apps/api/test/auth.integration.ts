@@ -60,6 +60,7 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
   const config = await get("auth/config");
   assert.equal(config.statusCode, 200);
   assert.equal(config.json().googleEnabled, true);
+  assert.equal(Object.hasOwn(config.json(), "localOrigin"), false);
   function secureCookie(value: string | string[] | undefined, name: string) {
     const raw = [value].flat().find((s) => s?.startsWith(name + "="));
     assert.ok(raw);
