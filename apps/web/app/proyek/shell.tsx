@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
-import { Modal, useAction, useData } from "./ui";
+import { ProjectsHub, type ProjectFilter } from "./projects-hub";
+import { Modal, useData } from "./ui";
 export { Modal, useAction, useData, field } from "./ui";
 import { CreateProject, CreateButton, ProjectLauncher } from "./create-project";
 import { Welcome } from "./welcome";
@@ -12,7 +13,6 @@ import {
   getProject,
   getWorkspace,
   redirectToLogin,
-  updateProject,
   changeWorkspace,
   type WorkspaceUpdate,
   type Workspace,
@@ -49,7 +49,13 @@ export type Context = {
 function lastKey(session: Session) {
   return "risetku:last:" + session.accountId;
 }
-function Switcher({ project }: { project: Project }) {
+function Switcher({
+  project,
+  manage,
+}: {
+  project: Project;
+  manage: () => void;
+}) {
   const { data, error } = useData(recent);
   const others = data?.items.filter((p) => p.id !== project.id) ?? [];
   return (
@@ -78,10 +84,10 @@ function Switcher({ project }: { project: Project }) {
       <CreateButton className="action outline">
         <LineIcon name="plus" /> Buat proyek baru
       </CreateButton>
-      <a className="text" href="/proyek">
+      <button className="text" aria-haspopup="dialog" onClick={manage}>
         <Art name="books" size={20} />
         Kelola semua proyek
-      </a>
+      </button>
       <a className="text" href={"/proyek/" + project.id + "/pengaturan"}>
         <LineIcon name="settings" />
         Pengaturan proyek ini
@@ -138,6 +144,18 @@ export function Shell({
   children: ReactNode;
   work?: Workspace;
 }) {
+  const [panel, setPanel] = useState<ProjectFilter | undefined>(() => {
+    if (typeof window === "undefined" || location.pathname !== "/beranda")
+      return;
+    const params = new URLSearchParams(location.search);
+    const mode = params.get("panel");
+    if (mode === "aktif" || mode === "arsip" || mode === "akses")
+      return {
+        archived: mode === "arsip",
+        missing: mode === "akses",
+        q: params.get("q")?.trim().slice(0, 100),
+      };
+  });
   const [modal, show] = useState(() => {
     if (typeof window === "undefined" || location.pathname !== "/beranda")
       return "";
@@ -145,20 +163,25 @@ export function Shell({
     return mode === "proyek" || mode === "draf" ? mode : "";
   });
   useEffect(() => {
-    // Consume a bookmarked create link only once, even on refresh or Back.
-    if (
-      location.pathname === "/beranda" &&
-      (modal === "proyek" || modal === "draf")
-    ) {
-      const url = new URL(location.href);
-      if (url.searchParams.has("buat")) {
-        url.searchParams.delete("buat");
-        history.replaceState(history.state, "", url);
-      }
-    }
-  }, [modal]);
+    if (location.pathname !== "/beranda") return;
+    const url = new URL(location.href);
+    if (!url.searchParams.has("buat") && !url.searchParams.has("panel")) return;
+    for (const key of ["buat", "panel", "q"]) url.searchParams.delete(key);
+    history.replaceState(history.state, "", url);
+  }, []);
+  function manage(initial: ProjectFilter = {}) {
+    show("");
+    setPanel(initial);
+  }
+  function switchProject() {
+    if (project) show("Proyek saya");
+    else manage();
+  }
   const [compact, collapse] = useState(false);
   const root = project ? "/proyek/" + project.id : "";
+  const projectLabel = project
+    ? "Ganti proyek, " + project.name
+    : "Proyek saya";
   function link(name: string, icon: ArtName, href: string, active: boolean) {
     return (
       <a key={name} href={href} aria-current={active ? "page" : undefined}>
@@ -173,52 +196,52 @@ export function Shell({
         <Art name="logo" size={35} />
         Risetku
       </a>
-      {project && (
-        <button
-          className="switch"
-          aria-haspopup="dialog"
-          aria-expanded={modal === "Proyek saya"}
-          aria-label={"Ganti proyek, " + project.name}
-          onClick={() => show("Proyek saya")}
-        >
-          <span className="tile seminar">
-            <Art name="cap" size={25} />
-          </span>
-          <span className="grow">
-            <b>{project.name}</b>
-            <small>
-              {project.degree === "S1" ? "Sarjana · S1" : "Magister · S2"}
-            </small>
-          </span>
-          <LineIcon name="chevronDown" size={16} />
-        </button>
-      )}
+      <button
+        className="switch"
+        aria-haspopup="dialog"
+        aria-expanded={modal === "Proyek saya" || !!panel}
+        aria-label={projectLabel}
+        onClick={switchProject}
+      >
+        <span className="tile seminar">
+          <Art name="cap" size={25} />
+        </span>
+        <span className="grow">
+          <b>{project?.name ?? "Proyek saya"}</b>
+          <small>
+            {project
+              ? project.degree === "S1"
+                ? "Sarjana · S1"
+                : "Magister · S2"
+              : "Kelola proyek"}
+          </small>
+        </span>
+        <LineIcon name="chevronDown" size={16} />
+      </button>
       <nav aria-label="Navigasi utama">
-        <span className="eyebrow">{project ? "Ruang kerja" : "Menu"}</span>
-        {project ? (
-          <>
-            {link(
-              "Beranda",
-              "home",
-              root,
-              ["beranda", "tugas", "profil", "mulai"].includes(section ?? ""),
-            )}
-            {areas.map((key) =>
-              link(
-                modules[key][0],
-                modules[key][1],
-                root + "/" + key,
-                section === key,
-              ),
-            )}
-          </>
-        ) : (
-          <>
-            {link("Beranda", "home", "/beranda", title === "Beranda")}
-            {link("Proyek saya", "books", "/proyek", title === "Proyek saya")}
-            {link("Arsip", "paper", "/proyek?arsip=1", title === "Arsip")}
-          </>
+        <span className="eyebrow">Ruang kerja</span>
+        {link(
+          "Beranda",
+          "home",
+          root || "/beranda",
+          !project ||
+            ["beranda", "tugas", "profil", "mulai"].includes(section ?? ""),
         )}
+        {areas.map((key) => {
+          const [name, icon] = modules[key];
+          return project ? (
+            link(name, icon, root + "/" + key, section === key)
+          ) : (
+            <button
+              key={key}
+              aria-haspopup="dialog"
+              onClick={() => manage({ area: name })}
+            >
+              <Art name={icon} size={24} />
+              {name}
+            </button>
+          );
+        })}
       </nav>
       <nav className="foot" aria-label="Pengelolaan">
         {project && (
@@ -265,16 +288,15 @@ export function Shell({
               </button>
               <div className="grow">
                 <h2>{title}</h2>
-                {project && (
-                  <button
-                    className="mini-project"
-                    aria-haspopup="dialog"
-                    aria-label={"Ganti proyek, " + project.name}
-                    onClick={() => show("Proyek saya")}
-                  >
-                    {project.name} <LineIcon name="chevronDown" size={13} />
-                  </button>
-                )}
+                <button
+                  className="mini-project"
+                  aria-haspopup="dialog"
+                  aria-label={projectLabel}
+                  onClick={switchProject}
+                >
+                  {project?.name ?? "Proyek saya"}{" "}
+                  <LineIcon name="chevronDown" size={13} />
+                </button>
               </div>
               {work?.entry && (
                 <button
@@ -306,7 +328,14 @@ export function Shell({
           </header>
           <main id="isi">{children}</main>
         </div>
-        {modal === "proyek" || modal === "draf" ? (
+        {panel ? (
+          <ProjectsHub
+            session={session}
+            project={project}
+            initial={panel}
+            close={() => setPanel(undefined)}
+          />
+        ) : modal === "proyek" || modal === "draf" ? (
           <CreateProject
             session={session}
             draft={modal === "draf"}
@@ -324,7 +353,7 @@ export function Shell({
               {modal === "Menu" ? (
                 <div className="rail">{nav}</div>
               ) : modal === "Proyek saya" && project ? (
-                <Switcher project={project} />
+                <Switcher project={project} manage={() => manage()} />
               ) : modal === "Aktivitas proyek" && work ? (
                 <>
                   <p>
@@ -352,9 +381,13 @@ export function Shell({
                   <a className="pick" href={root || "/beranda"}>
                     Beranda
                   </a>
-                  <a className="pick" href="/proyek">
+                  <button
+                    className="pick"
+                    aria-haspopup="dialog"
+                    onClick={() => manage()}
+                  >
                     Proyek saya
-                  </a>
+                  </button>
                   <a className="pick" href="/akun">
                     Keamanan akun dan keluar
                   </a>
@@ -365,42 +398,6 @@ export function Shell({
         )}
       </div>
     </ProjectLauncher.Provider>
-  );
-}
-export function Restore({
-  project: p,
-  session,
-}: {
-  project: Project;
-  session: Session;
-}) {
-  const a = useAction();
-  return (
-    <div>
-      {a.feedback}
-      <button
-        disabled={a.busy}
-        className="action outline"
-        onClick={() =>
-          a.run(p.version, async (key) => {
-            await updateProject(
-              p.id,
-              session.csrfToken,
-              {
-                baseVersion: p.version,
-                name: p.name,
-                stage: p.stage,
-                archived: false,
-              },
-              key,
-            );
-            location.assign("/proyek/" + p.id);
-          })
-        }
-      >
-        Pulihkan
-      </button>
-    </div>
   );
 }
 const projectIdPattern = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
@@ -436,14 +433,15 @@ export function ProjectFrame({
     const session = await fetchSession(signal);
     if (projectId !== undefined && !projectIdPattern.test(projectId))
       throw new ApiError(404, "not_found", "Proyek tidak tersedia.");
-    const project =
-      projectId === undefined
-        ? await currentProject(session, signal)
-        : await getProject(projectId, signal);
+    const requested =
+      projectId === undefined ? undefined : await getProject(projectId, signal);
+    if (requested?.archived) {
+      if (!signal.aborted) location.replace("/beranda?panel=arsip");
+      throw new DOMException("Archived project", "AbortError");
+    }
+    const project = requested ?? (await currentProject(session, signal));
     if (!project) return { session };
-    const work = project.archived
-      ? undefined
-      : await getWorkspace(project.id, signal);
+    const work = await getWorkspace(project.id, signal);
     if (work && !signal.aborted)
       try {
         localStorage.setItem(lastKey(session), project.id);
@@ -454,7 +452,7 @@ export function ProjectFrame({
   const [updated, replace] = useState<Workspace>();
   if (!data) return waiting;
   const { session, project } = data;
-  if (!project)
+  if (!project || !data.work)
     return (
       <Shell session={session} title="Beranda">
         <Welcome name={session.name} />
@@ -462,16 +460,6 @@ export function ProjectFrame({
     );
   const work = updated ?? data.work;
   const root = "/proyek/" + project.id;
-  if (!work)
-    return (
-      <Shell session={session} title="Arsip">
-        <section className="card stack">
-          <h1>{project.name}</h1>
-          <p>Pulihkan proyek ini untuk melanjutkan penelitian.</p>
-          <Restore project={project} session={session} />
-        </section>
-      </Shell>
-    );
   const ctx: Context = {
     session,
     project,

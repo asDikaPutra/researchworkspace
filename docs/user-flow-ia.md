@@ -51,7 +51,7 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 | U03 · Masuk | /masuk | Buka A01 atau lanjutkan tautan internal yang masih diizinkan. |
 | U04 · Pemulihan | /pulihkan | Minta tautan, ganti kata sandi, lalu masuk ulang di U03. |
 | A01 · Beranda | /beranda | Tampilkan I01 langsung untuk proyek terakhir atau tawarkan A03 jika tidak ada proyek aktif. |
-| A02 · Proyek saya | /proyek | Cari proyek aktif, pulihkan arsip, atau buka I01. |
+| A02 · Proyek saya | Panel samping Workspace | Cari proyek di tab Aktif atau Arsip, buka I01 atau pulihkan proyek. |
 | A03 · Buat proyek | Modal di Beranda, Proyek saya atau pemilih proyek | Isi nama kerja, jenjang, bidang, bahasa dan tahap. Setelah tersimpan, lanjut ke A04. |
 | A04 · Persiapan | P/mulai | Tentukan pedoman dan titik masuk ke E01, P01 atau N01. |
 | A05 · Akun | /akun | Kelola akses, ambil data pribadi, keluar atau hapus akun dengan autentikasi ulang. |
@@ -61,6 +61,8 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 | E01 · Eksplorasi | P/eksplorasi | Bandingkan topik, lanjut ke I03 atau cari literatur di P01. |
 
 **Pemilihan proyek.** Saat masuk tanpa tautan khusus, buka proyek terakhir yang masih aktif untuk akun itu di peramban ini. Jika pilihan tidak tersedia, buka proyek aktif yang paling baru dibuat. Tautan langsung tetap merujuk pada proyek yang dipilih di tab tersebut.
+
+**Pengelolaan proyek.** Pilih nama proyek lalu **Kelola semua proyek**, atau pilih **Proyek saya** dari menu akun. Panel mempertahankan halaman kerja di belakangnya. Tutup dengan tombol tutup atau Escape untuk melanjutkan pekerjaan. Tautan lama `/proyek`, termasuk pencarian dan `?arsip=1`, membuka panel di Beranda. Ketujuh menu utama tetap tampil, termasuk ketika pengguna belum memiliki proyek aktif. Dalam keadaan ini, memilih bagian riset menawarkan pembuatan atau pemulihan proyek.
 
 **Modal pembuatan.** Tombol Batal, tombol tutup dan Escape mengembalikan pengguna ke halaman sebelumnya tanpa menghapus isian halaman itu. Saat penyimpanan berlangsung, formulir terkunci. Tautan lama `/proyek/baru` membuka modal di Beranda dan tetap mengenali `?jalur=draft`.
 

@@ -15,7 +15,8 @@ export function field(data: FormData, key: string) {
 function message(error: unknown) {
   if (error instanceof ApiError) {
     if (error.status === 401) redirectToLogin();
-    if (error.status === 404) location.replace("/proyek?akses=0");
+    if (error.status === 404 && location.pathname.startsWith("/proyek/"))
+      location.replace("/beranda?panel=akses");
     return error.message;
   }
   return "Koneksi terputus. Periksa jaringanmu dan coba lagi.";

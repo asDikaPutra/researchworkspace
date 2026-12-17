@@ -27,7 +27,7 @@ function Settings({ ctx }: { ctx: Context }) {
     const patch = { baseVersion: p.version, name, stage, archived };
     return a.run(patch, async (key) => {
       await updateProject(p.id, session.csrfToken, patch, key);
-      location.assign(archived ? "/proyek?arsip=1" : root);
+      location.assign(archived ? "/beranda?panel=arsip" : root);
     });
   }
   return (
@@ -93,7 +93,10 @@ function Settings({ ctx }: { ctx: Context }) {
       </section>
       <section className="card stack">
         <h2>Arsip proyek</h2>
-        <p>Proyek yang diarsipkan bisa kamu pulihkan dari menu Arsip.</p>
+        <p>
+          Proyek yang diarsipkan bisa kamu pulihkan dari tab Arsip di Proyek
+          saya.
+        </p>
         <button className="action outline" onClick={() => ask(true)}>
           Arsipkan proyek
         </button>

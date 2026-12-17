@@ -61,7 +61,7 @@ try {
   await check("/api/v1/billing/entitlements", /unauthenticated/, 401);
   await check("/api/v1/projects", /unauthenticated/, 401);
   await check("/masuk", /Selamat datang/);
-  await check("/proyek", /Proyek saya/);
+  await check("/proyek", /Beranda/);
   await check("/proyek/baru", /Beranda/);
   await check("/", /Dari ide sampai seminar/);
   await check("/beranda", /Beranda/);

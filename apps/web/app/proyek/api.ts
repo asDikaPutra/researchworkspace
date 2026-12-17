@@ -62,6 +62,12 @@ export class ApiError extends Error {
 export function safeNextPath(raw: string | null | undefined): string | null {
   if (!raw) return null;
   if (/^\/beranda(?:\?buat=(?:proyek|draf))?$/.test(raw)) return raw;
+  if (
+    /^\/beranda\?panel=(?:aktif|arsip|akses)(?:&q=[A-Za-z0-9_.%*+-]{1,1200})?$/.test(
+      raw,
+    )
+  )
+    return raw;
   if (!/^\/proyek(?:\/[A-Za-z0-9-]+)*$/.test(raw)) return null;
   return raw;
 }
