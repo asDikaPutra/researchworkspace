@@ -2,7 +2,7 @@
 
 Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa dapat menelusuri alasan keputusan, memeriksa bukti dan menilai dampak revisi sebelum mengubah proposal.
 
-**Tahap proyek** · Sprint 0. Next.js menyajikan beranda latihan. NestJS dengan Fastify memeriksa kesiapan PostgreSQL dan pgvector. Prototipe penelitian masih menyimpan perubahan di peramban. Akun dan operasi bisnis akan diimplementasikan mulai Sprint 1.
+**Sprint 1.1** · [Panduan akun Better Auth](AUTHENTICATION.md). Pendaftaran, verifikasi email, login, pemulihan kata sandi dan pencabutan sesi sudah terhubung ke PostgreSQL. Google dan SMTP memerlukan konfigurasi. Proyek penelitian masih memakai data latihan di peramban.
 
 ## Python Worker · Sprint 0
 
@@ -10,7 +10,7 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa
 
 Python 3.12 memakai uv, Pydantic, Ruff dan Pytest. Setelah npm ci dan instalasi uv, jalankan `npm run worker:check`, `npm run worker:build` lalu `npm run worker:smoke`. Container sekali jalan hanya memvalidasi pesan pekerjaan sintetis. Implementasi antrean dan ekstraksi PDF dijadwalkan pada S4.
 
-## Implementation Roadmap & Engineering Setup · v0.1
+## Implementation Roadmap & Engineering Setup · v0.2
 
 [Roadmap](IMPLEMENTATION_ROADMAP.md) · [PDF delapan halaman](docs/implementation-roadmap.pdf) · [Instalasi, pengujian dan migrasi](ENGINEERING.md)
 
@@ -26,13 +26,13 @@ npm run db:up
 npm run dev
 ~~~
 
-Buka [Risetku lokal](http://127.0.0.1:3000) dan [status kesiapan](http://127.0.0.1:3000/health/ready). Gunakan data contoh. Hentikan server dev lebih dulu sebelum menjalankan pemeriksaan lengkap di panduan pengembangan.
+Buka [Risetku lokal](http://127.0.0.1:3000) dan [status kesiapan](http://127.0.0.1:3000/health/ready). Untuk mencoba akun, buka [Daftar](http://127.0.0.1:3000/daftar) dan ambil tautan verifikasi dari berkas JSON di `apps/api/.auth-mail/` jika SMTP belum diatur. Gunakan data contoh. Hentikan server dev lebih dulu sebelum menjalankan pemeriksaan lengkap di panduan pengembangan.
 
-## API Specification · v0.1
+## API Specification · v0.2
 
 [Panduan API](API_SPECIFICATION.md) · [PDF](docs/api-specification.pdf) · [Katalog interaktif](docs/api.html) · [OpenAPI aplikasi](api/openapi.yaml) · [OpenAPI internal](api/internal.yaml)
 
-Unduh HTML dan buka secara lokal. Cari `previewDecision` untuk menelusuri revisi Arif atau `saveSection` lalu pilih 409 untuk melihat konflik dua tab. Kontrak memisahkan 65 operasi aplikasi dari dua operasi pekerja. Semua contoh sintetis. Layanan HTTP belum diimplementasikan.
+Unduh HTML dan buka secara lokal. Cari `previewDecision` untuk menelusuri revisi Arif atau `saveSection` lalu pilih 409 untuk melihat konflik dua tab. Kontrak memisahkan 73 operasi aplikasi dari dua operasi pekerja. Semua contoh sintetis. Rute autentikasi dan sesi sudah tersedia. Rute bisnis lainnya masih berupa kontrak.
 
 ### Validasi dan pembuatan katalog
 

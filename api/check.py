@@ -48,8 +48,12 @@ def check_examples(spec, internal):
             auth = op.get("security", spec["security"])
             if internal:
                 assert auth == [{"WorkerTLS": [], "Lease": []}]
-            elif oid in {"startLogin", "finishLogin"}:
+            elif oid in {"getAuthConfig", "finishGoogle"}:
                 assert auth == [] and method == "get"
+            elif oid in {"registerEmail","loginEmail","requestPasswordReset","resetPassword",
+                         "resendVerification","verifyEmail","startGoogle"}:
+                assert auth == [] and method == "post"
+                assert {"$ref":"#/components/parameters/X-CSRF-Token"} in params
             else:
                 assert auth == [{"Session": []}]
                 if method != "get":

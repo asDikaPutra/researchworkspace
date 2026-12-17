@@ -1,10 +1,14 @@
 import "reflect-metadata";
+import type { AuthConfig } from "./auth/config.js";
+import { Identity } from "./auth/identity.js";
+import { AuthController } from "./auth/controller.js";
 import {
   Controller,
   Get,
   Header,
   Inject,
   Module,
+  Optional,
   ServiceUnavailableException,
 } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
@@ -17,6 +21,7 @@ import { ExtractionContract } from "./extraction-contract.js";
 class HealthController {
   constructor(
     @Inject(Database) private readonly database: Pick<Database, "ready">,
+    @Optional() @Inject(Identity) private readonly identity?: Identity,
   ) {}
 
   @Get("live")
@@ -29,7 +34,10 @@ class HealthController {
   @Header("Cache-Control", "no-store")
   async ready() {
     const available = await this.database.ready().catch(() => false);
-    if (!available)
+    if (
+      !available ||
+      (this.identity && !(await this.identity.ready().catch(() => false)))
+    )
       throw new ServiceUnavailableException({ status: "unavailable" });
     return { status: "ready" };
   }
@@ -41,9 +49,17 @@ class HealthController {
 })
 class AppModule {}
 
-export async function createApp() {
+export async function createApp(config?: AuthConfig) {
   const app = await NestFactory.create<NestFastifyApplication>(
-    AppModule,
+    config
+      ? {
+          module: AppModule,
+          controllers: [AuthController],
+          providers: [
+            { provide: Identity, useFactory: () => new Identity(config) },
+          ],
+        }
+      : AppModule,
     new FastifyAdapter({ bodyLimit: 1048576, trustProxy: false }),
     { logger: ["error", "warn"] },
   );

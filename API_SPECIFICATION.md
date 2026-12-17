@@ -1,10 +1,10 @@
 # API Risetku
 
-**Spesifikasi v0.1** · Kontrak REST untuk Next.js, NestJS dengan Fastify dan pekerja privat
+**Spesifikasi v0.2** · Kontrak REST untuk Next.js, NestJS dengan Fastify dan pekerja privat
 
 > Mahasiswa bisa menelusuri dampak keputusan sebelum menyetujuinya. Jika dua tab menyunting bagian yang sama, tulisan lokal tetap dapat diselamatkan.
 
-Draf pilot ini menetapkan 65 operasi aplikasi dan dua operasi internal. [Kontrak aplikasi](api/openapi.yaml) dan [kontrak internal](api/internal.yaml) memakai OpenAPI 3.1. [Katalog interaktif](docs/api.html) menampilkan parameter, skema dan contoh sintetis tanpa mengirim permintaan.
+Draf pilot ini menetapkan 73 operasi aplikasi dan dua operasi internal. [Kontrak aplikasi](api/openapi.yaml) dan [kontrak internal](api/internal.yaml) memakai OpenAPI 3.1. [Katalog interaktif](docs/api.html) menampilkan parameter, skema dan contoh sintetis tanpa mengirim permintaan.
 
 | Bagian | Pertanyaan untuk tim |
 | --- | --- |
@@ -13,7 +13,7 @@ Draf pilot ini menetapkan 65 operasi aplikasi dan dua operasi internal. [Kontrak
 | 05–06 | Apa yang boleh dilihat AI, kapan alat diizinkan dan kapan kuota dipotong? |
 | 07–08 | Bagaimana file dan data pribadi dikelola, lalu apa yang harus dibuktikan sebelum pilot? |
 
-**Status** · Draf untuk tinjauan kontrak. Contoh respons menggambarkan perilaku yang diharapkan. Belum ada server HTTP, koneksi ke penyedia atau pembayaran nyata.
+**Status** · Sprint 1.1 menyediakan [autentikasi Better Auth](AUTHENTICATION.md) dan sesi di NestJS. Operasi bisnis lain masih berupa kontrak. Google dan SMTP memerlukan konfigurasi.
 
 ## 01 · Batas layanan dan sesi
 
@@ -21,9 +21,9 @@ API aplikasi berada pada origin yang sama dengan Next.js di `/api/v1`. Hanya jar
 
 ### Dari halaman masuk ke proyek
 
-1. Arahkan peramban ke `GET /auth/login`. Penyedia OIDC mengelola pendaftaran, verifikasi dan pemulihan. Server menyimpan state sekali pakai, nonce dan PKCE S256. Gunakan alamat callback tetap.
-2. Pada `GET /auth/callback`, validasi korelasi, issuer, audience, tanda tangan dan masa berlaku. Ikat akun ke issuer dan subject. Rotasi ID sesi, setel kuki `__Host-risetku` dengan HttpOnly, Secure, Path=/ dan SameSite=Lax. Respons 303 hanya menuju tujuan yang diizinkan.
-3. `GET /session` mengembalikan profil minimal dan token CSRF. Setiap POST, PATCH dan PUT memerlukan Origin tepercaya, X-CSRF-Token dan Idempotency-Key. Validasi token terhadap sesi. Tolak lintas origin secara bawaan. `POST /logout` mencabut sesi terpusat dan menghapus kuki.
+1. Panggil `GET /auth/config` untuk token CSRF tamu. POST ke `/auth/register` lalu `/auth/verify-email` dan `/auth/login`. Kirim Origin yang tepercaya dan X-CSRF-Token. Jangan ulangi otomatis. Gunakan forgot-password dan reset-password untuk pemulihan.
+2. Jika Google aktif, `POST /auth/google` memberi URL otorisasi. Better Auth memeriksa state dan PKCE pada callback tetap `GET /auth/callback/google`. Validasi tanda tangan, nonce, penerbit, penerima, waktu dan status email. Ikat akun pada ID stabil penyedia.
+3. Kuki HTTPS `__Host-risetku` memakai HttpOnly, Secure, Path=/ dan SameSite=Lax. `GET /session` memberi profil minimal dan token CSRF sesi. Gunakan token ini, Origin dan Idempotency-Key UUID untuk `POST /logout` atau `POST /logout-all`. Sesi yang dicabut menghasilkan 401.
 
 ### Otorisasi per permintaan
 
@@ -39,7 +39,7 @@ Gunakan JSON UTF-8, UUID dan waktu RFC 3339 dalam UTC. Tolak properti tak dikena
 
 ### Pengulangan yang aman
 
-Buat UUID baru per maksud. Untuk percobaan ulang yang identik, kirim Idempotency-Key semula. Setelah pemeriksaan akses, kunci catatan berdasarkan aktor, tenant, proyek jika ada, operasi dan kunci. Hitung sidik dari jalur konkret, parameter bermakna dan isi kanonis atau hash berkas. Kunci sama dengan masukan berbeda menghasilkan 409 request_conflict.
+Untuk mutasi bisnis, buat UUID baru per maksud. Untuk percobaan ulang yang identik, kirim Idempotency-Key semula. Setelah pemeriksaan akses, kunci catatan berdasarkan aktor, tenant, proyek jika ada, operasi dan kunci. Hitung sidik dari jalur konkret, parameter bermakna dan isi kanonis atau hash berkas. Kunci sama dengan masukan berbeda menghasilkan 409 request_conflict.
 
 Simpan referensi hasil bersama transaksi bisnis. Permintaan identik yang bersaing menunggu transaksi pertama atau mendapat 409 in_progress. Setelah sukses kembalikan status dan identitas hasil yang sama, tanpa mengeksekusi ulang. Periksa izin lagi sebelum menampilkan data. Jika akses dicabut, tolak pengulangan. Token kedaluwarsa membutuhkan pratinjau dan kunci baru. Usulan awal retensi catatan HTTP 24 jam. Pertahankan keunikan transaksi versi dan kuota setelah periode itu.
 
@@ -152,7 +152,7 @@ POST /internal/v1/jobs/{jobId}/reconcile membutuhkan mandat jobs:reconcile terpi
 
 **Arsip.** Hentikan pekerjaan baru, tutup akses pekerja dan selesaikan reservasi tertunda. Proyek tetap dapat dibaca dan dipulihkan. Jika paket berakhir, pertahankan kemampuan mengambil karya sendiri. Pembayaran produksi berada di luar R1. Hak paket memakai data uji.
 
-**Penghapusan.** Tawarkan downloadAccount terlebih dahulu. Untuk unduhan arsip pribadi serta penghapusan proyek atau akun, wajibkan verifikasi OIDC baru dalam lima menit berdasarkan auth_time. Tampilkan cakupan sebelum mengirim konfirmasi eksplisit. Putus akses dan tautan dalam transaksi penerimaan. Cabut sesi untuk penghapusan akun. Proses pembersihan wajib mencakup indeks, objek, log yang relevan dan turunan AI. Cegah pemulihan cadangan menghidupkan data terhapus.
+**Penghapusan.** Tawarkan downloadAccount terlebih dahulu. Untuk unduhan arsip pribadi serta penghapusan proyek atau akun, wajibkan autentikasi ulang dalam lima menit dengan bukti waktu dari server. Tampilkan cakupan sebelum mengirim konfirmasi eksplisit. Putus akses dan tautan dalam transaksi penerimaan. Cabut sesi untuk penghapusan akun. Proses pembersihan wajib mencakup indeks, objek, log yang relevan dan turunan AI. Cegah pemulihan cadangan menghidupkan data terhapus.
 
 Durasi retensi, pengecualian hukum, batas ekspor arsip dan prosedur konfirmasi penghapusan fisik perlu ditetapkan sebelum uji dengan data nyata.
 
@@ -162,7 +162,7 @@ Durasi retensi, pengecualian hukum, batas ekspor arsip dan prosedur konfirmasi p
 
 | Tahap | Pekerjaan dan syarat lulus |
 | --- | --- |
-| Fondasi | NestJS, Fastify, OIDC uji, sesi, CSRF, validasi JSON Schema, proyek, pedoman dan hak uji. Dua akun dengan empat proyek harus terisolasi termasuk setelah penggunaan ulang koneksi. |
+| Fondasi | NestJS, Fastify, Better Auth, sesi, CSRF, validasi JSON Schema, proyek, pedoman dan hak uji. Dua akun dengan empat proyek harus terisolasi termasuk setelah penggunaan ulang koneksi. |
 | Revisi manual | Hubungkan save_section dan revise_decision. Tambah versi tugas, tautan bagian, token dampak, catatan idempotensi dan kunci dependensi. Uji dua tab, batal 5/8, konfirmasi 4/8, hasil 5/8. |
 | Pustaka dan ekspor | Karantina, pemindai, objek privat, pekerja, outbox dan masa sewa. Uji pencabutan sumber saat ekstraksi dan sebelum unduhan. Ulangi pesan tanpa menggandakan hasil. |
 | Mentor | Registri prompt, manifest konteks, panggilan alat, usulan berversi dan transaksi persetujuan. Uji mode manual tanpa panggilan AI, dua penyedia dan hasil usang. |
@@ -172,6 +172,6 @@ Durasi retensi, pengecualian hukum, batas ekspor arsip dan prosedur konfirmasi p
 
 Jalankan `python api/check.py` untuk validasi dua kontrak, contoh JSON, bentuk izin, kasus negatif serta kesesuaian katalog alat dengan TypeScript. Jalankan `python api/build.py` untuk menerbitkan ulang katalog. Instruksi instalasi tersedia di README.
 
-Migrasi 001–003 menyediakan dasar penyimpanan, RLS, versi dan saldo. Tabel serta transaksi tambahan di atas tetap dibutuhkan. Validasi skema tidak menguji otorisasi saat runtime, keberhasilan transaksi atau mutu akademik. Tambahkan pengujian HTTP dengan dua identitas dan PostgreSQL sebelum pilot.
+Migrasi 001–004 menyediakan dasar penyimpanan, RLS, versi, saldo dan identitas. Tabel serta transaksi tambahan di atas tetap dibutuhkan. Validasi skema tidak menguji otorisasi saat runtime, keberhasilan transaksi atau mutu akademik. Tambahkan pengujian HTTP dengan dua identitas dan PostgreSQL sebelum pilot.
 
 **Batas cakupan.** Pilot awal mencakup bantuan satu bagian. Percakapan persisten, tinjauan lintas bagian, latihan seminar, pengelolaan paket berbayar dan webhook vendor menunggu kontrak tersendiri. Perubahan kompatibel dapat menambah operasi. Perubahan yang mematahkan klien memerlukan jalur versi baru dan masa migrasi.

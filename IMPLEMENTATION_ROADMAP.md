@@ -1,6 +1,6 @@
 # Membangun Risetku
 
-**Implementation Roadmap & Engineering Setup v0.1** · Rencana pilot P0 untuk mahasiswa S1 dan S2
+**Implementation Roadmap & Engineering Setup v0.2** · Rencana pilot P0 untuk mahasiswa S1 dan S2
 
 > Sasaran pertama adalah membuka kembali proyek dengan aman. Setelah itu, Arif harus bisa mengubah populasi, melihat tugas yang terdampak, dan mempertahankan naskah ketika dua tab sedang terbuka.
 
@@ -17,23 +17,23 @@ Sprint 0 menyiapkan lingkungan kerja. Delapan sprint berikutnya adalah usulan ur
 
 ## 01 · Fondasi yang tersedia
 
-| Komponen | Kondisi setelah S0 |
+| Komponen | Kondisi setelah 1.1 |
 | --- | --- |
-| apps/web | Next.js App Router dan TypeScript menyajikan beranda latihan. Prototipe Rani dan Arif, Prompt Builder serta simulator tersedia melalui /lab. |
-| apps/api | NestJS dan Fastify melayani GET /health/live dan /health/ready. Rute bisnis pada /api/v1 masih berupa kontrak. |
+| apps/web | Next.js App Router dan TypeScript menyajikan beranda dan enam halaman akun. Prototipe Rani dan Arif, Prompt Builder serta simulator tersedia melalui /lab. |
+| apps/api | NestJS dan Fastify melayani GET /health/live dan /health/ready. Better Auth menangani identitas dan sesi di /api/v1. |
 | packages/contracts | Generator membuat tipe aplikasi dan pekerja dari dua YAML. Entri utama paket mengekspor tipe aplikasi. |
-| database, infra | PostgreSQL 17 dan pgvector dalam Docker Compose. Bootstrap, migrasi 001–003 dan login aplikasi lokal terpisah. |
+| database, infra | PostgreSQL 17 dan pgvector dalam Docker Compose. Bootstrap, migrasi 001–004 dan login terpisah untuk riset dan autentikasi. |
 | ai, api | Kebijakan AI sintetis serta pengujian statis kontrak dapat dijalankan tanpa kredensial vendor. |
 
 ### Apa yang diperiksa saat aplikasi dimulai?
 
-Proses web memakai port 3000 dan meneruskan dua rute kesehatan ke API pada port 4100. Keduanya terikat pada loopback. PostgreSQL tersedia pada loopback port 55432. API memakai pool maksimal empat koneksi untuk pengembangan lokal.
+Proses web memakai port 3000 dan meneruskan rute akun dan kesehatan ke API pada port 4100. Keduanya terikat pada loopback. PostgreSQL tersedia pada loopback port 55432. API memakai maksimal empat koneksi riset dan lima koneksi autentikasi.
 
 **live** mengembalikan 200 selama proses dapat menjawab. **ready** memeriksa koneksi, peran, izin membaca proyek, RLS aktif, fungsi simpan dan ekstensi vector. Galat mengembalikan 503 tanpa detail SQL. Gunakan ready untuk menentukan kesiapan menerima permintaan. Hindari restart berulang saat hanya database yang sedang pulih.
 
 ### Batas penggunaan
 
-Gunakan data sintetis. Beranda latihan hanya menautkan hasil simulasi. Perubahan di peramban belum masuk ke PostgreSQL. Jangan gabungkan origin latihan dengan sesi produksi. Pisahkan atau keluarkan /lab sebelum akun nyata digunakan. Jangan meneruskan jalur /internal dari layanan web.
+Gunakan data sintetis. Akun tersimpan di PostgreSQL. Aktivitas latihan masih tersimpan di peramban. Jangan gabungkan origin latihan dengan sesi produksi. Pisahkan atau keluarkan /lab sebelum akun nyata digunakan. Jangan meneruskan jalur /internal dari layanan web.
 
 Langkah instalasi, perintah pengujian dan penanganan gangguan ada di [panduan pengembangan](ENGINEERING.md).
 
@@ -63,15 +63,15 @@ Rani masuk, membuat proyek S1 tanpa judul final, menyimpan pedoman dan keluar. S
 
 | ID dan penanggung jawab | Pekerjaan beserta penerimaan |
 | --- | --- |
-| S1-01 · Platform | Pilih penyedia OIDC sandbox dan callback tetap. Validasi issuer, audience, nonce, state sekali pakai, tanda tangan, waktu dan PKCE. Uji penolakan dan putar sesi. |
-| S1-02 · Data | Tambah migrasi setelah 003 untuk sesi yang bisa dicabut, versi proyek, bukti konfirmasi pedoman dan idempotensi. Uji dari database kosong serta salinan versi sebelumnya. |
-| S1-03 · API | Implementasikan startLogin, finishLogin, getSession dan logout setelah 01–02. Uji kuki Secure, HttpOnly, SameSite=Lax, CSRF dan Origin memakai HTTPS lokal. |
+| S1-01 · Platform | Better Auth, verifikasi email, pemulihan, Google opsional, CSRF, audit dan sesi yang dapat dicabut. Uji penolakan, PKCE, nonce dan state sekali pakai. |
+| S1-02 · Data | Tambah migrasi setelah 004 untuk versi proyek, bukti konfirmasi pedoman dan idempotensi. Uji dari database kosong serta salinan versi sebelumnya. |
+| S1-03 · API | Validasi alur Google dan SMTP di staging. Uji kuki Secure, HttpOnly, SameSite=Lax, CSRF dan Origin melalui HTTPS di belakang proxy. |
 | S1-04 · API | Setelah 03, implementasikan createProject, listProjects, getProject dan updateProject. Turunkan aktor dari sesi. Uji ID pengguna lain, proyek terarsip dan pengulangan kunci. |
 | S1-05 · Aplikasi | Setelah 04, implementasikan getPolicy, setPolicy dan getEntitlements. Tolak pengaturan yang melonggarkan aturan institusi. Tidak ada periode aktif berarti fitur berbayar tidak tersedia. |
 | S1-06 · Web | Hubungkan U03, A02–A04, I01 dan X03 ke tipe kontrak. Sediakan keadaan kosong, kesalahan isian, sesi habis dan perpindahan proyek tanpa data lama. |
 | S1-07 · QA | Jalankan dua akun, masing-masing dua proyek, melalui HTTP dan browser. Paksa penggunaan ulang koneksi dan respons terlambat. Simpan hasil uji tersamarkan. |
 
-01 dan 02 dapat dimulai bersama. Web dapat memakai contoh kontrak sementara, lalu wajib mengulang skenario terhadap API aktif. Sediakan rute satu origin untuk /api/v1 setelah modul sesi siap. Putuskan penyedia OIDC dan domain sandbox sebelum integrasi login.
+[Sprint 1.1](AUTHENTICATION.md) mencakup rute akun, sesi dan halaman Next.js. Pengujian lokal memakai pesan sintetis dan simulasi Google. Lanjutkan ke S1-02 untuk data proyek. Uji kredensial eksternal secara terpisah di staging.
 
 ## 04 · Pengujian alur manual
 
@@ -151,4 +151,4 @@ Pisahkan penambahan kolom, pemindahan data dan penghapusan kolom lama. Gunakan m
 
 Target awal pemulihan adalah kehilangan data maksimal satu jam dan pemulihan layanan delapan jam. Buktikan melalui latihan sebelum pilot. Kebijakan retensi, wilayah penyimpanan, biaya maksimum per operasi dan perjanjian vendor masih memerlukan keputusan.
 
-**Batas tahap ini.** Setup lokal tidak mengaktifkan deployment otomatis, akun cloud, langganan berbayar atau pengiriman naskah ke vendor. Tahap berikut yang direkomendasikan adalah S1-01 dan S1-02.
+**Batas tahap ini.** Setup lokal tidak mengaktifkan deployment otomatis, akun cloud, langganan berbayar atau pengiriman naskah ke vendor. Tahap berikutnya adalah S1-02.

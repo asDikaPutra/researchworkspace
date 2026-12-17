@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Risetku · API aplikasi
-  version: 0.1.0
-  description: Draf kontrak. REST satu origin. Semua mutasi memerlukan Origin tepercaya, CSRF dan kunci idempotensi.
+  version: 0.2.0
+  description: Draf kontrak. REST satu origin. Mutasi memerlukan Origin tepercaya dan CSRF. Gunakan kunci idempotensi pada rute yang menentukannya.
     Mode awal manual. Semua contoh sintetis.
 servers:
 - url: /api/v1
@@ -10,7 +10,7 @@ security:
 - Session: []
 tags:
 - name: Akses
-  description: Identitas terkelola, sesi dan hak atas data.
+  description: Better Auth, sesi dan hak atas data.
 - name: Paket
   description: Hak paket uji dan saldo hanya dapat dibaca oleh pemilik.
 - name: Proyek
@@ -30,106 +30,356 @@ tags:
 - name: Berkas
   description: Ekstraksi dan ekspor asinkron yang dapat dipantau.
 paths:
-  /auth/login:
+  /auth/config:
     get:
       tags:
       - Akses
-      operationId: startLogin
-      summary: Mulai OIDC dengan PKCE
-      responses:
-        '303':
-          description: Alihkan peramban
-          headers:
-            Location:
-              required: true
-              schema:
-                type: string
-                minLength: 1
-                maxLength: 4096
-                format: uri-reference
-            Set-Cookie:
-              description: Korelasi OIDC atau sesi baru sesuai langkah.
-              schema:
-                type: string
-                minLength: 1
-                maxLength: 4096
-        '400':
-          $ref: '#/components/responses/Error400'
-        '422':
-          $ref: '#/components/responses/Error422'
-        '429':
-          $ref: '#/components/responses/Error429'
-        '503':
-          $ref: '#/components/responses/Error503'
-      parameters:
-      - in: query
-        name: intent
-        required: false
-        schema:
-          type: string
-          enum:
-          - login
-          - register
-          - reauth
-      description: Simpan state, nonce dan verifier di server. reauth meminta autentikasi baru. Tujuan kembali dari
-        daftar tetap.
+      operationId: getAuthConfig
+      summary: Dapatkan token CSRF pra-login dan status Google
       security: []
-  /auth/callback:
-    get:
-      tags:
-      - Akses
-      operationId: finishLogin
-      summary: Tukar kode dan rotasi sesi
       responses:
-        '303':
-          description: Alihkan peramban
-          headers:
-            Location:
-              required: true
+        '200':
+          description: Berhasil
+          content:
+            application/json:
               schema:
-                type: string
-                minLength: 1
-                maxLength: 4096
-                format: uri-reference
-            Set-Cookie:
-              description: Korelasi OIDC atau sesi baru sesuai langkah.
-              schema:
-                type: string
-                minLength: 1
-                maxLength: 4096
-        '400':
-          $ref: '#/components/responses/Error400'
-        '422':
-          $ref: '#/components/responses/Error422'
+                $ref: '#/components/schemas/AuthConfig'
+              example:
+                csrfToken: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                googleEnabled: false
+        '404':
+          $ref: '#/components/responses/Error404'
         '429':
           $ref: '#/components/responses/Error429'
         '503':
           $ref: '#/components/responses/Error503'
+  /auth/register:
+    post:
+      tags:
+      - Akses
+      operationId: registerEmail
+      summary: Daftarkan akun dan kirim tautan verifikasi
+      security: []
       parameters:
-      - in: query
-        name: state
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      description: Origin tepercaya dan token dari getAuthConfig wajib. Jangan mengulang otomatis.
+      requestBody:
         required: true
-        schema:
-          type: string
-          minLength: 1
-          maxLength: 512
-      - in: query
-        name: code
-        required: false
-        schema:
-          type: string
-          minLength: 1
-          maxLength: 2048
-      - in: query
-        name: error
-        required: false
-        schema:
-          type: string
-          minLength: 1
-          maxLength: 120
-      description: Tepat satu code atau error. Verifikasi state sekali, issuer, audience, nonce dan PKCE. Jika ditolak,
-        kembali ke halaman masuk tanpa sesi baru.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+            example:
+              name: Rani
+              email: rani@example.org
+              password: contoh-sintetis-42
+      responses:
+        '204':
+          description: Selesai tanpa isi
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/login:
+    post:
+      tags:
+      - Akses
+      operationId: loginEmail
+      summary: Masuk dengan email terverifikasi dan terima kuki sesi
       security: []
+      parameters:
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      description: Origin tepercaya dan token dari getAuthConfig wajib. Jangan mengulang otomatis.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+            example:
+              email: rani@example.org
+              password: contoh-sintetis-42
+      responses:
+        '204':
+          description: Selesai tanpa isi
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/forgot-password:
+    post:
+      tags:
+      - Akses
+      operationId: requestPasswordReset
+      summary: Minta tautan pemulihan tanpa mengungkap status akun
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      description: Origin tepercaya dan token dari getAuthConfig wajib. Jangan mengulang otomatis.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailInput'
+            example:
+              email: rani@example.org
+      responses:
+        '204':
+          description: Selesai tanpa isi
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/resend-verification:
+    post:
+      tags:
+      - Akses
+      operationId: resendVerification
+      summary: Kirim ulang email verifikasi
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      description: Origin tepercaya dan token dari getAuthConfig wajib. Jangan mengulang otomatis.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailInput'
+            example:
+              email: rani@example.org
+      responses:
+        '204':
+          description: Selesai tanpa isi
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/reset-password:
+    post:
+      tags:
+      - Akses
+      operationId: resetPassword
+      summary: Atur ulang kata sandi dan cabut seluruh sesi
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      description: Origin tepercaya dan token dari getAuthConfig wajib. Jangan mengulang otomatis.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+            example:
+              token: token-sintetis-42
+              newPassword: contoh-sintetis-42
+      responses:
+        '204':
+          description: Selesai tanpa isi
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/verify-email:
+    post:
+      tags:
+      - Akses
+      operationId: verifyEmail
+      summary: Konfirmasi kepemilikan email
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      description: Origin tepercaya dan token dari getAuthConfig wajib. Jangan mengulang otomatis.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyEmail'
+            example:
+              token: token-sintetis-42
+      responses:
+        '204':
+          description: Selesai tanpa isi
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/google:
+    post:
+      tags:
+      - Akses
+      operationId: startGoogle
+      summary: Mulai login Google dengan alamat tujuan tetap
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      description: Origin tepercaya dan token dari getAuthConfig wajib. Jangan mengulang otomatis.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoogleStart'
+            example: {}
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoogleRedirect'
+              example:
+                url: https://accounts.google.com/o/oauth2/v2/auth?state=demo
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/callback/google:
+    get:
+      tags:
+      - Akses
+      operationId: finishGoogle
+      summary: Proses callback Google melalui Better Auth
+      security: []
+      responses:
+        '303':
+          description: Kembali ke /akun atau /masuk?google=gagal
+          headers:
+            Location:
+              required: true
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 120
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: state
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 4096
+      - name: code
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 4096
+      - name: error
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 4096
+      - name: scope
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 4096
+      - name: authuser
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 4096
+      - name: prompt
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 4096
+      - name: hd
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 4096
   /session:
     get:
       tags:
@@ -147,6 +397,8 @@ paths:
                 accountId: 00000000-0000-4000-8000-000000000001
                 csrfToken: demo_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
                 expiresAt: '2026-08-10T02:00:00Z'
+                name: Rani
+                email: rani@example.org
         '400':
           $ref: '#/components/responses/Error400'
         '401':
@@ -167,6 +419,34 @@ paths:
       - Akses
       operationId: logout
       summary: Cabut sesi dan kosongkan kuki
+      responses:
+        '204':
+          description: Selesai tanpa isi
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      - $ref: '#/components/parameters/Idempotency-Key'
+  /logout-all:
+    post:
+      tags:
+      - Akses
+      operationId: logoutAll
+      summary: Cabut seluruh sesi akun
       responses:
         '204':
           description: Selesai tanpa isi
@@ -3903,7 +4183,7 @@ components:
       type: apiKey
       name: __Host-risetku
       in: cookie
-      description: Sesi OIDC opak. Secure, HttpOnly, SameSite=Lax, Path=/ tanpa Domain.
+      description: Sesi Better Auth opak. Pada HTTP loopback gunakan risetku.local. Pada HTTPS gunakan Secure, HttpOnly, SameSite=Lax, Path=/ tanpa Domain.
   parameters:
     X-CSRF-Token:
       in: header
@@ -3914,7 +4194,7 @@ components:
         minLength: 32
         maxLength: 512
         pattern: ^[A-Za-z0-9_-]+$
-      description: Nilai csrfToken dari sesi aktif. Periksa juga Origin.
+      description: Nilai csrfToken dari getAuthConfig untuk pra-login atau getSession untuk operasi akun. Periksa juga Origin.
     Idempotency-Key:
       in: header
       name: Idempotency-Key
@@ -4102,6 +4382,116 @@ components:
         resetAt:
           type: string
           format: date-time
+    AuthConfig:
+      type: object
+      additionalProperties: false
+      required:
+      - csrfToken
+      - googleEnabled
+      properties:
+        csrfToken:
+          type: string
+          minLength: 43
+          maxLength: 43
+        googleEnabled:
+          type: boolean
+    Registration:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      - email
+      - password
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        email:
+          type: string
+          minLength: 1
+          maxLength: 254
+          format: email
+        password:
+          type: string
+          minLength: 12
+          maxLength: 128
+          writeOnly: true
+          format: password
+    Login:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      properties:
+        email:
+          type: string
+          minLength: 1
+          maxLength: 254
+          format: email
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+          writeOnly: true
+          format: password
+    EmailInput:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      properties:
+        email:
+          type: string
+          minLength: 1
+          maxLength: 254
+          format: email
+    ResetPassword:
+      type: object
+      additionalProperties: false
+      required:
+      - token
+      - newPassword
+      properties:
+        token:
+          type: string
+          minLength: 10
+          maxLength: 2048
+          writeOnly: true
+          pattern: ^[A-Za-z0-9_.-]+$
+        newPassword:
+          type: string
+          minLength: 12
+          maxLength: 128
+          writeOnly: true
+          format: password
+    VerifyEmail:
+      type: object
+      additionalProperties: false
+      required:
+      - token
+      properties:
+        token:
+          type: string
+          minLength: 10
+          maxLength: 2048
+          writeOnly: true
+          pattern: ^[A-Za-z0-9_.-]+$
+    GoogleStart:
+      type: object
+      additionalProperties: false
+    GoogleRedirect:
+      type: object
+      additionalProperties: false
+      required:
+      - url
+      properties:
+        url:
+          type: string
+          minLength: 1
+          maxLength: 8192
+          format: uri
     SessionInfo:
       type: object
       additionalProperties: false
@@ -4109,6 +4499,8 @@ components:
       - accountId
       - csrfToken
       - expiresAt
+      - name
+      - email
       properties:
         accountId:
           type: string
@@ -4121,6 +4513,15 @@ components:
         expiresAt:
           type: string
           format: date-time
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        email:
+          type: string
+          minLength: 1
+          maxLength: 254
+          format: email
     Deletion:
       type: object
       additionalProperties: false

@@ -16,7 +16,7 @@ with sync_playwright() as playwright:
         page.set_viewport_size({"width": width, "height": 900})
         page.fill("#search", "")
         page.select_option("#filter", "")
-        assert page.locator("nav button").count() == 67
+        assert page.locator("nav button").count() == 75
         count = page.evaluate("""() => {
           let n = 0
           for (const button of document.querySelectorAll("nav button")) {

@@ -22,7 +22,11 @@ async function check(path, match, code = 200) {
   console.log("OK", code, path);
 }
 try {
-  start("apps/api", ["--env-file-if-exists=../../.env.api", "dist/main.js"]);
+  start("apps/api", [
+    "--env-file-if-exists=../../.env.api",
+    "--env-file-if-exists=../../.env.auth",
+    "dist/main.js",
+  ]);
   start("apps/web", [
     "../../node_modules/next/dist/bin/next",
     "start",
@@ -52,6 +56,9 @@ try {
   }
   await check("/health/live", /"status":"ok"/);
   await check("/health/ready", /"status":"ready"/);
+  await check("/api/v1/auth/config", /"csrfToken"/);
+  await check("/api/v1/session", /unauthenticated/, 401);
+  await check("/masuk", /Selamat datang/);
   await check("/", /Buka ruang latihan/);
   await check("/lab/workspace/index.html", /Ruang kerja penelitian/);
   await check("/lab/workspace/app.js", /Skripsi Rani/);

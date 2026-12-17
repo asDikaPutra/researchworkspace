@@ -7,6 +7,8 @@ const files = [
     .sort()
     .map((name) => "database/migrations/" + name),
   "infra/init.sql",
+  "infra/auth.sql",
+  "infra/auth-grants.sql",
 ];
 const output = "infra/local.sql";
 writeFileSync(

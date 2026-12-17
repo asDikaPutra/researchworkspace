@@ -26,6 +26,9 @@ Bootstrap membuat dua peran pada tingkat klaster. Jalankan hanya satu kali pada 
 | 001_core.sql | Membuat tabel, kunci gabungan, indeks dan tampilan progress. |
 | 002_transactions.sql | Menambah fungsi serta pemicu untuk versi, reservasi, finalisasi dan pencabutan. |
 | 003_access.sql | Memasang RLS, membatasi perubahan langsung dan mengalihkan kepemilikan fungsi ke riset_tx. |
+| 004_identity.sql | Akun dan sesi Better Auth, verifikasi, audit, pembatasan percobaan dan pengaitan akun ke tenant. |
+
+Gunakan [setup lokal](../ENGINEERING.md) untuk membuat login pengembangan. Terapkan izin minimal di infra/auth-grants.sql setelah peran riset_login tersedia. Jalankan npm run db:test untuk mencakup pengujian identitas.
 
 Jangan membuka akses aplikasi sebelum seluruh migrasi selesai. Untuk produksi diperlukan pemeriksaan versi migrasi, cadangan, rencana pemulihan dan hak layanan yang terpisah.
 

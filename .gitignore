@@ -17,3 +17,4 @@ infra/local.sql
 .pytest_cache/
 *.egg-info/
 *.pyc
+.auth-mail/

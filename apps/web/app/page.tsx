@@ -61,7 +61,9 @@ export default function Home() {
             <Icon path="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15" />
             Risetku
           </strong>
-          <span>Mode latihan</span>
+          <a href="/masuk">
+            <span>Masuk ke akun →</span>
+          </a>
         </div>
       </header>
       <main className="wrap">

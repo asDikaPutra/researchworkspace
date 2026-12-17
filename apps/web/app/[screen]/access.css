@@ -1,0 +1,335 @@
+.access {
+  min-height: 100svh;
+  background: linear-gradient(#f6fbf9, #f2f6fa);
+  color: #193445;
+}
+.access .bar {
+  width: min(1100px, 91%);
+}
+.access .bar a {
+  color: var(--brand);
+  font-weight: 850;
+}
+.access .bar span {
+  background: none;
+  padding: 0;
+  font-size: 19px;
+}
+.access main {
+  width: min(1060px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.98fr 1.02fr;
+  align-items: stretch;
+  padding: clamp(30px, 6vh, 78px) 0 46px;
+}
+.access aside,
+.access .panel {
+  border: 1px solid #dce9e5;
+  box-shadow: 0 15px 32px #123f3910;
+}
+.access aside {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: 585px;
+  flex-direction: column;
+  border-radius: 30px 0 0 30px;
+  border-right: 0;
+  background: linear-gradient(#d7f6ed, #e1faf3);
+}
+.access .backdrop {
+  position: absolute;
+  inset: 31% 0 0;
+  background: url("/lab/workspace/assets/landscape.svg") right bottom/auto 100%
+    no-repeat;
+  mask-image: linear-gradient(transparent, #000 42%);
+  z-index: -1;
+}
+.access .penguin {
+  position: absolute;
+  inset: 42% 7% 6%;
+  background: url("/lab/workspace/assets/pingo.svg") center bottom/contain
+    no-repeat;
+}
+.access .message {
+  padding: clamp(30px, 4.1vw, 54px) 9% 0;
+  color: #103f36;
+}
+.access .message span {
+  display: inline-block;
+  font-weight: 900;
+  color: #076646;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+.access .message h2 {
+  font-size: clamp(30px, 3vw, 38px);
+  margin: 14px 0;
+}
+.access .message p {
+  color: #356359;
+  font-size: 17px;
+  max-width: 365px;
+}
+.access .panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 42px clamp(28px, 5vw, 68px);
+  background: white;
+  border-radius: 0 30px 30px 0;
+}
+.access h1 {
+  font-size: clamp(25px, 2.45vw, 31px);
+  color: #1b3340;
+}
+.access .introtext {
+  margin: 9px 0 24px;
+  color: var(--muted);
+}
+.access button,
+.access input {
+  font: inherit;
+}
+.access button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+.access a,
+.access .primary,
+.access .secondary {
+  font-weight: 850;
+}
+.access a {
+  color: #06714f;
+}
+.access .field {
+  margin-bottom: 18px;
+}
+.access label {
+  font-size: 15px;
+  font-weight: 850;
+}
+.access .label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+.access .label a,
+.access .resend {
+  font-size: 14px;
+}
+.access .input {
+  margin-top: 6px;
+  display: flex;
+  gap: 12px;
+  border-radius: 13px;
+  padding: 0 14px;
+  align-items: center;
+  border: 1.5px solid #ccd9de;
+  background: #fcfdfd;
+  color: #668090;
+  height: 50px;
+}
+.access .input:focus-within {
+  box-shadow: 0 0 0 3px #d9f4ea;
+  border-color: var(--brand);
+}
+.access .input input {
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  min-width: 0;
+  outline: none;
+  flex: 1;
+  align-self: stretch;
+}
+.access input::placeholder {
+  color: #71808c;
+}
+.access .reveal {
+  display: grid;
+  place-content: center;
+  padding: 10px;
+  margin-right: -10px;
+  color: #526d7b;
+}
+.access .primary,
+.access .secondary {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 13px;
+}
+.access .primary {
+  color: white;
+  background: var(--brand);
+  box-shadow: 0 4px #045d42;
+  margin: 24px 0 4px;
+}
+.access .primary:hover {
+  background: #066647;
+}
+.access .secondary {
+  border: 1px solid #cfdde1;
+  background: white;
+  box-shadow: 0 2px #e2e9eb;
+  color: var(--ink);
+  margin-bottom: 15px;
+}
+.access .secondary:hover {
+  background: #f4f9f8;
+}
+.access button:disabled {
+  opacity: 0.62;
+  cursor: wait;
+}
+.access .bottom,
+.access .resend {
+  text-align: center;
+  margin-top: 21px;
+}
+.access .resend {
+  margin-top: 10px;
+}
+.access .or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #5b6e79;
+  margin: 5px 0 14px;
+}
+.access .or::before,
+.access .or::after {
+  content: "";
+  background: var(--line);
+  height: 1px;
+  flex: 1;
+}
+.access .google {
+  font: bold 21px Arial;
+  color: #216fc9;
+}
+.access .notice,
+.access .issue {
+  padding: 11px 14px;
+  border-radius: 12px;
+  margin-bottom: 17px;
+  color: #046646;
+  background: #e1f7ed;
+  font-size: 15px;
+}
+.access .issue {
+  color: #8f3d19;
+  background: #fff0e4;
+}
+.access .person,
+.access .verified {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.access .person span,
+.access .done {
+  display: grid;
+  place-content: center;
+  width: 50px;
+  height: 50px;
+  flex: none;
+  border-radius: 50%;
+  background: #f1eeff;
+  color: #493679;
+  font-size: 24px;
+  font-weight: 900;
+}
+.access .done {
+  background: #dcf7eb;
+  color: var(--brand);
+  margin-bottom: 18px;
+}
+.access .person p {
+  margin: 4px 0 0;
+}
+.access .verified {
+  font-size: 14px;
+  font-weight: 850;
+  color: var(--brand);
+  margin-top: 16px;
+  gap: 6px;
+}
+.access .account .secondary {
+  margin-top: 16px;
+}
+@media (max-width: 850px) {
+  .access .panel {
+    padding: 32px;
+  }
+  .access .message p {
+    font-size: 16px;
+  }
+  .access .penguin {
+    top: 48%;
+  }
+}
+@media (max-width: 720px) {
+  .access main {
+    display: block;
+    width: min(94%, 510px);
+    padding: 20px 0;
+  }
+  .access aside {
+    min-height: 0;
+    height: 127px;
+    border-radius: 22px 22px 0 0;
+    border: 0;
+  }
+  .access .message {
+    padding: 19px 6% 0;
+  }
+  .access .message h2 {
+    font-size: clamp(18px, 4.6vw, 23px);
+    margin-top: 6px;
+    line-height: 1.24;
+  }
+  .access .message span {
+    font-size: 10px;
+  }
+  .access .message p {
+    display: none;
+  }
+  .access .backdrop {
+    inset: 0;
+    background-size: auto 100%;
+    mask-image: linear-gradient(90deg, transparent 38%, #000 78%);
+  }
+  .access .penguin {
+    inset: 8% 1% 6% 63%;
+  }
+  .access .panel {
+    padding: 27px clamp(20px, 6vw, 34px);
+    border-radius: 0 0 22px 22px;
+  }
+  .access .bar a {
+    font-size: 14px;
+  }
+  .access .introtext {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .access .field {
+    margin-bottom: 14px;
+  }
+  .access .input {
+    gap: 7px;
+  }
+}
