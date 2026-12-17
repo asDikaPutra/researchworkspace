@@ -7,6 +7,7 @@ from shutil import which
 from uuid import uuid4
 
 from playwright.sync_api import expect, sync_playwright
+from check_workspace_ui import check_workspace
 
 if os.environ.get("SMTP_HOST") or re.search(r"(?m)^\s*(?:export\s+)?SMTP_HOST\s*=", Path(".env.auth").read_text()):
     raise SystemExit("Uji ini khusus kotak surat lokal tanpa SMTP.")
@@ -37,7 +38,7 @@ with sync_playwright() as pw:
         page.goto(base + "/daftar", wait_until="networkidle")
         expect(page.locator("form button.primary")).to_be_enabled()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.fill("#name", "Rani Latihan")
+    page.fill("#name", "Rani Putri")
     page.fill("#email", email)
     page.fill("#password", password)
     page.fill("#confirm", "salah-" + password)
@@ -54,9 +55,13 @@ with sync_playwright() as pw:
         page.fill("#email", email)
         page.fill("#password", secret)
         page.click("form button.primary")
+        expect(page).to_have_url(base + "/beranda")
+        page.goto(base + "/akun")
         expect(page.locator(".person")).to_contain_text(email)
 
     login(password)
+    check_workspace(page, base)
+    page.goto(base + "/akun")
     page.click(".account .primary")
     expect(page.get_by_role("status")).to_contain_text("keluar")
     page.click('a[href="/lupa-password"]')

@@ -42,16 +42,14 @@
 .access .backdrop {
   position: absolute;
   inset: 31% 0 0;
-  background: url("/lab/workspace/assets/landscape.svg") right bottom/auto 100%
-    no-repeat;
+  background: url("/assets/landscape.svg") right bottom/auto 100% no-repeat;
   mask-image: linear-gradient(transparent, #000 42%);
   z-index: -1;
 }
 .access .penguin {
   position: absolute;
   inset: 42% 7% 6%;
-  background: url("/lab/workspace/assets/pingo.svg") center bottom/contain
-    no-repeat;
+  background: url("/assets/pingo.svg") center bottom/contain no-repeat;
 }
 .access .message {
   padding: clamp(30px, 4.1vw, 54px) 9% 0;

@@ -316,7 +316,7 @@ paths:
       security: []
       responses:
         '303':
-          description: Kembali ke /akun atau /masuk?google=gagal
+          description: Kembali ke /beranda atau /masuk?google=gagal
           headers:
             Location:
               required: true
@@ -825,6 +825,124 @@ paths:
               name: Tesis Arif
               stage: explore
               archived: true
+  /projects/{projectId}/workspace:
+    get:
+      tags:
+      - Proyek
+      operationId: getWorkspace
+      summary: Buka isi ruang kerja aktif
+      responses:
+        '200':
+          description: Isi ruang kerja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+              example:
+                version: 0
+                entry: null
+                topic: null
+                reason: null
+                question: null
+                objective: null
+                method: null
+                tasks: []
+                sources: []
+                notes: []
+                drafts: []
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags:
+      - Proyek
+      operationId: changeWorkspace
+      summary: Simpan satu perubahan ruang kerja dengan pemeriksaan versi
+      responses:
+        '200':
+          description: Isi ruang kerja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+              example:
+                version: 1
+                entry: topic
+                topic: ''
+                reason: ''
+                question: ''
+                objective: ''
+                method: ''
+                tasks:
+                - id: 00000000-0000-4000-8000-000000000001
+                  title: Tentukan topik dan alasan pemilihan
+                  area: eksplorasi
+                  done: false
+                  outcome: null
+                  priority: false
+                sources: []
+                notes: []
+                drafts: []
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      description: Kirim ketiga nilai. Proyek diarsipkan hanya dapat dibaca, dipulihkan atau dihapus. Pengarsipan
+        menutup akses pekerja.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkspaceUpdate'
+            example:
+              baseVersion: 0
+              change:
+                kind: start
+                entry: topic
   /projects/{projectId}/deletion:
     post:
       tags:
@@ -4340,6 +4458,336 @@ components:
             minimum: 1
             maximum: 2147483647
   schemas:
+    Workspace:
+      type: object
+      additionalProperties: false
+      required:
+      - version
+      - entry
+      - topic
+      - reason
+      - question
+      - objective
+      - method
+      - tasks
+      - sources
+      - drafts
+      - notes
+      properties:
+        version:
+          type: integer
+          minimum: 0
+        entry:
+          type:
+          - string
+          - 'null'
+          enum:
+          - idea
+          - topic
+          - source
+          - draft
+          - null
+        topic:
+          type:
+          - string
+          - 'null'
+        reason:
+          type:
+          - string
+          - 'null'
+        question:
+          type:
+          - string
+          - 'null'
+        objective:
+          type:
+          - string
+          - 'null'
+        method:
+          type:
+          - string
+          - 'null'
+        tasks:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - id
+            - title
+            - area
+            - done
+            - priority
+            - outcome
+            properties:
+              id:
+                type: string
+                format: uuid
+              title:
+                type: string
+                minLength: 1
+                maxLength: 500
+              area:
+                type: string
+                enum:
+                - eksplorasi
+                - pustaka
+                - rancangan
+                - naskah
+                - tinjauan
+                - seminar
+              done:
+                type: boolean
+              priority:
+                type: boolean
+              outcome:
+                type:
+                - string
+                - 'null'
+        sources:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - id
+            - title
+            - author
+            - doi
+            properties:
+              id:
+                type: string
+                format: uuid
+              title:
+                type:
+                - string
+                - 'null'
+              author:
+                type:
+                - string
+                - 'null'
+              doi:
+                type:
+                - string
+                - 'null'
+        drafts:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - chapter
+            - body
+            - version
+            properties:
+              chapter:
+                type: string
+                enum:
+                - Pendahuluan
+                - Kajian pustaka
+                - Metode penelitian
+              body:
+                type: string
+              version:
+                type: integer
+        notes:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - id
+            - body
+            - date
+            properties:
+              id:
+                type: string
+                format: uuid
+              body:
+                type: string
+              date:
+                type: string
+                format: date-time
+    WorkspaceUpdate:
+      type: object
+      additionalProperties: false
+      required:
+      - baseVersion
+      - change
+      properties:
+        baseVersion:
+          type: integer
+          minimum: 0
+          maximum: 2147483646
+        change:
+          oneOf:
+          - type: object
+            additionalProperties: false
+            required:
+            - kind
+            - entry
+            properties:
+              kind:
+                type: string
+                const: start
+              entry:
+                type: string
+                enum:
+                - idea
+                - topic
+                - source
+                - draft
+          - type: object
+            additionalProperties: false
+            required:
+            - kind
+            - topic
+            - reason
+            properties:
+              kind:
+                type: string
+                const: topic
+              topic:
+                type: string
+                minLength: 1
+                maxLength: 500
+              reason:
+                type: string
+                minLength: 1
+                maxLength: 4000
+          - type: object
+            additionalProperties: false
+            required:
+            - kind
+            - question
+            - objective
+            - method
+            properties:
+              kind:
+                type: string
+                const: design
+              question:
+                type: string
+                minLength: 1
+                maxLength: 2000
+              objective:
+                type: string
+                minLength: 1
+                maxLength: 2000
+              method:
+                type: string
+                minLength: 1
+                maxLength: 4000
+          - type: object
+            additionalProperties: false
+            required:
+            - kind
+            - title
+            - author
+            properties:
+              kind:
+                type: string
+                const: source
+              title:
+                type: string
+                minLength: 1
+                maxLength: 500
+              author:
+                type: string
+                minLength: 1
+                maxLength: 300
+              doi:
+                type: string
+                minLength: 1
+                maxLength: 256
+                pattern: ^10\.\d{4,9}/\S+$
+          - type: object
+            additionalProperties: false
+            required:
+            - kind
+            - chapter
+            - body
+            properties:
+              kind:
+                type: string
+                const: draft
+              chapter:
+                type: string
+                enum:
+                - Pendahuluan
+                - Kajian pustaka
+                - Metode penelitian
+              body:
+                type: string
+                minLength: 1
+                maxLength: 100000
+          - type: object
+            additionalProperties: false
+            required:
+            - kind
+            - body
+            properties:
+              kind:
+                type: string
+                const: note
+              body:
+                type: string
+                minLength: 1
+                maxLength: 4000
+          - type: object
+            additionalProperties: false
+            required:
+            - kind
+            - title
+            - area
+            properties:
+              kind:
+                type: string
+                const: addTask
+              title:
+                type: string
+                minLength: 1
+                maxLength: 200
+              area:
+                type: string
+                enum:
+                - eksplorasi
+                - pustaka
+                - rancangan
+                - naskah
+                - tinjauan
+                - seminar
+          - type: object
+            additionalProperties: false
+            required:
+            - kind
+            - id
+            properties:
+              kind:
+                type: string
+                const: prioritize
+              id:
+                type: string
+                format: uuid
+          - type: object
+            additionalProperties: false
+            required:
+            - kind
+            - id
+            - outcome
+            properties:
+              kind:
+                type: string
+                const: task
+              id:
+                type: string
+                format: uuid
+              outcome:
+                type:
+                - string
+                - 'null'
+                minLength: 1
+                maxLength: 2000
     Problem:
       type: object
       additionalProperties: false

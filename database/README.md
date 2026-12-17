@@ -78,3 +78,9 @@ Dengan koneksi ke skema yang telah dimigrasikan, jalankan `python tools/database
 ## Batas prototipe
 
 Fungsi transaksi adalah fondasi implementasi internal. Konfirmasi dampak memerlukan validasi token pratinjau serta dependensi di API. Fungsi penyelesaian AI mengandalkan hasil yang telah diverifikasi oleh layanan. Katalog penyedia, penghitungan tarif, lifecycle pekerjaan, bukti terhapus dalam hasil lama dan penutupan saldo tertahan sebelum arsip harus ditangani oleh proses layanan. Diperlukan pembersihan fisik data dan pengujian pemulihan sebelum dipakai dengan data nyata.
+
+## Ruang kerja proyek
+
+Migrasi `007_workspace.sql` menambahkan pilihan awal dan profil penelitian, pencatatan kunci pengulangan permintaan, serta pengelompokan tugas. Proyek lama tetap tersedia. Tugas awal dibuat saat pengguna memilih titik awal, hanya jika proyek belum memiliki tugas wajib aktif. Tabel sumber, tugas, catatan bimbingan dan versi bagian tetap menjadi sumber data masing-masing.
+
+`GET /api/v1/projects/{projectId}/workspace` membaca satu versi dari proyek aktif. `POST` memerlukan sesi, Origin, CSRF, Idempotency-Key serta `baseVersion` dari pembacaan terakhir. Saat ada penyuntingan bersamaan, API mengembalikan 409 agar perubahan dari tab lain tetap utuh. Permintaan identik yang diulang dengan kunci sama mengembalikan keadaan terkini. Jalankan `database/maintenance/expired-project-requests.sql` untuk membersihkan kunci yang berumur lebih dari 24 jam. Proyek arsip perlu dipulihkan sebelum ruang kerjanya dapat diakses kembali.

@@ -1,3 +1,5 @@
+import { readWorkspace, writeWorkspace } from "./projects/workspace.js";
+import type { ChangeInput } from "./projects/workspace.js";
 import type { components } from "@risetku/contracts";
 import type { Pool, PoolClient } from "pg";
 import type { Identity } from "./auth/identity.js";
@@ -261,6 +263,18 @@ export class ProjectStore {
     } finally {
       client.release(discard);
     }
+  }
+
+  workspace(
+    session: Session,
+    id: string,
+    mutation?: { key: string; input: ChangeInput },
+  ) {
+    return this.transaction(session, id, (c) =>
+      mutation
+        ? writeWorkspace(c, mutation.key, mutation.input)
+        : readWorkspace(c),
+    );
   }
 
   create(session: Session, key: string, input: Schemas["NewProject"]) {

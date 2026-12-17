@@ -1,366 +1,564 @@
 "use client";
-import { useRef, useState } from "react";
-import type { ReactNode } from "react";
-import type { Entitlements, Project, SessionInfo } from "./api";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Art, LineIcon, type ArtName } from "./art";
 import {
-  DEGREE_LABELS,
-  MODE_LABELS,
-  PLAN_STATE_LABELS,
-  STAGE_LABELS,
-  formatDateId,
+  ApiError,
+  fetchSession,
+  listProjects,
+  getProject,
+  getWorkspace,
+  redirectToLogin,
+  isAbortError,
+  updateProject,
+  changeWorkspace,
+  type WorkspaceUpdate,
+  type Workspace,
+  type Project,
+  type SessionInfo,
 } from "./api";
-import { Art, LineIcon } from "./art";
 
-export type ShellNavKey =
-  "proyek" | "baru" | "ikhtisar" | "mulai" | "pengaturan";
-
-export function WorkspaceShell({
-  session,
-  pageTitle,
-  active,
-  currentProject,
-  projects = [],
-  onSwitchProject,
-  children,
-}: {
-  session?: SessionInfo;
-  pageTitle: string;
-  active: ShellNavKey;
-  currentProject?: Project;
-  projects?: Project[];
-  onSwitchProject?: (projectId: string) => void;
-  children: ReactNode;
-}) {
-  const [collapsed, setCollapsed] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const switcherRef = useRef<HTMLDialogElement>(null);
-
-  function openSwitcher() {
-    setDrawerOpen(false);
-    switcherRef.current?.showModal();
+export const modules = {
+  eksplorasi: ["Eksplorasi", "compass", "Eksplorasi topik"],
+  pustaka: ["Pustaka", "books", "Kajian pustaka"],
+  rancangan: ["Rancangan", "plan", "Metode penelitian"],
+  naskah: ["Naskah", "paper", "Penulisan proposal"],
+  tinjauan: ["Tinjauan", "review", "Tinjauan dan revisi"],
+  seminar: ["Seminar", "cap", "Seminar proposal"],
+} as const;
+export type Area = keyof typeof modules;
+export const areas = Object.keys(modules) as Area[];
+export const subpages = {
+  ikhtisar: "Ikhtisar",
+  tugas: "Peta kerja",
+  profil: "Profil penelitian",
+  pengaturan: "Pengaturan proyek",
+  mulai: "Persiapan proyek",
+};
+export type Section = Area | keyof typeof subpages;
+export type Session = SessionInfo;
+export type Context = {
+  session: Session;
+  project: Project;
+  work: Workspace;
+  root: string;
+  save: (input: WorkspaceUpdate["change"], key: string) => Promise<void>;
+};
+export function field(data: FormData, key: string) {
+  return String(data.get(key) ?? "").trim();
+}
+export function lastKey(session: Session) {
+  return "risetku:last:" + session.accountId;
+}
+function message(error: unknown) {
+  if (error instanceof ApiError) {
+    if (error.status === 401) redirectToLogin();
+    if (error.status === 404) location.replace("/proyek?akses=0");
+    return error.message;
   }
-
+  return "Koneksi terputus. Periksa jaringanmu dan coba lagi.";
+}
+export function useData<T>(load: (signal: AbortSignal) => Promise<T>) {
+  const [data, setData] = useState<T>();
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    load(controller.signal)
+      .then((value) => {
+        if (!controller.signal.aborted) setData(value);
+      })
+      .catch((e) => {
+        if (!isAbortError(e) && !controller.signal.aborted)
+          setError(message(e));
+      });
+    return () => controller.abort();
+  }, [load]);
+  const waiting = (
+    <main className="rw waiting">
+      {error ? (
+        <>
+          <p role="alert">{error}</p>
+          <button className="action" onClick={() => location.reload()}>
+            Muat ulang
+          </button>
+        </>
+      ) : (
+        <p role="status">Membuka ruang kerja…</p>
+      )}
+    </main>
+  );
+  return { data, waiting, error };
+}
+export function useAction() {
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
+  const attempt = useRef<{ signature: string; key: string } | null>(null);
+  const active = useRef(false);
+  async function run(
+    payload: unknown,
+    job: (key: string) => Promise<void>,
+    success = "",
+  ) {
+    if (active.current) return;
+    active.current = true;
+    setBusy(true);
+    setNotice("");
+    setError("");
+    try {
+      const signature = JSON.stringify(payload);
+      if (attempt.current?.signature !== signature)
+        attempt.current = { signature, key: crypto.randomUUID() };
+      await job(attempt.current.key);
+      attempt.current = null;
+      setNotice(success);
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      active.current = false;
+      setBusy(false);
+    }
+  }
+  return {
+    busy,
+    run,
+    failed: !!error,
+    feedback: error ? (
+      <p className="warning" role="alert">
+        {error}
+      </p>
+    ) : notice ? (
+      <p className="success" role="status">
+        {notice}
+      </p>
+    ) : null,
+  };
+}
+export function Modal({
+  title,
+  close,
+  children,
+  drawer = false,
+}: {
+  title: string;
+  close: () => void;
+  children: ReactNode;
+  drawer?: boolean;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
   return (
-    <div
-      className={
-        "ws" +
-        (collapsed ? " ws-collapsed" : "") +
-        (drawerOpen ? " ws-drawer-open" : "")
-      }
+    <dialog
+      ref={ref}
+      aria-label={title}
+      className={drawer ? "drawer" : ""}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
     >
-      <div
-        className="ws-shade"
-        aria-hidden="true"
-        onClick={() => setDrawerOpen(false)}
-      />
-
-      <aside className="ws-aside" aria-label="Menu utama">
-        <div className="ws-brand-row">
-          <a
-            href="/proyek"
-            className="ws-brand"
-            aria-label="Risetku beranda proyek"
-          >
-            <Art name="logo" size={36} />
-            Risetku
-          </a>
-          <button
-            type="button"
-            className="ws-bare ws-mobile-only"
-            aria-label="Tutup menu"
-            onClick={() => setDrawerOpen(false)}
-          >
+      <div className="stack">
+        <div className="spread">
+          <h2>{title}</h2>
+          <button className="icon" aria-label="Tutup" onClick={close}>
             <LineIcon name="x" />
           </button>
         </div>
-
+        {children}
+      </div>
+    </dialog>
+  );
+}
+function Switcher({ project }: { project: Project }) {
+  const { data, error } = useData(recent);
+  return (
+    <>
+      <a className="text" href={"/proyek/" + project.id + "/pengaturan"}>
+        <LineIcon name="settings" />
+        Pengaturan proyek ini
+      </a>
+      {data ? (
+        data.items.map((p) => (
+          <a className="pick" key={p.id} href={"/proyek/" + p.id}>
+            <Art name="cap" />
+            {p.name}
+            {p.id === project.id && <LineIcon name="check" />}
+          </a>
+        ))
+      ) : (
+        <p>{error || "Memuat proyek…"}</p>
+      )}
+      <div className="spread">
+        <a className="text" href="/proyek">
+          Semua proyek
+        </a>
+        <a className="action" href="/proyek/baru">
+          Buat proyek
+        </a>
+      </div>
+    </>
+  );
+}
+function recent(signal: AbortSignal) {
+  return listProjects({ archived: false, limit: 6 }, signal);
+}
+function AccountGuard({ session }: { session: Session }) {
+  useEffect(() => {
+    async function check() {
+      if (document.visibilityState !== "visible") return;
+      try {
+        if ((await fetchSession()).accountId !== session.accountId)
+          location.replace("/beranda");
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 401) redirectToLogin();
+      }
+    }
+    function restore(e: PageTransitionEvent) {
+      if (e.persisted) void check();
+    }
+    window.addEventListener("pageshow", restore);
+    document.addEventListener("visibilitychange", check);
+    const timeout = setTimeout(
+      () => void check(),
+      Math.min(
+        Math.max(Date.parse(session.expiresAt) - Date.now(), 0),
+        2147483647,
+      ),
+    );
+    return () => {
+      clearTimeout(timeout);
+      window.removeEventListener("pageshow", restore);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [session]);
+  return null;
+}
+export function Shell({
+  session,
+  project,
+  section,
+  title,
+  children,
+  work,
+}: {
+  session: Session;
+  project?: Project;
+  section?: Section;
+  title: string;
+  children: ReactNode;
+  work?: Workspace;
+}) {
+  const [modal, show] = useState("");
+  const [compact, collapse] = useState(false);
+  const root = project ? "/proyek/" + project.id : "";
+  function link(name: string, icon: ArtName, href: string, active: boolean) {
+    return (
+      <a key={name} href={href} aria-current={active ? "page" : undefined}>
+        <Art name={icon} size={24} />
+        {name}
+      </a>
+    );
+  }
+  const nav = (
+    <>
+      <a className="brand" href="/beranda">
+        <Art name="logo" size={35} />
+        Risetku
+      </a>
+      {project && (
         <button
-          type="button"
-          className="ws-project-box"
-          onClick={openSwitcher}
-          aria-label="Pilih atau pindah proyek"
+          className="switch"
+          aria-label={"Ganti proyek, " + project.name}
+          onClick={() => show("Proyek saya")}
         >
-          <span className="ws-iconbox" aria-hidden="true">
-            <Art
-              name={currentProject?.degree === "S2" ? "cap" : "books"}
-              size={24}
-            />
+          <span className="tile seminar">
+            <Art name="cap" size={25} />
           </span>
-          <span className="ws-project-box-text">
-            <strong>
-              {currentProject ? currentProject.name : "Proyek saya"}
-            </strong>
+          <span className="grow">
+            <b>{project.name}</b>
             <small>
-              {currentProject
-                ? `${currentProject.degree} · ${STAGE_LABELS[currentProject.stage]}`
-                : projects.length > 0
-                  ? `${projects.length} proyek tersedia`
-                  : "Pilih atau buat proyek"}
+              {project.degree === "S1" ? "Sarjana · S1" : "Magister · S2"}
             </small>
           </span>
           <LineIcon name="chevronDown" size={16} />
         </button>
-
-        <div className="ws-eyebrow">RUANG KERJA</div>
-        <nav className="ws-nav-list" aria-label="Navigasi proyek">
+      )}
+      <nav aria-label="Navigasi utama">
+        <span className="eyebrow">{project ? "Ruang kerja" : "Menu"}</span>
+        {project ? (
+          <>
+            {link(
+              "Ikhtisar",
+              "home",
+              root,
+              ["ikhtisar", "tugas", "profil", "mulai"].includes(section ?? ""),
+            )}
+            {areas.map((key) =>
+              link(
+                modules[key][0],
+                modules[key][1],
+                root + "/" + key,
+                section === key,
+              ),
+            )}
+          </>
+        ) : (
+          <>
+            {link("Beranda", "home", "/beranda", title === "Beranda")}
+            {link("Proyek saya", "books", "/proyek", title === "Proyek saya")}
+            {link("Arsip", "paper", "/proyek?arsip=1", title === "Arsip")}
+          </>
+        )}
+      </nav>
+      <nav className="foot" aria-label="Pengelolaan">
+        {project && (
           <a
-            href="/proyek"
-            className="ws-nav-item"
-            aria-current={active === "proyek" ? "page" : undefined}
-            onClick={() => setDrawerOpen(false)}
+            href={root + "/pengaturan"}
+            aria-current={section === "pengaturan" ? "page" : undefined}
           >
-            <Art name="home" size={24} />
-            <span>Proyek saya</span>
+            <LineIcon name="settings" size={20} />
+            Pengaturan
           </a>
-          <a
-            href="/proyek/baru"
-            className="ws-nav-item"
-            aria-current={active === "baru" ? "page" : undefined}
-            onClick={() => setDrawerOpen(false)}
-          >
-            <Art name="compass" size={24} />
-            <span>Buat proyek</span>
-          </a>
-
-          {currentProject && (
+        )}
+        <a href="/akun">
+          <LineIcon name="shield" size={20} />
+          Keamanan akun
+        </a>
+      </nav>
+    </>
+  );
+  return (
+    <div className={"rw app" + (compact ? " compact" : "")}>
+      <AccountGuard session={session} />
+      <a href="#isi" className="skip">
+        Lewati navigasi
+      </a>
+      <aside className="rail">{nav}</aside>
+      <div className="pane">
+        <header>
+          <div className="top">
+            <button
+              className="icon desktop"
+              aria-label="Bilah samping"
+              aria-expanded={!compact}
+              onClick={() => collapse(!compact)}
+            >
+              <LineIcon name="panel" size={21} />
+            </button>
+            <button
+              className="icon mobile"
+              aria-label="Buka menu"
+              onClick={() => show("Menu")}
+            >
+              <LineIcon name="menu" size={22} />
+            </button>
+            <div className="grow">
+              <h2>{title}</h2>
+              {project && (
+                <button
+                  className="mini-project"
+                  onClick={() => show("Proyek saya")}
+                >
+                  {project.name}
+                </button>
+              )}
+            </div>
+            {work?.entry && (
+              <button
+                className="icon"
+                aria-label="Aktivitas proyek"
+                onClick={() => show("Aktivitas proyek")}
+              >
+                <LineIcon name="bell" size={22} />
+              </button>
+            )}
+            <button
+              className="account"
+              aria-label="Menu akun"
+              onClick={() => show("Akun saya")}
+            >
+              <span className="avatar">
+                {session.name
+                  .trim()
+                  .split(/\s+/)
+                  .slice(0, 2)
+                  .map((s) => s[0])
+                  .join("")
+                  .toUpperCase()}
+              </span>
+              <b>{session.name}</b>
+              <LineIcon name="chevronDown" size={16} />
+            </button>
+          </div>
+        </header>
+        <main id="isi">{children}</main>
+      </div>
+      {modal && (
+        <Modal
+          key={modal}
+          title={modal}
+          drawer={modal === "Menu"}
+          close={() => show("")}
+        >
+          {modal === "Menu" ? (
+            <div className="rail">{nav}</div>
+          ) : modal === "Proyek saya" && project ? (
+            <Switcher project={project} />
+          ) : modal === "Aktivitas proyek" && work ? (
             <>
-              <div
-                className="ws-eyebrow"
-                style={{ marginTop: 18, marginBottom: 8 }}
-              >
-                PROYEK AKTIF
+              <p>
+                {work.tasks.filter((t) => !t.done).length} tugas belum selesai
+                di {project?.name}.
+              </p>
+              {work.tasks
+                .filter((t) => t.done)
+                .map((t) => (
+                  <div className="item" key={t.id}>
+                    <b>{t.title}</b>
+                    <p>{t.outcome}</p>
+                  </div>
+                ))}
+              <a className="text" href={root + "/tugas"}>
+                Lihat peta kerja <LineIcon name="arrowRight" />
+              </a>
+            </>
+          ) : (
+            <>
+              <div>
+                <b>{session.name}</b>
+                <p>{session.email}</p>
               </div>
-              <a
-                href={`/proyek/${currentProject.id}`}
-                className="ws-nav-item"
-                aria-current={active === "ikhtisar" ? "page" : undefined}
-                onClick={() => setDrawerOpen(false)}
-              >
-                <Art name="bulb" size={24} />
-                <span>Ikhtisar</span>
+              <a className="pick" href="/beranda">
+                Beranda
               </a>
-              <a
-                href={`/proyek/${currentProject.id}/mulai`}
-                className="ws-nav-item"
-                aria-current={active === "mulai" ? "page" : undefined}
-                onClick={() => setDrawerOpen(false)}
-              >
-                <Art name="plan" size={24} />
-                <span>Persiapan</span>
+              <a className="pick" href="/proyek">
+                Proyek saya
               </a>
-              <a
-                href={`/proyek/${currentProject.id}/pengaturan`}
-                className="ws-nav-item"
-                aria-current={active === "pengaturan" ? "page" : undefined}
-                onClick={() => setDrawerOpen(false)}
-              >
-                <Art name="review" size={24} />
-                <span>Pengaturan</span>
+              <a className="pick" href="/akun">
+                Keamanan akun dan keluar
               </a>
             </>
           )}
-        </nav>
-
-        <div className="ws-sidefoot">
-          <a href="/lab/workspace/index.html" className="ws-nav-item">
-            <LineIcon name="flask" size={18} />
-            <span>Ruang latihan</span>
-          </a>
-          <a href="/akun" className="ws-nav-item">
-            <LineIcon name="shield" size={18} />
-            <span>Keamanan akun</span>
-          </a>
-        </div>
-      </aside>
-
-      <div className="ws-area">
-        <header className="ws-header">
-          <div className="ws-top">
-            <div className="ws-top-left">
-              <button
-                type="button"
-                className="ws-bare ws-desktop-only"
-                aria-label={
-                  collapsed
-                    ? "Buka panel navigasi"
-                    : "Sembunyikan panel navigasi"
-                }
-                aria-expanded={!collapsed}
-                onClick={() => setCollapsed((v) => !v)}
-              >
-                <LineIcon name="panel" />
-              </button>
-              <button
-                type="button"
-                className="ws-bare ws-mobile-only"
-                aria-label="Buka menu navigasi"
-                aria-expanded={drawerOpen}
-                onClick={() => setDrawerOpen(true)}
-              >
-                <LineIcon name="menu" />
-              </button>
-              <h2>{pageTitle}</h2>
-            </div>
-
-            <div className="ws-top-right">
-              {session && (
-                <a href="/akun" className="ws-profile">
-                  <span className="ws-avatar" aria-hidden="true">
-                    {session.name.charAt(0).toUpperCase()}
-                  </span>
-                  <span className="ws-profile-name">{session.name}</span>
-                </a>
-              )}
-            </div>
-          </div>
-        </header>
-
-        <main className="ws-main">
-          {children}
-          <p className="ws-note-foot">
-            Mode awal selalu manual. Gunakan data contoh selama tahap
-            pengembangan lokal.
-          </p>
-        </main>
-      </div>
-
-      <dialog
-        ref={switcherRef}
-        className="ws-dialog"
-        aria-labelledby="switcher-dialog-title"
-      >
-        <div className="ws-card-head">
-          <h1 id="switcher-dialog-title" style={{ margin: 0 }}>
-            Pilih proyek
-          </h1>
-          <form method="dialog">
-            <button
-              type="submit"
-              className="ws-bare"
-              aria-label="Tutup dialog pilih proyek"
-              autoFocus
-            >
-              <LineIcon name="x" />
-            </button>
-          </form>
-        </div>
-        <p>
-          Pindah proyek langsung membersihkan konteks proyek sebelumnya agar
-          tidak ada data lama yang terbawa.
-        </p>
-
-        {projects.length === 0 ? (
-          <div className="ws-hint-box" style={{ marginTop: 14 }}>
-            <span>Kamu belum punya proyek aktif.</span>
-          </div>
-        ) : (
-          <div className="ws-switch-list">
-            {projects.map((item) => {
-              const isCurrent = item.id === currentProject?.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={"ws-switch-item" + (isCurrent ? " active" : "")}
-                  onClick={() => {
-                    switcherRef.current?.close();
-                    if (isCurrent) return;
-                    if (onSwitchProject) {
-                      onSwitchProject(item.id);
-                    } else {
-                      window.location.assign(`/proyek/${item.id}`);
-                    }
-                  }}
-                >
-                  <div style={{ textAlign: "left", minWidth: 0 }}>
-                    <strong style={{ display: "block" }}>{item.name}</strong>
-                    <small>
-                      {DEGREE_LABELS[item.degree]} · {STAGE_LABELS[item.stage]}
-                      {item.archived ? " · Arsip" : ""}
-                    </small>
-                  </div>
-                  <span className={"ws-pill" + (isCurrent ? "" : " gray")}>
-                    {isCurrent ? "Aktif" : "Buka"}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        <div className="ws-dialog-actions">
-          <a href="/proyek" className="ws-outline">
-            Semua proyek
-          </a>
-          <a href="/proyek/baru" className="ws-primary">
-            <LineIcon name="plus" size={16} />
-            Buat proyek baru
-          </a>
-        </div>
-      </dialog>
+        </Modal>
+      )}
     </div>
   );
 }
-
-export function MentorEntitlementCard({
-  entitlements,
-  policyMode,
-  effectiveMode,
-  actionHref,
-  actionLabel,
+export function Restore({
+  project: p,
+  session,
 }: {
-  entitlements: Entitlements;
-  policyMode?: "manual" | "review" | "draft";
-  effectiveMode?: "manual" | "review" | "draft";
-  actionHref?: string;
-  actionLabel?: string;
+  project: Project;
+  session: Session;
 }) {
-  const ops = entitlements.operations;
+  const a = useAction();
   return (
-    <section
-      className="ws-card ws-mentor"
-      aria-labelledby="mentor-entitlement-heading"
-    >
-      <div className="ws-mentor-decor" aria-hidden="true">
-        <Art name="star" size={74} />
-      </div>
-      <div className="ws-card-head" style={{ marginBottom: 4 }}>
-        <h2 id="mentor-entitlement-heading">Mentor AI &amp; paket</h2>
-        <span className="ws-pill purple">
-          {entitlements.plan} v{entitlements.planVersion} ·{" "}
-          {PLAN_STATE_LABELS[entitlements.state]}
-        </span>
-      </div>
-      <p>
-        {ops.length === 0
-          ? "Belum ada periode kuota aktif. Mode bantuan tetap Manual dan seluruh alur penelitian manual dapat kamu pakai tanpa batas."
-          : `Operasi tersedia: ${ops.map((op) => MODE_LABELS[op]).join(", ")}. Sisa saldo ${entitlements.quota?.available ?? 0} dari ${entitlements.quota?.allowance ?? 0} unit.`}
-      </p>
-      <div className="ws-pills" style={{ marginTop: 0, marginBottom: 14 }}>
-        {policyMode && (
-          <span className="ws-pill gray">
-            Pilihan: {MODE_LABELS[policyMode]}
-          </span>
-        )}
-        {effectiveMode && (
-          <span className="ws-pill">Efektif: {MODE_LABELS[effectiveMode]}</span>
-        )}
-        {entitlements.quota && (
-          <span className="ws-pill amber">
-            Periode s.d. {formatDateId(entitlements.quota.endsAt)}
-          </span>
-        )}
-      </div>
-      {actionHref && actionLabel && (
-        <a
-          href={actionHref}
-          className="ws-outline"
-          style={{ color: "#6744aa", borderColor: "#dbd1f6" }}
-        >
-          {actionLabel}
-          <LineIcon name="arrowRight" size={16} />
-        </a>
+    <div>
+      {a.feedback}
+      <button
+        disabled={a.busy}
+        className="action outline"
+        onClick={() =>
+          a.run(p.version, async (key) => {
+            await updateProject(
+              p.id,
+              session.csrfToken,
+              {
+                baseVersion: p.version,
+                name: p.name,
+                stage: p.stage,
+                archived: false,
+              },
+              key,
+            );
+            location.assign("/proyek/" + p.id);
+          })
+        }
+      >
+        Pulihkan
+      </button>
+    </div>
+  );
+}
+export function ProjectFrame({
+  projectId,
+  section,
+  children,
+}: {
+  projectId: string;
+  section: Section;
+  children: (ctx: Context) => ReactNode;
+}) {
+  const [load] = useState(() => async (signal: AbortSignal) => {
+    const session = await fetchSession(signal);
+    if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(projectId))
+      throw new ApiError(404, "not_found", "Proyek tidak tersedia.");
+    const project = await getProject(projectId, signal);
+    const work = project.archived
+      ? undefined
+      : await getWorkspace(project.id, signal);
+    if (work && !signal.aborted)
+      try {
+        localStorage.setItem(lastKey(session), project.id);
+      } catch {}
+    return { session, project, work };
+  });
+  const { data, waiting } = useData(load);
+  const [updated, replace] = useState<Workspace>();
+  if (!data) return waiting;
+  const { session, project } = data;
+  const work = updated ?? data.work;
+  const root = "/proyek/" + project.id;
+  if (!work)
+    return (
+      <Shell session={session} title="Arsip">
+        <section className="card stack">
+          <h1>{project.name}</h1>
+          <p>Pulihkan proyek ini untuk melanjutkan penelitian.</p>
+          <Restore project={project} session={session} />
+        </section>
+      </Shell>
+    );
+  const ctx: Context = {
+    session,
+    project,
+    work,
+    root,
+    save: async (change, key) =>
+      replace(
+        await changeWorkspace(
+          project.id,
+          session.csrfToken,
+          { baseVersion: work.version, change },
+          key,
+        ),
+      ),
+  };
+  const title =
+    section in subpages
+      ? subpages[section as keyof typeof subpages]
+      : modules[section as Area][0];
+  return (
+    <Shell {...data} work={work} section={section} title={title}>
+      {!work.entry && section !== "mulai" && section !== "pengaturan" ? (
+        <section className="vista">
+          <div>
+            <h1>{project.name}</h1>
+            <p>
+              Pilih pedoman dan titik awal untuk membuka ruang kerja
+              penelitianmu.
+            </p>
+            <a className="action" href={root + "/mulai"}>
+              Lanjutkan persiapan <LineIcon name="arrowRight" />
+            </a>
+          </div>
+        </section>
+      ) : (
+        children(ctx)
       )}
-    </section>
+    </Shell>
   );
 }

@@ -13,6 +13,7 @@ export const readinessQuery = `
     AND row_security_active('riset.projects')
     AND has_table_privilege(current_user, 'riset.projects', 'SELECT')
     AND row_security_active('riset.project_versions')
+    AND row_security_active('riset.workspace')
     AND NOT has_any_column_privilege(current_user, 'riset.projects', 'UPDATE')
     AND has_function_privilege(current_user, 'riset.create_project(uuid,text,text,text,text,text)', 'EXECUTE')
     AND has_function_privilege(current_user, 'riset.update_project(uuid,uuid,integer,text,text,boolean)', 'EXECUTE')

@@ -18,3 +18,4 @@ infra/local.sql
 *.egg-info/
 *.pyc
 .auth-mail/
+apps/web/public/assets/

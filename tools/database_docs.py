@@ -9,7 +9,7 @@ import psycopg
 out = Path("docs/database")
 out.mkdir(parents=True, exist_ok=True)
 groups = {
-    "ownership": "accounts tenants projects project_versions project_requests guidelines plan_versions subscriptions quota_periods billing_events",
+    "ownership": "accounts tenants projects workspace workspace_requests project_versions project_requests guidelines plan_versions subscriptions quota_periods billing_events",
     "research": "projects decisions decision_versions research_links tasks task_decisions supervision_notes note_tasks task_dependencies",
     "evidence": "projects sections section_versions sources source_versions citations claims claim_evidence evidence embeddings",
     "processing": "projects snapshots snapshot_sections section_versions jobs outbox usage_entries quota_periods ai_routes provider_attempts job_results conversations messages suggestions",

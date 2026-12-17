@@ -188,6 +188,7 @@ export function Art({ name, size = 26 }: { name: ArtName; size?: number }) {
 }
 
 export type LineIconName =
+  | "bell"
   | "menu"
   | "panel"
   | "chevronRight"
@@ -201,6 +202,7 @@ export type LineIconName =
   | "flask";
 
 const LINE_PATHS: Record<LineIconName, string> = {
+  bell: "M6 9a6 6 0 1 1 12 0c0 6 3 6 3 8H3c0-2 3-2 3-8m4 11a2.5 2.5 0 0 0 4 0",
   menu: "M4 6h16M4 12h16M4 18h16",
   panel:
     "M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm6-2v18",

@@ -62,12 +62,11 @@ try {
   await check("/api/v1/projects", /unauthenticated/, 401);
   await check("/masuk", /Selamat datang/);
   await check("/proyek", /Proyek saya/);
-  await check("/proyek/baru", /Buat proyek penelitian/);
-  await check("/", /Buka ruang latihan/);
-  await check("/lab/workspace/index.html", /Ruang kerja penelitian/);
-  await check("/lab/workspace/app.js", /Skripsi Rani/);
-  await check("/lab/prompt-builder.html", /Prompt Builder/);
-  await check("/lab/simulator.html", /Simulasi kebijakan AI/);
+  await check("/proyek/baru", /Buat proyek baru/);
+  await check("/", /Dari ide sampai seminar/);
+  await check("/beranda", /Beranda/);
+  await check("/lab/workspace/index.html", /./, 404);
+  await check("/lab/simulator.html", /./, 404);
   await check("/internal/v1/jobs", /./, 404);
   assert(children.every((c) => c.exitCode === null));
 } finally {

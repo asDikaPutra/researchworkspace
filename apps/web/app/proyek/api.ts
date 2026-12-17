@@ -41,7 +41,7 @@ export const MODE_LABELS: Record<AiMode, string> = {
 
 export const PLAN_STATE_LABELS: Record<Entitlements["state"], string> = {
   none: "Tanpa paket berbayar",
-  trial: "Uji coba",
+  trial: "Masa perkenalan",
   active: "Aktif",
   grace: "Masa tenggang",
   expired: "Kedaluwarsa",
@@ -61,6 +61,7 @@ export class ApiError extends Error {
 
 export function safeNextPath(raw: string | null | undefined): string | null {
   if (!raw) return null;
+  if (raw === "/beranda") return raw;
   if (!/^\/proyek(?:\/[A-Za-z0-9-]+)*$/.test(raw)) return null;
   return raw;
 }
@@ -206,4 +207,23 @@ export function formatDateId(iso: string): string {
     dateStyle: "long",
     timeStyle: "short",
   });
+}
+export type Workspace = components["schemas"]["Workspace"];
+export type WorkspaceUpdate = components["schemas"]["WorkspaceUpdate"];
+export function getWorkspace(id: string, signal?: AbortSignal) {
+  return apiFetch<Workspace>(
+    "projects/" + encodeURIComponent(id) + "/workspace",
+    { signal },
+  );
+}
+export function changeWorkspace(
+  id: string,
+  csrf: string,
+  body: WorkspaceUpdate,
+  idempotencyKey: string,
+) {
+  return apiFetch<Workspace>(
+    "projects/" + encodeURIComponent(id) + "/workspace",
+    { method: "POST", csrf, body, idempotencyKey },
+  );
 }

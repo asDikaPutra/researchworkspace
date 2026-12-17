@@ -1,3 +1,4 @@
+import { changeSchema } from "./workspace.js";
 import {
   Catch,
   Controller,
@@ -21,6 +22,9 @@ import { ProjectError, ProjectsService } from "./service.js";
 import type { ProjectProblemCode } from "./service.js";
 
 const titles: Record<ProjectProblemCode, string> = {
+  duplicate_source: "DOI ini sudah ada di pustaka proyek.",
+  workspace_changed:
+    "Ada perubahan dari sesi lain. Salin suntinganmu sebelum memuat ulang.",
   invalid_request: "Permintaan tidak terbaca.",
   unauthenticated: "Silakan masuk kembali.",
   forbidden: "Permintaan ditolak. Muat ulang halaman.",
@@ -262,6 +266,39 @@ export class ProjectsController {
       parsed.data,
     );
     return reply.code(200).send(project);
+  }
+
+  @Get(":projectId/workspace")
+  async workspace(
+    @Param("projectId") raw: string,
+    @Req() req: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ) {
+    const session = await this.authenticate(req, reply);
+    const id = uuidSchema.safeParse(raw);
+    if (!id.success) throw new ProjectError(422, "invalid_input");
+    return reply
+      .code(200)
+      .send(await this.projects.workspace(session, id.data));
+  }
+  @Post(":projectId/workspace")
+  async changeWorkspace(
+    @Param("projectId") raw: string,
+    @Req() req: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ) {
+    const session = await this.authenticate(req, reply);
+    const key = this.assertMutation(req, session);
+    const id = uuidSchema.safeParse(raw),
+      input = changeSchema.safeParse(req.body);
+    if (!id.success || !input.success)
+      throw new ProjectError(422, "invalid_input");
+    return reply.code(200).send(
+      await this.projects.workspace(session, id.data, {
+        key,
+        input: input.data,
+      }),
+    );
   }
 
   @Get(":projectId/policy")

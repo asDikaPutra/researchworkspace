@@ -4,7 +4,7 @@
 
 > Mahasiswa bisa menelusuri dampak keputusan sebelum menyetujuinya. Jika dua tab menyunting bagian yang sama, tulisan lokal tetap dapat diselamatkan.
 
-Draf pilot ini menetapkan 73 operasi aplikasi dan dua operasi internal. [Kontrak aplikasi](api/openapi.yaml) dan [kontrak internal](api/internal.yaml) memakai OpenAPI 3.1. [Katalog interaktif](docs/api.html) menampilkan parameter, skema dan contoh sintetis tanpa mengirim permintaan.
+Draf pilot ini menetapkan 75 operasi aplikasi dan dua operasi internal. [Kontrak aplikasi](api/openapi.yaml) dan [kontrak internal](api/internal.yaml) memakai OpenAPI 3.1. [Katalog interaktif](docs/api.html) menampilkan parameter, skema dan contoh sintetis tanpa mengirim permintaan.
 
 | Bagian | Pertanyaan untuk tim |
 | --- | --- |

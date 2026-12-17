@@ -209,7 +209,7 @@ export class AuthController {
         body = {
           provider: "google",
           disableRedirect: true,
-          callbackURL: id.config.origin + "/akun",
+          callbackURL: id.config.origin + "/beranda",
           errorCallbackURL: id.config.origin + "/masuk",
         };
         break;
@@ -267,12 +267,12 @@ export class AuthController {
     const success =
       res.status >= 300 &&
       res.status < 400 &&
-      res.headers.get("location") === id.config.origin + "/akun";
+      res.headers.get("location") === id.config.origin + "/beranda";
     await id.record("google-callback", success ? "ok" : "denied");
     if (success) setCookies(reply, res);
     return reply
       .code(303)
-      .header("location", success ? "/akun" : "/masuk?google=gagal")
+      .header("location", success ? "/beranda" : "/masuk?google=gagal")
       .send();
   }
 }

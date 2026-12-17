@@ -19,6 +19,10 @@ const input = [
   "\\if :upgrade_policy",
   read("database/migrations/006_policy.sql"),
   "\\endif",
+  "SELECT to_regclass('riset.workspace') IS NULL AS upgrade_workspace \\gset",
+  "\\if :upgrade_workspace",
+  read("database/migrations/007_workspace.sql"),
+  "\\endif",
 ].join("\n");
 if (process.argv.includes("--sql")) {
   process.stdout.write(input);

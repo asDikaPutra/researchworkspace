@@ -8,10 +8,10 @@ Ikuti [instalasi](ENGINEERING.md). Jika sudah memakai Sprint 0, cadangkan volume
 
 1. Buka [Daftar](http://127.0.0.1:3000/daftar) dengan email sintetis dan kata sandi unik sepanjang 12–128 karakter.
 2. Tanpa SMTP, API menyimpan pesan lokal sebagai JSON di `apps/api/.auth-mail/`. Buka alamat pada kolom `link` di peramban dan tekan **Verifikasi email** dalam satu jam. Hapus pesan setelah dipakai. Jangan bagikan isi direktori ini.
-3. [Masuk](http://127.0.0.1:3000/masuk) lalu lihat nama, email, dan waktu berakhir sesi di [Keamanan akun](http://127.0.0.1:3000/akun). Coba profil peramban kedua untuk membandingkan kedua tombol keluar.
+3. [Masuk](http://127.0.0.1:3000/masuk) untuk membuka Beranda. Dari menu akun, lihat nama, email, dan waktu berakhir sesi di [Keamanan akun](http://127.0.0.1:3000/akun). Coba profil peramban kedua untuk membandingkan kedua tombol keluar.
 4. Gunakan [Lupa kata sandi](http://127.0.0.1:3000/lupa-password). Tautan pemulihan berlaku 15 menit dan hanya bisa digunakan sekali. Perubahan sandi mencabut sesi lama. [Kirim ulang verifikasi](http://127.0.0.1:3000/verifikasi) tersedia terpisah.
 
-Tautan membawa token di fragmen URL. Halaman menghapus fragmen dan menunggu konfirmasi pengguna sebelum mengirim token dengan POST. Jika halaman dimuat ulang, buka kembali tautan dari email. Prototipe di `/lab` masih memakai data contoh di peramban dan tidak terhubung dengan akun.
+Tautan membawa token di fragmen URL. Halaman menghapus fragmen dan menunggu konfirmasi pengguna sebelum mengirim token dengan POST. Jika halaman dimuat ulang, buka kembali tautan dari email.
 
 ## Konfigurasi server
 

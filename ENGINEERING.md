@@ -31,7 +31,7 @@ Buka [beranda latihan](http://127.0.0.1:3000). Periksa [kesiapan](http://127.0.0
 | .env.api | RISETKU_DB_PASSWORD acak untuk riset_app, login anggota riset_runtime yang tunduk pada RLS. RISETKU_AUTH_DB_PASSWORD terpisah untuk riset_login. |
 | .env.auth | BETTER_AUTH_SECRET dan opsi [Google serta SMTP](AUTHENTICATION.md) untuk API. |
 | compose.yaml | Docker menerbitkan 127.0.0.1:55432 untuk PostgreSQL 17 dengan pgvector. Volume menyimpan database risetku. |
-| apps/web/next.config.ts | Web meneruskan rute akun dan dua pemeriksaan kesehatan ke API di 127.0.0.1:4100. Jalur internal pekerja tidak diteruskan. |
+| apps/web/next.config.ts | Web meneruskan rute akun, proyek, hak paket dan dua pemeriksaan kesehatan ke API di 127.0.0.1:4100. Jalur internal pekerja tidak diteruskan. |
 | packages/contracts | npm run generate membuat public.d.ts dan internal.d.ts. Impor hanya tipe aplikasi dari @risetku/contracts di web. |
 
 Perintah setup membuat berkas dengan mode 0600 dan mempertahankan berkas yang ada. Simpan ketiga berkas secara lokal. Jangan mengunggah isinya, mencetak hasil lengkap docker compose config atau menaruh kredensial pada variabel NEXT_PUBLIC. Gunakan konfigurasi terpisah untuk CI dan produksi.
@@ -51,8 +51,9 @@ npm run smoke
 
 - **check** memeriksa format, lint, tipe ketiga workspace, kebijakan AI, endpoint kesehatan dan kontrak OpenAPI. Jalankan `npm run format` untuk merapikan sumber aplikasi. YAML adalah acuan skema. Jika sengaja mengubahnya, sertakan hasil regenerasi katalog dalam commit.
 - **db:test** memeriksa pembaruan skema Sprint 1.1 dengan sesi dan proyek sintetis lalu menjalankan ulang pembaruan. Database kosong terpisah menguji autentikasi, isolasi peran, RLS, pengulangan, konkurensi, dan transaksi. Kedua database tes dihapus setelah pengujian. Skrip memerlukan klaster lokal hasil setup dengan peran bootstrap. Jangan arahkan ke lingkungan bersama.
-- **build** menghasilkan dist API dan .next web. **smoke** menjalankan kedua hasil build sementara, memeriksa live, ready, sesi anonim, halaman masuk, beranda, aset latihan serta respons 404 jalur internal, lalu menutup keduanya. Gunakan `npm start` untuk menjalankan hasil build secara lokal lebih lama.
-- **generate** juga menyalin prototipe dan dua simulator ke public/lab. Edit sumber di prototype atau ai, lalu jalankan generator terkait di [panduan AI](ai/README.md) dan ulangi `npm run generate`. Jangan mengedit salinan di public/lab.
+- **build** menghasilkan dist API dan .next web. **smoke** menjalankan kedua hasil build sementara, memeriksa live, ready, sesi anonim, halaman masuk, beranda serta respons 404 untuk jalur internal dan prototipe, lalu menutup keduanya. Gunakan `npm start` untuk menjalankan hasil build secara lokal lebih lama.
+- **generate** hanya menerbitkan ilustrasi, font dan lisensi yang dipilih dari `prototype/assets` ke `apps/web/public/assets`. HTML prototipe dan simulator tetap terpisah.
+- **Alur browser** · Dengan aplikasi dan kotak surat pengembangan aktif tanpa SMTP, jalankan `python tools/check_auth_ui.py` dengan Playwright dan Chromium. Pemeriksaan mencakup akun, keempat pilihan awal proyek, tujuh bagian ruang kerja, prioritas, penyimpanan dan pemulihan arsip. Variabel opsional `WORKSPACE_SCREENSHOTS` menentukan direktori tangkapan layar.
 
 ## Worker Python terisolasi
 

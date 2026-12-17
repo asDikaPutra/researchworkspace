@@ -1,598 +1,601 @@
-<svg width="1502pt" height="1593pt"
- viewBox="0.00 0.00 1501.78 1593.28" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(8.64 1584.64)">
-<polygon fill="white" stroke="transparent" points="-8.64,8.64 -8.64,-1584.64 1493.14,-1584.64 1493.14,8.64 -8.64,8.64"/>
+<svg width="1688pt" height="1637pt"
+ viewBox="0.00 0.00 1688.28 1637.28" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(8.64 1628.64)">
+<polygon fill="white" stroke="transparent" points="-8.64,8.64 -8.64,-1628.64 1679.64,-1628.64 1679.64,8.64 -8.64,8.64"/>
 <!-- accounts -->
 <g id="node1" class="node">
 <title>accounts</title>
-<polygon fill="#203c53" stroke="transparent" points="874.5,-1553 874.5,-1575 947.5,-1575 947.5,-1553 874.5,-1553"/>
-<text text-anchor="start" x="883" y="-1562.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">accounts</text>
-<text text-anchor="start" x="879.5" y="-1539.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="879.5" y="-1517.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">issuer</text>
-<text text-anchor="start" x="879.5" y="-1495.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">subject</text>
-<text text-anchor="start" x="879.5" y="-1473.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
-<text text-anchor="start" x="879.5" y="-1451.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">disabled_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="873,-1442 873,-1576 948,-1576 948,-1442 873,-1442"/>
+<polygon fill="#203c53" stroke="transparent" points="944.5,-1597 944.5,-1619 1017.5,-1619 1017.5,-1597 944.5,-1597"/>
+<text text-anchor="start" x="953" y="-1606.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">accounts</text>
+<text text-anchor="start" x="949.5" y="-1583.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="949.5" y="-1561.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">issuer</text>
+<text text-anchor="start" x="949.5" y="-1539.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">subject</text>
+<text text-anchor="start" x="949.5" y="-1517.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<text text-anchor="start" x="949.5" y="-1495.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">disabled_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="943,-1486 943,-1620 1018,-1620 1018,-1486 943,-1486"/>
 </g>
 <!-- ai_routes -->
 <g id="node2" class="node">
 <title>ai_routes</title>
-<polygon fill="#203c53" stroke="transparent" points="490.5,-621 490.5,-643 557.5,-643 557.5,-621 490.5,-621"/>
-<text text-anchor="start" x="495.5" y="-630.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">ai_routes</text>
-<text text-anchor="start" x="495.5" y="-607.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="495.5" y="-585.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">provider</text>
-<text text-anchor="start" x="495.5" y="-563.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">model</text>
-<text text-anchor="start" x="495.5" y="-541.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">purpose</text>
-<text text-anchor="start" x="495.5" y="-519.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">revision</text>
-<text text-anchor="start" x="495.5" y="-497.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">enabled</text>
-<polygon fill="none" stroke="#b3c6cc" points="489,-488 489,-644 558,-644 558,-488 489,-488"/>
+<polygon fill="#203c53" stroke="transparent" points="646.5,-621 646.5,-643 713.5,-643 713.5,-621 646.5,-621"/>
+<text text-anchor="start" x="651.5" y="-630.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">ai_routes</text>
+<text text-anchor="start" x="651.5" y="-607.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="651.5" y="-585.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">provider</text>
+<text text-anchor="start" x="651.5" y="-563.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">model</text>
+<text text-anchor="start" x="651.5" y="-541.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">purpose</text>
+<text text-anchor="start" x="651.5" y="-519.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">revision</text>
+<text text-anchor="start" x="651.5" y="-497.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">enabled</text>
+<polygon fill="none" stroke="#b3c6cc" points="645,-488 645,-644 714,-644 714,-488 645,-488"/>
 </g>
 <!-- billing_events -->
 <g id="node3" class="node">
 <title>billing_events</title>
-<polygon fill="#203c53" stroke="transparent" points="1334.5,-100 1334.5,-122 1429.5,-122 1429.5,-100 1334.5,-100"/>
-<text text-anchor="start" x="1339.5" y="-109.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">billing_events</text>
-<text text-anchor="start" x="1339.5" y="-86.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;provider</text>
-<text text-anchor="start" x="1339.5" y="-64.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;event_id</text>
-<text text-anchor="start" x="1339.5" y="-42.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">received_at</text>
-<text text-anchor="start" x="1339.5" y="-20.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">processed_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="1333,-11 1333,-123 1430,-123 1430,-11 1333,-11"/>
+<polygon fill="#203c53" stroke="transparent" points="1575.5,-100 1575.5,-122 1670.5,-122 1670.5,-100 1575.5,-100"/>
+<text text-anchor="start" x="1580.5" y="-109.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">billing_events</text>
+<text text-anchor="start" x="1580.5" y="-86.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;provider</text>
+<text text-anchor="start" x="1580.5" y="-64.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;event_id</text>
+<text text-anchor="start" x="1580.5" y="-42.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">received_at</text>
+<text text-anchor="start" x="1580.5" y="-20.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">processed_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="1574,-11 1574,-123 1671,-123 1671,-11 1574,-11"/>
 </g>
 <!-- citations -->
 <g id="node4" class="node">
 <title>citations</title>
-<polygon fill="#203c53" stroke="transparent" points="1099.5,-344 1099.5,-366 1192.5,-366 1192.5,-344 1099.5,-344"/>
-<text text-anchor="start" x="1118.5" y="-353.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">citations</text>
-<text text-anchor="start" x="1104.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="1104.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;section_id</text>
-<text text-anchor="start" x="1104.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
-<text text-anchor="start" x="1104.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;anchor</text>
-<text text-anchor="start" x="1104.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;source_id</text>
-<text text-anchor="start" x="1104.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">source_version</text>
-<polygon fill="none" stroke="#b3c6cc" points="1098,-211 1098,-367 1193,-367 1193,-211 1098,-211"/>
+<polygon fill="#203c53" stroke="transparent" points="1340.5,-344 1340.5,-366 1433.5,-366 1433.5,-344 1340.5,-344"/>
+<text text-anchor="start" x="1359.5" y="-353.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">citations</text>
+<text text-anchor="start" x="1345.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1345.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;section_id</text>
+<text text-anchor="start" x="1345.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
+<text text-anchor="start" x="1345.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;anchor</text>
+<text text-anchor="start" x="1345.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;source_id</text>
+<text text-anchor="start" x="1345.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">source_version</text>
+<polygon fill="none" stroke="#b3c6cc" points="1339,-211 1339,-367 1434,-367 1434,-211 1339,-211"/>
 </g>
 <!-- section_versions -->
 <g id="node5" class="node">
 <title>section_versions</title>
-<polygon fill="#203c53" stroke="transparent" points="958.5,-632 958.5,-654 1071.5,-654 1071.5,-632 958.5,-632"/>
-<text text-anchor="start" x="963.5" y="-641.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">section_versions</text>
-<text text-anchor="start" x="963.5" y="-618.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="963.5" y="-596.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;section_id</text>
-<text text-anchor="start" x="963.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
-<text text-anchor="start" x="963.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">request_id</text>
-<text text-anchor="start" x="963.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">body</text>
-<text text-anchor="start" x="963.5" y="-508.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">origin</text>
-<text text-anchor="start" x="963.5" y="-486.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">saved_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="957,-477 957,-655 1072,-655 1072,-477 957,-477"/>
+<polygon fill="#203c53" stroke="transparent" points="1115.5,-632 1115.5,-654 1228.5,-654 1228.5,-632 1115.5,-632"/>
+<text text-anchor="start" x="1120.5" y="-641.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">section_versions</text>
+<text text-anchor="start" x="1120.5" y="-618.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1120.5" y="-596.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;section_id</text>
+<text text-anchor="start" x="1120.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
+<text text-anchor="start" x="1120.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">request_id</text>
+<text text-anchor="start" x="1120.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">body</text>
+<text text-anchor="start" x="1120.5" y="-508.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">origin</text>
+<text text-anchor="start" x="1120.5" y="-486.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">saved_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="1114,-477 1114,-655 1229,-655 1229,-477 1114,-477"/>
 </g>
 <!-- citations&#45;&gt;section_versions -->
 <g id="edge1" class="edge">
 <title>citations&#45;&gt;section_versions</title>
-<path fill="none" stroke="#537d89" d="M1109.08,-367.32C1097.91,-391.03 1088.5,-411 1088.5,-411 1088.5,-411 1075.26,-438.55 1059.98,-470.35"/>
-<polygon fill="#537d89" stroke="#537d89" points="1057.7,-469.6 1056.9,-476.76 1061.99,-471.66 1057.7,-469.6"/>
+<path fill="none" stroke="#537d89" d="M1350.72,-367.32C1339.74,-391.03 1330.5,-411 1330.5,-411 1330.5,-411 1280.5,-444 1280.5,-444 1280.5,-444 1258.2,-468.76 1233.77,-495.87"/>
+<polygon fill="#537d89" stroke="#537d89" points="1231.97,-494.31 1229.19,-500.96 1235.51,-497.5 1231.97,-494.31"/>
 </g>
 <!-- source_versions -->
 <g id="node6" class="node">
 <title>source_versions</title>
-<polygon fill="#203c53" stroke="transparent" points="1090.5,-632 1090.5,-654 1200.5,-654 1200.5,-632 1090.5,-632"/>
-<text text-anchor="start" x="1095.5" y="-641.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">source_versions</text>
-<text text-anchor="start" x="1095.5" y="-618.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="1095.5" y="-596.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;source_id</text>
-<text text-anchor="start" x="1095.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
-<text text-anchor="start" x="1095.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">access_level</text>
-<text text-anchor="start" x="1095.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">object_key</text>
-<text text-anchor="start" x="1095.5" y="-508.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">content_hash</text>
-<text text-anchor="start" x="1095.5" y="-486.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">extracted_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="1089.5,-477 1089.5,-655 1201.5,-655 1201.5,-477 1089.5,-477"/>
+<polygon fill="#203c53" stroke="transparent" points="1289.5,-632 1289.5,-654 1399.5,-654 1399.5,-632 1289.5,-632"/>
+<text text-anchor="start" x="1294.5" y="-641.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">source_versions</text>
+<text text-anchor="start" x="1294.5" y="-618.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1294.5" y="-596.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;source_id</text>
+<text text-anchor="start" x="1294.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
+<text text-anchor="start" x="1294.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">access_level</text>
+<text text-anchor="start" x="1294.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">object_key</text>
+<text text-anchor="start" x="1294.5" y="-508.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">content_hash</text>
+<text text-anchor="start" x="1294.5" y="-486.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">extracted_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="1288.5,-477 1288.5,-655 1400.5,-655 1400.5,-477 1288.5,-477"/>
 </g>
 <!-- citations&#45;&gt;source_versions -->
 <g id="edge2" class="edge">
 <title>citations&#45;&gt;source_versions</title>
-<path fill="none" stroke="#537d89" d="M1145.5,-367.33C1145.5,-399.07 1145.5,-436.14 1145.5,-469.54"/>
-<polygon fill="#537d89" stroke="#537d89" points="1143.12,-469.81 1145.5,-476.61 1147.88,-469.81 1143.12,-469.81"/>
+<path fill="none" stroke="#537d89" d="M1374.69,-367.33C1369.84,-399.07 1364.18,-436.14 1359.08,-469.54"/>
+<polygon fill="#537d89" stroke="#537d89" points="1356.67,-469.53 1358,-476.61 1361.38,-470.25 1356.67,-469.53"/>
 </g>
 <!-- sections -->
 <g id="node32" class="node">
 <title>sections</title>
-<polygon fill="#126e5c" stroke="transparent" points="901.5,-876 901.5,-898 997.5,-898 997.5,-876 901.5,-876"/>
-<text text-anchor="start" x="923.5" y="-885.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">sections</text>
-<text text-anchor="start" x="906.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="906.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="906.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">title</text>
-<text text-anchor="start" x="906.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">position</text>
-<text text-anchor="start" x="906.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">current_version</text>
-<polygon fill="none" stroke="#b3c6cc" points="900.5,-765 900.5,-899 998.5,-899 998.5,-765 900.5,-765"/>
+<polygon fill="#126e5c" stroke="transparent" points="1077.5,-898 1077.5,-920 1173.5,-920 1173.5,-898 1077.5,-898"/>
+<text text-anchor="start" x="1099.5" y="-907.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">sections</text>
+<text text-anchor="start" x="1082.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1082.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="1082.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">title</text>
+<text text-anchor="start" x="1082.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">position</text>
+<text text-anchor="start" x="1082.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">current_version</text>
+<polygon fill="none" stroke="#b3c6cc" points="1076.5,-787 1076.5,-921 1174.5,-921 1174.5,-787 1076.5,-787"/>
 </g>
 <!-- section_versions&#45;&gt;sections -->
 <g id="edge31" class="edge">
 <title>section_versions&#45;&gt;sections</title>
-<path fill="none" stroke="#537d89" d="M987.07,-655.28C978.35,-688.72 969.17,-726.39 961.99,-758.25"/>
-<polygon fill="#537d89" stroke="#537d89" points="959.65,-757.8 960.48,-764.95 964.29,-758.84 959.65,-757.8"/>
+<path fill="none" stroke="#537d89" d="M1151.73,-655.14C1144.67,-695.16 1137.24,-741.94 1131.94,-779.96"/>
+<polygon fill="#537d89" stroke="#537d89" points="1129.55,-779.89 1130.97,-786.95 1134.26,-780.54 1129.55,-779.89"/>
 </g>
 <!-- sources -->
 <g id="node34" class="node">
 <title>sources</title>
-<polygon fill="#126e5c" stroke="transparent" points="1016.5,-898 1016.5,-920 1102.5,-920 1102.5,-898 1016.5,-898"/>
-<text text-anchor="start" x="1035" y="-907.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">sources</text>
-<text text-anchor="start" x="1021.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="1021.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="1021.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">doi</text>
-<text text-anchor="start" x="1021.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">metadata</text>
-<text text-anchor="start" x="1021.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">verified</text>
-<text text-anchor="start" x="1021.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">withdrawn_at</text>
-<text text-anchor="start" x="1021.5" y="-752.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">deleted_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="1015.5,-743 1015.5,-921 1103.5,-921 1103.5,-743 1015.5,-743"/>
+<polygon fill="#126e5c" stroke="transparent" points="1192.5,-920 1192.5,-942 1278.5,-942 1278.5,-920 1192.5,-920"/>
+<text text-anchor="start" x="1211" y="-929.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">sources</text>
+<text text-anchor="start" x="1197.5" y="-906.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1197.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="1197.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">doi</text>
+<text text-anchor="start" x="1197.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">metadata</text>
+<text text-anchor="start" x="1197.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">verified</text>
+<text text-anchor="start" x="1197.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">withdrawn_at</text>
+<text text-anchor="start" x="1197.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">deleted_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="1191.5,-765 1191.5,-943 1279.5,-943 1279.5,-765 1191.5,-765"/>
 </g>
 <!-- source_versions&#45;&gt;sources -->
 <g id="edge37" class="edge">
 <title>source_versions&#45;&gt;sources</title>
-<path fill="none" stroke="#537d89" d="M1116.74,-655.28C1108.28,-681.25 1098.99,-709.78 1090.4,-736.15"/>
-<polygon fill="#537d89" stroke="#537d89" points="1088.07,-735.61 1088.23,-742.81 1092.6,-737.08 1088.07,-735.61"/>
+<path fill="none" stroke="#537d89" d="M1310.91,-655.14C1298.47,-687.76 1284.33,-724.87 1271.68,-758.07"/>
+<polygon fill="#537d89" stroke="#537d89" points="1269.37,-757.45 1269.17,-764.66 1273.82,-759.15 1269.37,-757.45"/>
 </g>
 <!-- claim_evidence -->
 <g id="node7" class="node">
 <title>claim_evidence</title>
-<polygon fill="#203c53" stroke="transparent" points="1030.5,-100 1030.5,-122 1134.5,-122 1134.5,-100 1030.5,-100"/>
-<text text-anchor="start" x="1035.5" y="-109.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">claim_evidence</text>
-<text text-anchor="start" x="1035.5" y="-86.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="1035.5" y="-64.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;claim_id</text>
-<text text-anchor="start" x="1035.5" y="-42.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;evidence_id</text>
-<text text-anchor="start" x="1035.5" y="-20.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">support</text>
-<polygon fill="none" stroke="#b3c6cc" points="1029.5,-11 1029.5,-123 1135.5,-123 1135.5,-11 1029.5,-11"/>
+<polygon fill="#203c53" stroke="transparent" points="1271.5,-100 1271.5,-122 1375.5,-122 1375.5,-100 1271.5,-100"/>
+<text text-anchor="start" x="1276.5" y="-109.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">claim_evidence</text>
+<text text-anchor="start" x="1276.5" y="-86.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1276.5" y="-64.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;claim_id</text>
+<text text-anchor="start" x="1276.5" y="-42.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;evidence_id</text>
+<text text-anchor="start" x="1276.5" y="-20.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">support</text>
+<polygon fill="none" stroke="#b3c6cc" points="1270.5,-11 1270.5,-123 1376.5,-123 1376.5,-11 1270.5,-11"/>
 </g>
 <!-- claims -->
 <g id="node8" class="node">
 <title>claims</title>
-<polygon fill="#203c53" stroke="transparent" points="993.5,-344 993.5,-366 1079.5,-366 1079.5,-344 993.5,-344"/>
-<text text-anchor="start" x="1016.5" y="-353.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">claims</text>
-<text text-anchor="start" x="998.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="998.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="998.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">section_id</text>
-<text text-anchor="start" x="998.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">version</text>
-<text text-anchor="start" x="998.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">anchor</text>
-<text text-anchor="start" x="998.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">needs_review</text>
-<polygon fill="none" stroke="#b3c6cc" points="992.5,-211 992.5,-367 1080.5,-367 1080.5,-211 992.5,-211"/>
+<polygon fill="#203c53" stroke="transparent" points="1234.5,-344 1234.5,-366 1320.5,-366 1320.5,-344 1234.5,-344"/>
+<text text-anchor="start" x="1257.5" y="-353.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">claims</text>
+<text text-anchor="start" x="1239.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1239.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="1239.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">section_id</text>
+<text text-anchor="start" x="1239.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">version</text>
+<text text-anchor="start" x="1239.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">anchor</text>
+<text text-anchor="start" x="1239.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">needs_review</text>
+<polygon fill="none" stroke="#b3c6cc" points="1233.5,-211 1233.5,-367 1321.5,-367 1321.5,-211 1233.5,-211"/>
 </g>
 <!-- claim_evidence&#45;&gt;claims -->
 <g id="edge3" class="edge">
 <title>claim_evidence&#45;&gt;claims</title>
-<path fill="none" stroke="#537d89" d="M1070.95,-123.23C1065.85,-147.64 1059.74,-176.87 1054.08,-203.9"/>
-<polygon fill="#537d89" stroke="#537d89" points="1051.72,-203.57 1052.66,-210.72 1056.38,-204.55 1051.72,-203.57"/>
+<path fill="none" stroke="#537d89" d="M1311.95,-123.23C1306.85,-147.64 1300.74,-176.87 1295.08,-203.9"/>
+<polygon fill="#537d89" stroke="#537d89" points="1292.72,-203.57 1293.66,-210.72 1297.38,-204.55 1292.72,-203.57"/>
 </g>
 <!-- evidence -->
 <g id="node9" class="node">
 <title>evidence</title>
-<polygon fill="#203c53" stroke="transparent" points="1211.5,-377 1211.5,-399 1304.5,-399 1304.5,-377 1211.5,-377"/>
-<text text-anchor="start" x="1230" y="-386.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">evidence</text>
-<text text-anchor="start" x="1216.5" y="-363.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="1216.5" y="-341.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="1216.5" y="-319.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">source_id</text>
-<text text-anchor="start" x="1216.5" y="-297.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">source_version</text>
-<text text-anchor="start" x="1216.5" y="-275.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">pdf_page</text>
-<text text-anchor="start" x="1216.5" y="-253.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">printed_page</text>
-<text text-anchor="start" x="1216.5" y="-231.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">locator</text>
-<text text-anchor="start" x="1216.5" y="-209.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">quotation</text>
-<text text-anchor="start" x="1216.5" y="-187.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">translation</text>
-<polygon fill="none" stroke="#b3c6cc" points="1210,-178 1210,-400 1305,-400 1305,-178 1210,-178"/>
+<polygon fill="#203c53" stroke="transparent" points="1452.5,-377 1452.5,-399 1545.5,-399 1545.5,-377 1452.5,-377"/>
+<text text-anchor="start" x="1471" y="-386.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">evidence</text>
+<text text-anchor="start" x="1457.5" y="-363.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1457.5" y="-341.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="1457.5" y="-319.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">source_id</text>
+<text text-anchor="start" x="1457.5" y="-297.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">source_version</text>
+<text text-anchor="start" x="1457.5" y="-275.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">pdf_page</text>
+<text text-anchor="start" x="1457.5" y="-253.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">printed_page</text>
+<text text-anchor="start" x="1457.5" y="-231.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">locator</text>
+<text text-anchor="start" x="1457.5" y="-209.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">quotation</text>
+<text text-anchor="start" x="1457.5" y="-187.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">translation</text>
+<polygon fill="none" stroke="#b3c6cc" points="1451,-178 1451,-400 1546,-400 1546,-178 1451,-178"/>
 </g>
 <!-- claim_evidence&#45;&gt;evidence -->
 <g id="edge4" class="edge">
 <title>claim_evidence&#45;&gt;evidence</title>
-<path fill="none" stroke="#537d89" d="M1135.73,-112.29C1167.42,-138.65 1201.5,-167 1201.5,-167 1201.5,-167 1203.54,-171.4 1206.83,-178.53"/>
-<polygon fill="#537d89" stroke="#537d89" points="1204.87,-179.94 1209.88,-185.11 1209.19,-177.94 1204.87,-179.94"/>
+<path fill="none" stroke="#537d89" d="M1376.73,-112.29C1408.42,-138.65 1442.5,-167 1442.5,-167 1442.5,-167 1444.54,-171.4 1447.83,-178.53"/>
+<polygon fill="#537d89" stroke="#537d89" points="1445.87,-179.94 1450.88,-185.11 1450.19,-177.94 1445.87,-179.94"/>
 </g>
 <!-- claims&#45;&gt;section_versions -->
 <g id="edge5" class="edge">
 <title>claims&#45;&gt;section_versions</title>
-<path fill="none" stroke="#537d89" d="M1030.31,-367.33C1027.77,-399.07 1024.81,-436.14 1022.14,-469.54"/>
-<polygon fill="#537d89" stroke="#537d89" points="1019.74,-469.65 1021.57,-476.61 1024.49,-470.03 1019.74,-469.65"/>
+<path fill="none" stroke="#537d89" d="M1247.69,-367.33C1235.41,-399.21 1221.05,-436.45 1208.13,-469.96"/>
+<polygon fill="#537d89" stroke="#537d89" points="1205.79,-469.41 1205.57,-476.61 1210.24,-471.12 1205.79,-469.41"/>
 </g>
 <!-- evidence&#45;&gt;source_versions -->
 <g id="edge11" class="edge">
 <title>evidence&#45;&gt;source_versions</title>
-<path fill="none" stroke="#537d89" d="M1212.59,-400.27C1203.13,-423.49 1193.24,-447.79 1184.04,-470.37"/>
-<polygon fill="#537d89" stroke="#537d89" points="1181.83,-469.5 1181.46,-476.69 1186.23,-471.29 1181.83,-469.5"/>
+<path fill="none" stroke="#537d89" d="M1450.88,-392.89C1445.84,-403.79 1442.5,-411 1442.5,-411 1442.5,-411 1409.5,-444 1409.5,-444 1409.5,-444 1403.58,-455.02 1395.32,-470.4"/>
+<polygon fill="#537d89" stroke="#537d89" points="1393.03,-469.63 1391.91,-476.74 1397.22,-471.88 1393.03,-469.63"/>
 </g>
 <!-- conversations -->
 <g id="node10" class="node">
 <title>conversations</title>
-<polygon fill="#203c53" stroke="transparent" points="1121.5,-854 1121.5,-876 1219.5,-876 1219.5,-854 1121.5,-854"/>
-<text text-anchor="start" x="1126.5" y="-863.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">conversations</text>
-<text text-anchor="start" x="1126.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="1126.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="1126.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="1120.5,-787 1120.5,-877 1220.5,-877 1220.5,-787 1120.5,-787"/>
+<polygon fill="#203c53" stroke="transparent" points="1297.5,-876 1297.5,-898 1395.5,-898 1395.5,-876 1297.5,-876"/>
+<text text-anchor="start" x="1302.5" y="-885.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">conversations</text>
+<text text-anchor="start" x="1302.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1302.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="1302.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="1296.5,-809 1296.5,-899 1396.5,-899 1396.5,-809 1296.5,-809"/>
 </g>
 <!-- projects -->
 <g id="node11" class="node">
 <title>projects</title>
-<polygon fill="#126e5c" stroke="transparent" points="830.5,-1263 830.5,-1285 919.5,-1285 919.5,-1263 830.5,-1263"/>
-<text text-anchor="start" x="849.5" y="-1272.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">projects</text>
-<text text-anchor="start" x="835.5" y="-1249.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="835.5" y="-1227.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">tenant_id</text>
-<text text-anchor="start" x="835.5" y="-1205.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">name</text>
-<text text-anchor="start" x="835.5" y="-1183.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">degree</text>
-<text text-anchor="start" x="835.5" y="-1161.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">field</text>
-<text text-anchor="start" x="835.5" y="-1139.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">language</text>
-<text text-anchor="start" x="835.5" y="-1117.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">stage</text>
-<text text-anchor="start" x="835.5" y="-1095.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">ai_mode</text>
-<text text-anchor="start" x="835.5" y="-1073.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">policy_version</text>
-<text text-anchor="start" x="835.5" y="-1051.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">archived_at</text>
-<text text-anchor="start" x="835.5" y="-1029.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">deleted_at</text>
-<text text-anchor="start" x="835.5" y="-1007.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
-<text text-anchor="start" x="835.5" y="-985.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">version</text>
-<polygon fill="none" stroke="#b3c6cc" points="829,-976 829,-1286 920,-1286 920,-976 829,-976"/>
+<polygon fill="#126e5c" stroke="transparent" points="936.5,-1307 936.5,-1329 1025.5,-1329 1025.5,-1307 936.5,-1307"/>
+<text text-anchor="start" x="955.5" y="-1316.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">projects</text>
+<text text-anchor="start" x="941.5" y="-1293.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="941.5" y="-1271.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">tenant_id</text>
+<text text-anchor="start" x="941.5" y="-1249.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">name</text>
+<text text-anchor="start" x="941.5" y="-1227.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">degree</text>
+<text text-anchor="start" x="941.5" y="-1205.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">field</text>
+<text text-anchor="start" x="941.5" y="-1183.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">language</text>
+<text text-anchor="start" x="941.5" y="-1161.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">stage</text>
+<text text-anchor="start" x="941.5" y="-1139.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">ai_mode</text>
+<text text-anchor="start" x="941.5" y="-1117.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">policy_version</text>
+<text text-anchor="start" x="941.5" y="-1095.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">archived_at</text>
+<text text-anchor="start" x="941.5" y="-1073.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">deleted_at</text>
+<text text-anchor="start" x="941.5" y="-1051.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<text text-anchor="start" x="941.5" y="-1029.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">version</text>
+<polygon fill="none" stroke="#b3c6cc" points="935,-1020 935,-1330 1026,-1330 1026,-1020 935,-1020"/>
 </g>
 <!-- conversations&#45;&gt;projects -->
 <g id="edge6" class="edge">
 <title>conversations&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M1146.84,-877.11C1130.43,-907.71 1111.5,-943 1111.5,-943 1111.5,-943 1044.5,-976 1044.5,-976 1044.5,-976 975.25,-1038.73 925.15,-1084.12"/>
-<polygon fill="#537d89" stroke="#537d89" points="923.5,-1082.4 920.06,-1088.73 926.69,-1085.93 923.5,-1082.4"/>
+<path fill="none" stroke="#537d89" d="M1327.03,-899.32C1310.18,-937.67 1288.5,-987 1288.5,-987 1288.5,-987 1177.5,-1020 1177.5,-1020 1177.5,-1020 1090.12,-1088.31 1031.75,-1133.94"/>
+<polygon fill="#537d89" stroke="#537d89" points="1030.08,-1132.22 1026.19,-1138.28 1033.01,-1135.97 1030.08,-1132.22"/>
 </g>
 <!-- tenants -->
 <g id="node27" class="node">
 <title>tenants</title>
-<polygon fill="#203c53" stroke="transparent" points="840.5,-1386 840.5,-1408 909.5,-1408 909.5,-1386 840.5,-1386"/>
-<text text-anchor="start" x="851" y="-1395.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">tenants</text>
-<text text-anchor="start" x="845.5" y="-1372.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="845.5" y="-1350.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">owner_id</text>
-<text text-anchor="start" x="845.5" y="-1328.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="839,-1319 839,-1409 910,-1409 910,-1319 839,-1319"/>
+<polygon fill="#203c53" stroke="transparent" points="812.5,-1430 812.5,-1452 881.5,-1452 881.5,-1430 812.5,-1430"/>
+<text text-anchor="start" x="823" y="-1439.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">tenants</text>
+<text text-anchor="start" x="817.5" y="-1416.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="817.5" y="-1394.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">owner_id</text>
+<text text-anchor="start" x="817.5" y="-1372.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="811,-1363 811,-1453 882,-1453 882,-1363 811,-1363"/>
 </g>
 <!-- projects&#45;&gt;tenants -->
 <g id="edge25" class="edge">
 <title>projects&#45;&gt;tenants</title>
-<path fill="none" stroke="#537d89" d="M874.5,-1286.08C874.5,-1295.08 874.5,-1303.72 874.5,-1311.76"/>
-<polygon fill="#537d89" stroke="#537d89" points="872.12,-1312.16 874.5,-1318.96 876.88,-1312.16 872.12,-1312.16"/>
+<path fill="none" stroke="#537d89" d="M934.95,-1254.53C915.4,-1288.23 893.12,-1326.63 875.82,-1356.46"/>
+<polygon fill="#537d89" stroke="#537d89" points="873.56,-1355.61 872.2,-1362.69 877.67,-1358 873.56,-1355.61"/>
 </g>
 <!-- decision_versions -->
 <g id="node12" class="node">
 <title>decision_versions</title>
-<polygon fill="#203c53" stroke="transparent" points="728.5,-909 728.5,-931 847.5,-931 847.5,-909 728.5,-909"/>
-<text text-anchor="start" x="733.5" y="-918.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">decision_versions</text>
-<text text-anchor="start" x="733.5" y="-895.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="733.5" y="-873.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;decision_id</text>
-<text text-anchor="start" x="733.5" y="-851.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
-<text text-anchor="start" x="733.5" y="-829.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">value</text>
-<text text-anchor="start" x="733.5" y="-807.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">rationale</text>
-<text text-anchor="start" x="733.5" y="-785.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">origin</text>
-<text text-anchor="start" x="733.5" y="-763.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">confirmed_at</text>
-<text text-anchor="start" x="733.5" y="-741.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">request_id</text>
-<polygon fill="none" stroke="#b3c6cc" points="727,-732 727,-932 848,-932 848,-732 727,-732"/>
+<polygon fill="#203c53" stroke="transparent" points="799.5,-931 799.5,-953 918.5,-953 918.5,-931 799.5,-931"/>
+<text text-anchor="start" x="804.5" y="-940.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">decision_versions</text>
+<text text-anchor="start" x="804.5" y="-917.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="804.5" y="-895.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;decision_id</text>
+<text text-anchor="start" x="804.5" y="-873.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
+<text text-anchor="start" x="804.5" y="-851.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">value</text>
+<text text-anchor="start" x="804.5" y="-829.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">rationale</text>
+<text text-anchor="start" x="804.5" y="-807.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">origin</text>
+<text text-anchor="start" x="804.5" y="-785.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">confirmed_at</text>
+<text text-anchor="start" x="804.5" y="-763.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">request_id</text>
+<polygon fill="none" stroke="#b3c6cc" points="798,-754 798,-954 919,-954 919,-754 798,-754"/>
 </g>
 <!-- decisions -->
 <g id="node13" class="node">
 <title>decisions</title>
-<polygon fill="#126e5c" stroke="transparent" points="842.5,-610 842.5,-632 938.5,-632 938.5,-610 842.5,-610"/>
-<text text-anchor="start" x="861.5" y="-619.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">decisions</text>
-<text text-anchor="start" x="847.5" y="-596.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="847.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="847.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">kind</text>
-<text text-anchor="start" x="847.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">item_key</text>
-<text text-anchor="start" x="847.5" y="-508.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">current_version</text>
-<polygon fill="none" stroke="#b3c6cc" points="841.5,-499 841.5,-633 939.5,-633 939.5,-499 841.5,-499"/>
+<polygon fill="#126e5c" stroke="transparent" points="732.5,-610 732.5,-632 828.5,-632 828.5,-610 732.5,-610"/>
+<text text-anchor="start" x="751.5" y="-619.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">decisions</text>
+<text text-anchor="start" x="737.5" y="-596.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="737.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="737.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">kind</text>
+<text text-anchor="start" x="737.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">item_key</text>
+<text text-anchor="start" x="737.5" y="-508.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">current_version</text>
+<polygon fill="none" stroke="#b3c6cc" points="731.5,-499 731.5,-633 829.5,-633 829.5,-499 731.5,-499"/>
 </g>
 <!-- decision_versions&#45;&gt;decisions -->
 <g id="edge7" class="edge">
 <title>decision_versions&#45;&gt;decisions</title>
-<path fill="none" stroke="#537d89" d="M832.69,-731.98C844.96,-701.47 857.69,-668.45 868.12,-640.02"/>
-<polygon fill="#537d89" stroke="#537d89" points="870.49,-640.48 870.59,-633.28 866.02,-638.85 870.49,-640.48"/>
+<path fill="none" stroke="#537d89" d="M837.94,-753.92C828.25,-716.55 816.69,-674.74 806.43,-640.15"/>
+<polygon fill="#537d89" stroke="#537d89" points="808.62,-639.17 804.39,-633.33 804.06,-640.53 808.62,-639.17"/>
 </g>
 <!-- decisions&#45;&gt;projects -->
 <g id="edge8" class="edge">
 <title>decisions&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M888.62,-633.24C886.29,-715.16 882.25,-857.43 879.08,-968.77"/>
-<polygon fill="#537d89" stroke="#537d89" points="876.7,-968.86 878.88,-975.73 881.46,-969 876.7,-968.86"/>
+<path fill="none" stroke="#537d89" d="M781.92,-633.09C784.45,-751.36 789.5,-987 789.5,-987 789.5,-987 921.5,-1020 921.5,-1020 921.5,-1020 925.96,-1031.63 932.42,-1048.5"/>
+<polygon fill="#537d89" stroke="#537d89" points="930.23,-1049.45 934.89,-1054.94 934.68,-1047.74 930.23,-1049.45"/>
 </g>
 <!-- decisions&#45;&gt;decision_versions -->
 <g id="edge9" class="edge">
 <title>decisions&#45;&gt;decision_versions</title>
-<path fill="none" stroke="#537d89" stroke-dasharray="5,2" d="M859.36,-633.28C847.82,-661.15 834.69,-694.28 822.82,-725.38"/>
-<polygon fill="#537d89" stroke="#537d89" points="820.5,-724.78 820.3,-731.98 824.95,-726.47 820.5,-724.78"/>
+<path fill="none" stroke="#537d89" stroke-dasharray="5,2" d="M793.43,-633.33C801.84,-667.18 813.07,-709.17 823.87,-747.34"/>
+<polygon fill="#537d89" stroke="#537d89" points="821.59,-748.03 825.74,-753.92 826.17,-746.73 821.59,-748.03"/>
 </g>
 <!-- embeddings -->
 <g id="node14" class="node">
 <title>embeddings</title>
-<polygon fill="#203c53" stroke="transparent" points="1200.5,-111 1200.5,-133 1315.5,-133 1315.5,-111 1200.5,-111"/>
-<text text-anchor="start" x="1220.5" y="-120.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">embeddings</text>
-<text text-anchor="start" x="1205.5" y="-97.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="1205.5" y="-75.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;evidence_id</text>
-<text text-anchor="start" x="1205.5" y="-53.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;model_revision</text>
-<text text-anchor="start" x="1205.5" y="-31.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;dimensions</text>
-<text text-anchor="start" x="1205.5" y="-9.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">embedding</text>
-<polygon fill="none" stroke="#b3c6cc" points="1199,0 1199,-134 1316,-134 1316,0 1199,0"/>
+<polygon fill="#203c53" stroke="transparent" points="1441.5,-111 1441.5,-133 1556.5,-133 1556.5,-111 1441.5,-111"/>
+<text text-anchor="start" x="1461.5" y="-120.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">embeddings</text>
+<text text-anchor="start" x="1446.5" y="-97.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1446.5" y="-75.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;evidence_id</text>
+<text text-anchor="start" x="1446.5" y="-53.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;model_revision</text>
+<text text-anchor="start" x="1446.5" y="-31.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;dimensions</text>
+<text text-anchor="start" x="1446.5" y="-9.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">embedding</text>
+<polygon fill="none" stroke="#b3c6cc" points="1440,0 1440,-134 1557,-134 1557,0 1440,0"/>
 </g>
 <!-- embeddings&#45;&gt;evidence -->
 <g id="edge10" class="edge">
 <title>embeddings&#45;&gt;evidence</title>
-<path fill="none" stroke="#537d89" d="M1257.5,-134.01C1257.5,-145.65 1257.5,-158.07 1257.5,-170.63"/>
-<polygon fill="#537d89" stroke="#537d89" points="1255.12,-170.81 1257.5,-177.61 1259.88,-170.81 1255.12,-170.81"/>
+<path fill="none" stroke="#537d89" d="M1498.5,-134.01C1498.5,-145.65 1498.5,-158.07 1498.5,-170.63"/>
+<polygon fill="#537d89" stroke="#537d89" points="1496.12,-170.81 1498.5,-177.61 1500.88,-170.81 1496.12,-170.81"/>
 </g>
 <!-- guidelines -->
 <g id="node15" class="node">
 <title>guidelines</title>
-<polygon fill="#203c53" stroke="transparent" points="115.5,-909 115.5,-931 216.5,-931 216.5,-909 115.5,-909"/>
-<text text-anchor="start" x="134" y="-918.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">guidelines</text>
-<text text-anchor="start" x="120.5" y="-895.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="120.5" y="-873.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
-<text text-anchor="start" x="120.5" y="-851.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">origin</text>
-<text text-anchor="start" x="120.5" y="-829.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">rules</text>
-<text text-anchor="start" x="120.5" y="-807.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">confirmed_at</text>
-<text text-anchor="start" x="120.5" y="-785.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">confirmed_by</text>
-<text text-anchor="start" x="120.5" y="-763.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">policy_version</text>
-<text text-anchor="start" x="120.5" y="-741.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">maximum_mode</text>
-<polygon fill="none" stroke="#b3c6cc" points="114,-732 114,-932 217,-932 217,-732 114,-732"/>
+<polygon fill="#203c53" stroke="transparent" points="255.5,-942 255.5,-964 356.5,-964 356.5,-942 255.5,-942"/>
+<text text-anchor="start" x="274" y="-951.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">guidelines</text>
+<text text-anchor="start" x="260.5" y="-928.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="260.5" y="-906.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
+<text text-anchor="start" x="260.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">origin</text>
+<text text-anchor="start" x="260.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">rules</text>
+<text text-anchor="start" x="260.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">confirmed_at</text>
+<text text-anchor="start" x="260.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">confirmed_by</text>
+<text text-anchor="start" x="260.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">policy_version</text>
+<text text-anchor="start" x="260.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">maximum_mode</text>
+<text text-anchor="start" x="260.5" y="-752.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">institutional</text>
+<polygon fill="none" stroke="#b3c6cc" points="254,-743 254,-965 357,-965 357,-743 254,-743"/>
 </g>
 <!-- guidelines&#45;&gt;accounts -->
 <g id="edge12" class="edge">
 <title>guidelines&#45;&gt;accounts</title>
-<path fill="none" stroke="#537d89" d="M217.16,-927.7C222.2,-936.96 225.5,-943 225.5,-943 225.5,-943 716.39,-1347.89 867.05,-1472.17"/>
-<polygon fill="#537d89" stroke="#537d89" points="865.94,-1474.33 872.7,-1476.82 868.96,-1470.66 865.94,-1474.33"/>
+<path fill="none" stroke="#537d89" d="M356.43,-965.2C362.45,-978.23 366.5,-987 366.5,-987 366.5,-987 526.5,-1020 526.5,-1020 526.5,-1020 890.5,-1363 890.5,-1363 890.5,-1363 920.57,-1426.16 945.95,-1479.45"/>
+<polygon fill="#537d89" stroke="#537d89" points="943.95,-1480.78 949.02,-1485.9 948.25,-1478.73 943.95,-1480.78"/>
 </g>
 <!-- guidelines&#45;&gt;projects -->
 <g id="edge13" class="edge">
 <title>guidelines&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M217.16,-927.7C222.2,-936.96 225.5,-943 225.5,-943 225.5,-943 658.5,-976 658.5,-976 658.5,-976 759.4,-1047.94 823.28,-1093.48"/>
-<polygon fill="#537d89" stroke="#537d89" points="822.04,-1095.52 828.96,-1097.53 824.8,-1091.64 822.04,-1095.52"/>
+<path fill="none" stroke="#537d89" d="M356.43,-965.2C362.45,-978.23 366.5,-987 366.5,-987 366.5,-987 921.5,-1020 921.5,-1020 921.5,-1020 925.96,-1031.63 932.42,-1048.5"/>
+<polygon fill="#537d89" stroke="#537d89" points="930.23,-1049.45 934.89,-1054.94 934.68,-1047.74 930.23,-1049.45"/>
 </g>
 <!-- job_results -->
 <g id="node16" class="node">
 <title>job_results</title>
-<polygon fill="#203c53" stroke="transparent" points="533.5,-322 533.5,-344 619.5,-344 619.5,-322 533.5,-322"/>
-<text text-anchor="start" x="543" y="-331.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">job_results</text>
-<text text-anchor="start" x="538.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="538.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
-<text text-anchor="start" x="538.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">payload</text>
-<text text-anchor="start" x="538.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="532.5,-233 532.5,-345 620.5,-345 620.5,-233 532.5,-233"/>
+<polygon fill="#203c53" stroke="transparent" points="774.5,-322 774.5,-344 860.5,-344 860.5,-322 774.5,-322"/>
+<text text-anchor="start" x="784" y="-331.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">job_results</text>
+<text text-anchor="start" x="779.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="779.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
+<text text-anchor="start" x="779.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">payload</text>
+<text text-anchor="start" x="779.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="773.5,-233 773.5,-345 861.5,-345 861.5,-233 773.5,-233"/>
 </g>
 <!-- jobs -->
 <g id="node17" class="node">
 <title>jobs</title>
-<polygon fill="#126e5c" stroke="transparent" points="576.5,-665 576.5,-687 665.5,-687 665.5,-665 576.5,-665"/>
-<text text-anchor="start" x="608" y="-674.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">jobs</text>
-<text text-anchor="start" x="581.5" y="-651.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="581.5" y="-629.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="581.5" y="-607.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">tenant_id</text>
-<text text-anchor="start" x="581.5" y="-585.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">operation</text>
-<text text-anchor="start" x="581.5" y="-563.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">request_id</text>
-<text text-anchor="start" x="581.5" y="-541.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">fingerprint</text>
-<text text-anchor="start" x="581.5" y="-519.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">policy_version</text>
-<text text-anchor="start" x="581.5" y="-497.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">snapshot_id</text>
-<text text-anchor="start" x="581.5" y="-475.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">state</text>
-<text text-anchor="start" x="581.5" y="-453.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="575,-444 575,-688 666,-688 666,-444 575,-444"/>
+<polygon fill="#126e5c" stroke="transparent" points="971.5,-665 971.5,-687 1060.5,-687 1060.5,-665 971.5,-665"/>
+<text text-anchor="start" x="1003" y="-674.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">jobs</text>
+<text text-anchor="start" x="976.5" y="-651.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="976.5" y="-629.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="976.5" y="-607.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">tenant_id</text>
+<text text-anchor="start" x="976.5" y="-585.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">operation</text>
+<text text-anchor="start" x="976.5" y="-563.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">request_id</text>
+<text text-anchor="start" x="976.5" y="-541.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">fingerprint</text>
+<text text-anchor="start" x="976.5" y="-519.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">policy_version</text>
+<text text-anchor="start" x="976.5" y="-497.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">snapshot_id</text>
+<text text-anchor="start" x="976.5" y="-475.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">state</text>
+<text text-anchor="start" x="976.5" y="-453.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="970,-444 970,-688 1061,-688 1061,-444 970,-444"/>
 </g>
 <!-- job_results&#45;&gt;jobs -->
 <g id="edge14" class="edge">
 <title>job_results&#45;&gt;jobs</title>
-<path fill="none" stroke="#537d89" d="M585.35,-345.32C589.59,-371.82 594.86,-404.76 600.02,-437"/>
-<polygon fill="#537d89" stroke="#537d89" points="597.69,-437.53 601.12,-443.87 602.39,-436.78 597.69,-437.53"/>
+<path fill="none" stroke="#537d89" d="M841.67,-345.19C855.65,-377.1 870.5,-411 870.5,-411 870.5,-411 961.5,-444 961.5,-444 961.5,-444 963.64,-448.8 967.08,-456.49"/>
+<polygon fill="#537d89" stroke="#537d89" points="964.99,-457.67 969.94,-462.91 969.34,-455.73 964.99,-457.67"/>
 </g>
 <!-- jobs&#45;&gt;projects -->
 <g id="edge16" class="edge">
 <title>jobs&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M614.98,-688.34C614.12,-707.43 613.5,-721 613.5,-721 613.5,-721 613.5,-943 613.5,-943 613.5,-943 746.85,-1038.54 822.91,-1093.04"/>
-<polygon fill="#537d89" stroke="#537d89" points="821.82,-1095.19 828.74,-1097.21 824.6,-1091.32 821.82,-1095.19"/>
+<path fill="none" stroke="#537d89" d="M974.53,-688.34C968.08,-707.43 963.5,-721 963.5,-721 963.5,-721 963.5,-987 963.5,-987 963.5,-987 964.42,-997.1 965.83,-1012.61"/>
+<polygon fill="#537d89" stroke="#537d89" points="963.48,-1013.02 966.46,-1019.57 968.22,-1012.59 963.48,-1013.02"/>
 </g>
 <!-- snapshots -->
 <g id="node18" class="node">
 <title>snapshots</title>
-<polygon fill="#203c53" stroke="transparent" points="623.5,-865 623.5,-887 709.5,-887 709.5,-865 623.5,-865"/>
-<text text-anchor="start" x="634.5" y="-874.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">snapshots</text>
-<text text-anchor="start" x="628.5" y="-851.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="628.5" y="-829.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="628.5" y="-807.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">title</text>
-<text text-anchor="start" x="628.5" y="-785.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="622.5,-776 622.5,-888 710.5,-888 710.5,-776 622.5,-776"/>
+<polygon fill="#203c53" stroke="transparent" points="972.5,-887 972.5,-909 1058.5,-909 1058.5,-887 972.5,-887"/>
+<text text-anchor="start" x="983.5" y="-896.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">snapshots</text>
+<text text-anchor="start" x="977.5" y="-873.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="977.5" y="-851.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="977.5" y="-829.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">title</text>
+<text text-anchor="start" x="977.5" y="-807.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="971.5,-798 971.5,-910 1059.5,-910 1059.5,-798 971.5,-798"/>
 </g>
 <!-- jobs&#45;&gt;snapshots -->
 <g id="edge15" class="edge">
 <title>jobs&#45;&gt;snapshots</title>
-<path fill="none" stroke="#537d89" d="M641.62,-688.18C646.49,-716.18 651.49,-744.84 655.71,-769.06"/>
-<polygon fill="#537d89" stroke="#537d89" points="653.37,-769.48 656.88,-775.77 658.05,-768.66 653.37,-769.48"/>
+<path fill="none" stroke="#537d89" d="M1015.5,-688.29C1015.5,-723.53 1015.5,-760.56 1015.5,-790.57"/>
+<polygon fill="#537d89" stroke="#537d89" points="1013.12,-790.85 1015.5,-797.65 1017.88,-790.85 1013.12,-790.85"/>
 </g>
 <!-- snapshots&#45;&gt;projects -->
 <g id="edge36" class="edge">
 <title>snapshots&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M692.5,-888C705.5,-915.5 718.5,-943 718.5,-943 718.5,-943 778.95,-1015.46 824.59,-1070.17"/>
-<polygon fill="#537d89" stroke="#537d89" points="822.78,-1071.71 828.96,-1075.41 826.43,-1068.66 822.78,-1071.71"/>
+<path fill="none" stroke="#537d89" d="M1009.44,-910.2C1006.28,-938.99 1002.24,-975.86 998.18,-1012.84"/>
+<polygon fill="#537d89" stroke="#537d89" points="995.8,-1012.73 997.42,-1019.74 1000.53,-1013.24 995.8,-1012.73"/>
 </g>
 <!-- messages -->
 <g id="node19" class="node">
 <title>messages</title>
-<polygon fill="#203c53" stroke="transparent" points="1220.5,-621 1220.5,-643 1317.5,-643 1317.5,-621 1220.5,-621"/>
-<text text-anchor="start" x="1238" y="-630.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">messages</text>
-<text text-anchor="start" x="1225.5" y="-607.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="1225.5" y="-585.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="1225.5" y="-563.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">conversation_id</text>
-<text text-anchor="start" x="1225.5" y="-541.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">speaker</text>
-<text text-anchor="start" x="1225.5" y="-519.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">content</text>
-<text text-anchor="start" x="1225.5" y="-497.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">sent_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="1219,-488 1219,-644 1318,-644 1318,-488 1219,-488"/>
+<polygon fill="#203c53" stroke="transparent" points="1419.5,-621 1419.5,-643 1516.5,-643 1516.5,-621 1419.5,-621"/>
+<text text-anchor="start" x="1437" y="-630.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">messages</text>
+<text text-anchor="start" x="1424.5" y="-607.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1424.5" y="-585.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="1424.5" y="-563.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">conversation_id</text>
+<text text-anchor="start" x="1424.5" y="-541.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">speaker</text>
+<text text-anchor="start" x="1424.5" y="-519.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">content</text>
+<text text-anchor="start" x="1424.5" y="-497.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">sent_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="1418,-488 1418,-644 1517,-644 1517,-488 1418,-488"/>
 </g>
 <!-- messages&#45;&gt;conversations -->
 <g id="edge17" class="edge">
 <title>messages&#45;&gt;conversations</title>
-<path fill="none" stroke="#537d89" d="M1239.89,-644.07C1223.6,-687.95 1203.65,-741.69 1189.33,-780.27"/>
-<polygon fill="#537d89" stroke="#537d89" points="1187.04,-779.6 1186.91,-786.8 1191.5,-781.26 1187.04,-779.6"/>
+<path fill="none" stroke="#537d89" d="M1434.92,-644.02C1413.63,-694.32 1386.45,-758.58 1367.88,-802.48"/>
+<polygon fill="#537d89" stroke="#537d89" points="1365.66,-801.61 1365.2,-808.8 1370.04,-803.47 1365.66,-801.61"/>
 </g>
 <!-- note_tasks -->
 <g id="node20" class="node">
 <title>note_tasks</title>
-<polygon fill="#203c53" stroke="transparent" points="117.5,-588 117.5,-610 203.5,-610 203.5,-588 117.5,-588"/>
-<text text-anchor="start" x="127" y="-597.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">note_tasks</text>
-<text text-anchor="start" x="122.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="122.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;note_id</text>
-<text text-anchor="start" x="122.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;task_id</text>
-<polygon fill="none" stroke="#b3c6cc" points="116.5,-521 116.5,-611 204.5,-611 204.5,-521 116.5,-521"/>
+<polygon fill="#203c53" stroke="transparent" points="264.5,-588 264.5,-610 350.5,-610 350.5,-588 264.5,-588"/>
+<text text-anchor="start" x="274" y="-597.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">note_tasks</text>
+<text text-anchor="start" x="269.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="269.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;note_id</text>
+<text text-anchor="start" x="269.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;task_id</text>
+<polygon fill="none" stroke="#b3c6cc" points="263.5,-521 263.5,-611 351.5,-611 351.5,-521 263.5,-521"/>
 </g>
 <!-- supervision_notes -->
 <g id="node21" class="node">
 <title>supervision_notes</title>
-<polygon fill="#203c53" stroke="transparent" points="235.5,-865 235.5,-887 357.5,-887 357.5,-865 235.5,-865"/>
-<text text-anchor="start" x="240.5" y="-874.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">supervision_notes</text>
-<text text-anchor="start" x="240.5" y="-851.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="240.5" y="-829.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="240.5" y="-807.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">original_text</text>
-<text text-anchor="start" x="240.5" y="-785.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">recorded_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="234.5,-776 234.5,-888 358.5,-888 358.5,-776 234.5,-776"/>
+<polygon fill="#203c53" stroke="transparent" points="493.5,-887 493.5,-909 615.5,-909 615.5,-887 493.5,-887"/>
+<text text-anchor="start" x="498.5" y="-896.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">supervision_notes</text>
+<text text-anchor="start" x="498.5" y="-873.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="498.5" y="-851.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="498.5" y="-829.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">original_text</text>
+<text text-anchor="start" x="498.5" y="-807.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">recorded_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="492.5,-798 492.5,-910 616.5,-910 616.5,-798 492.5,-798"/>
 </g>
 <!-- note_tasks&#45;&gt;supervision_notes -->
 <g id="edge18" class="edge">
 <title>note_tasks&#45;&gt;supervision_notes</title>
-<path fill="none" stroke="#537d89" d="M179.42,-611.03C194.29,-645.62 212.5,-688 212.5,-688 212.5,-688 237.63,-730.77 260.39,-769.53"/>
-<polygon fill="#537d89" stroke="#537d89" points="258.53,-771.05 264.02,-775.71 262.63,-768.64 258.53,-771.05"/>
+<path fill="none" stroke="#537d89" d="M326.78,-611.03C341.94,-645.62 360.5,-688 360.5,-688 360.5,-688 475.5,-721 475.5,-721 475.5,-721 497.22,-757.29 517.88,-791.82"/>
+<polygon fill="#537d89" stroke="#537d89" points="515.92,-793.17 521.45,-797.78 520,-790.73 515.92,-793.17"/>
 </g>
 <!-- tasks -->
 <g id="node22" class="node">
 <title>tasks</title>
-<polygon fill="#203c53" stroke="transparent" points="376.5,-920 376.5,-942 466.5,-942 466.5,-920 376.5,-920"/>
-<text text-anchor="start" x="404.5" y="-929.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">tasks</text>
-<text text-anchor="start" x="381.5" y="-906.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="381.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="381.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">title</text>
-<text text-anchor="start" x="381.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">mandatory</text>
-<text text-anchor="start" x="381.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">due_at</text>
-<text text-anchor="start" x="381.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">state</text>
-<text text-anchor="start" x="381.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">outcome</text>
-<text text-anchor="start" x="381.5" y="-752.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">confirmed_at</text>
-<text text-anchor="start" x="381.5" y="-730.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">review_reason</text>
-<polygon fill="none" stroke="#b3c6cc" points="375.5,-721 375.5,-943 467.5,-943 467.5,-721 375.5,-721"/>
+<polygon fill="#203c53" stroke="transparent" points="375.5,-964 375.5,-986 465.5,-986 465.5,-964 375.5,-964"/>
+<text text-anchor="start" x="403.5" y="-973.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">tasks</text>
+<text text-anchor="start" x="380.5" y="-950.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="380.5" y="-928.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="380.5" y="-906.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">title</text>
+<text text-anchor="start" x="380.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">mandatory</text>
+<text text-anchor="start" x="380.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">due_at</text>
+<text text-anchor="start" x="380.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">state</text>
+<text text-anchor="start" x="380.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">outcome</text>
+<text text-anchor="start" x="380.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">confirmed_at</text>
+<text text-anchor="start" x="380.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">review_reason</text>
+<text text-anchor="start" x="380.5" y="-752.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">area</text>
+<text text-anchor="start" x="380.5" y="-730.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="374.5,-721 374.5,-987 466.5,-987 466.5,-721 374.5,-721"/>
 </g>
 <!-- note_tasks&#45;&gt;tasks -->
 <g id="edge19" class="edge">
 <title>note_tasks&#45;&gt;tasks</title>
-<path fill="none" stroke="#537d89" d="M179.42,-611.03C194.29,-645.62 212.5,-688 212.5,-688 212.5,-688 366.5,-721 366.5,-721 366.5,-721 368.66,-725.33 372.13,-732.27"/>
-<polygon fill="#537d89" stroke="#537d89" points="370.17,-733.66 375.34,-738.67 374.42,-731.53 370.17,-733.66"/>
+<path fill="none" stroke="#537d89" d="M324.91,-611.06C337.48,-642.88 355.12,-687.52 371.82,-729.8"/>
+<polygon fill="#537d89" stroke="#537d89" points="369.68,-730.85 374.39,-736.3 374.1,-729.1 369.68,-730.85"/>
 </g>
 <!-- supervision_notes&#45;&gt;projects -->
 <g id="edge44" class="edge">
 <title>supervision_notes&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M331.5,-888C349,-915.5 366.5,-943 366.5,-943 366.5,-943 658.5,-976 658.5,-976 658.5,-976 759.4,-1047.94 823.28,-1093.48"/>
-<polygon fill="#537d89" stroke="#537d89" points="822.04,-1095.52 828.96,-1097.53 824.8,-1091.64 822.04,-1095.52"/>
+<path fill="none" stroke="#537d89" d="M590.89,-910.22C614.73,-946.39 641.5,-987 641.5,-987 641.5,-987 921.5,-1020 921.5,-1020 921.5,-1020 925.96,-1031.63 932.42,-1048.5"/>
+<polygon fill="#537d89" stroke="#537d89" points="930.23,-1049.45 934.89,-1054.94 934.68,-1047.74 930.23,-1049.45"/>
 </g>
 <!-- tasks&#45;&gt;projects -->
 <g id="edge49" class="edge">
 <title>tasks&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M467.92,-864.52C515.79,-897.03 583.5,-943 583.5,-943 583.5,-943 658.5,-976 658.5,-976 658.5,-976 759.4,-1047.94 823.28,-1093.48"/>
-<polygon fill="#537d89" stroke="#537d89" points="822.04,-1095.52 828.96,-1097.53 824.8,-1091.64 822.04,-1095.52"/>
+<path fill="none" stroke="#537d89" d="M466.5,-949.88C476.68,-970.87 484.5,-987 484.5,-987 484.5,-987 921.5,-1020 921.5,-1020 921.5,-1020 925.96,-1031.63 932.42,-1048.5"/>
+<polygon fill="#537d89" stroke="#537d89" points="930.23,-1049.45 934.89,-1054.94 934.68,-1047.74 930.23,-1049.45"/>
 </g>
 <!-- outbox -->
 <g id="node23" class="node">
 <title>outbox</title>
-<polygon fill="#203c53" stroke="transparent" points="638.5,-322 638.5,-344 724.5,-344 724.5,-322 638.5,-322"/>
-<text text-anchor="start" x="660" y="-331.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">outbox</text>
-<text text-anchor="start" x="643.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="643.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
-<text text-anchor="start" x="643.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
-<text text-anchor="start" x="643.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">sent_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="637.5,-233 637.5,-345 725.5,-345 725.5,-233 637.5,-233"/>
+<polygon fill="#203c53" stroke="transparent" points="879.5,-322 879.5,-344 965.5,-344 965.5,-322 879.5,-322"/>
+<text text-anchor="start" x="901" y="-331.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">outbox</text>
+<text text-anchor="start" x="884.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="884.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
+<text text-anchor="start" x="884.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<text text-anchor="start" x="884.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">sent_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="878.5,-233 878.5,-345 966.5,-345 966.5,-233 878.5,-233"/>
 </g>
 <!-- outbox&#45;&gt;jobs -->
 <g id="edge20" class="edge">
 <title>outbox&#45;&gt;jobs</title>
-<path fill="none" stroke="#537d89" d="M669.23,-345.32C663.35,-371.82 656.04,-404.76 648.89,-437"/>
-<polygon fill="#537d89" stroke="#537d89" points="646.52,-436.71 647.37,-443.87 651.17,-437.74 646.52,-436.71"/>
+<path fill="none" stroke="#537d89" d="M941.21,-345.32C950.21,-371.93 961.4,-405.04 972.35,-437.4"/>
+<polygon fill="#537d89" stroke="#537d89" points="970.1,-438.19 974.53,-443.87 974.61,-436.66 970.1,-438.19"/>
 </g>
 <!-- plan_versions -->
 <g id="node24" class="node">
 <title>plan_versions</title>
-<polygon fill="#203c53" stroke="transparent" points="2.5,-1153 2.5,-1175 97.5,-1175 97.5,-1153 2.5,-1153"/>
-<text text-anchor="start" x="7.5" y="-1162.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">plan_versions</text>
-<text text-anchor="start" x="7.5" y="-1139.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;plan_code</text>
-<text text-anchor="start" x="7.5" y="-1117.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
-<text text-anchor="start" x="7.5" y="-1095.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">features</text>
-<polygon fill="none" stroke="#b3c6cc" points="1,-1086 1,-1176 98,-1176 98,-1086 1,-1086"/>
+<polygon fill="#203c53" stroke="transparent" points="72.5,-1197 72.5,-1219 167.5,-1219 167.5,-1197 72.5,-1197"/>
+<text text-anchor="start" x="77.5" y="-1206.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">plan_versions</text>
+<text text-anchor="start" x="77.5" y="-1183.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;plan_code</text>
+<text text-anchor="start" x="77.5" y="-1161.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
+<text text-anchor="start" x="77.5" y="-1139.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">features</text>
+<polygon fill="none" stroke="#b3c6cc" points="71,-1130 71,-1220 168,-1220 168,-1130 71,-1130"/>
 </g>
 <!-- project_requests -->
 <g id="node25" class="node">
 <title>project_requests</title>
-<polygon fill="#203c53" stroke="transparent" points="1239.5,-920 1239.5,-942 1352.5,-942 1352.5,-920 1239.5,-920"/>
-<text text-anchor="start" x="1244.5" y="-929.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">project_requests</text>
-<text text-anchor="start" x="1244.5" y="-906.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;actor</text>
-<text text-anchor="start" x="1244.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;tenant_id</text>
-<text text-anchor="start" x="1244.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">project_id</text>
-<text text-anchor="start" x="1244.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;operation</text>
-<text text-anchor="start" x="1244.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;scope_id</text>
-<text text-anchor="start" x="1244.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;request_id</text>
-<text text-anchor="start" x="1244.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">fingerprint</text>
-<text text-anchor="start" x="1244.5" y="-752.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">result_version</text>
-<text text-anchor="start" x="1244.5" y="-730.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="1238,-721 1238,-943 1353,-943 1353,-721 1238,-721"/>
+<polygon fill="#203c53" stroke="transparent" points="1415.5,-942 1415.5,-964 1528.5,-964 1528.5,-942 1415.5,-942"/>
+<text text-anchor="start" x="1420.5" y="-951.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">project_requests</text>
+<text text-anchor="start" x="1420.5" y="-928.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;actor</text>
+<text text-anchor="start" x="1420.5" y="-906.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;tenant_id</text>
+<text text-anchor="start" x="1420.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">project_id</text>
+<text text-anchor="start" x="1420.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;operation</text>
+<text text-anchor="start" x="1420.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;scope_id</text>
+<text text-anchor="start" x="1420.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;request_id</text>
+<text text-anchor="start" x="1420.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">fingerprint</text>
+<text text-anchor="start" x="1420.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">result_version</text>
+<text text-anchor="start" x="1420.5" y="-752.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="1414,-743 1414,-965 1529,-965 1529,-743 1414,-743"/>
 </g>
 <!-- project_requests&#45;&gt;accounts -->
 <g id="edge21" class="edge">
 <title>project_requests&#45;&gt;accounts</title>
-<path fill="none" stroke="#537d89" d="M1237.86,-934.05C1159.27,-1071.85 1020.39,-1315.33 951.55,-1436.02"/>
-<polygon fill="#537d89" stroke="#537d89" points="949.43,-1434.94 948.13,-1442.03 953.57,-1437.3 949.43,-1434.94"/>
+<path fill="none" stroke="#537d89" d="M1416.4,-965.2C1409.89,-978.23 1405.5,-987 1405.5,-987 1405.5,-987 1129.92,-1353.36 1022.58,-1496.06"/>
+<polygon fill="#537d89" stroke="#537d89" points="1020.4,-1495 1018.22,-1501.86 1024.21,-1497.86 1020.4,-1495"/>
 </g>
 <!-- project_requests&#45;&gt;projects -->
 <g id="edge22" class="edge">
 <title>project_requests&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M1237.86,-929.07C1232.77,-937.55 1229.5,-943 1229.5,-943 1229.5,-943 1044.5,-976 1044.5,-976 1044.5,-976 975.25,-1038.73 925.15,-1084.12"/>
-<polygon fill="#537d89" stroke="#537d89" points="923.5,-1082.4 920.06,-1088.73 926.69,-1085.93 923.5,-1082.4"/>
+<path fill="none" stroke="#537d89" d="M1416.4,-965.2C1409.89,-978.23 1405.5,-987 1405.5,-987 1405.5,-987 1177.5,-1020 1177.5,-1020 1177.5,-1020 1090.12,-1088.31 1031.75,-1133.94"/>
+<polygon fill="#537d89" stroke="#537d89" points="1030.08,-1132.22 1026.19,-1138.28 1033.01,-1135.97 1030.08,-1132.22"/>
 </g>
 <!-- project_versions -->
 <g id="node26" class="node">
 <title>project_versions</title>
-<polygon fill="#203c53" stroke="transparent" points="1371.5,-898 1371.5,-920 1483.5,-920 1483.5,-898 1371.5,-898"/>
-<text text-anchor="start" x="1376.5" y="-907.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">project_versions</text>
-<text text-anchor="start" x="1376.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="1376.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
-<text text-anchor="start" x="1376.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">name</text>
-<text text-anchor="start" x="1376.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">stage</text>
-<text text-anchor="start" x="1376.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">archived_at</text>
-<text text-anchor="start" x="1376.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">changed_by</text>
-<text text-anchor="start" x="1376.5" y="-752.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">recorded_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="1370.5,-743 1370.5,-921 1484.5,-921 1484.5,-743 1370.5,-743"/>
+<polygon fill="#203c53" stroke="transparent" points="1547.5,-920 1547.5,-942 1659.5,-942 1659.5,-920 1547.5,-920"/>
+<text text-anchor="start" x="1552.5" y="-929.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">project_versions</text>
+<text text-anchor="start" x="1552.5" y="-906.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1552.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;version</text>
+<text text-anchor="start" x="1552.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">name</text>
+<text text-anchor="start" x="1552.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">stage</text>
+<text text-anchor="start" x="1552.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">archived_at</text>
+<text text-anchor="start" x="1552.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">changed_by</text>
+<text text-anchor="start" x="1552.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">recorded_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="1546.5,-765 1546.5,-943 1660.5,-943 1660.5,-765 1546.5,-765"/>
 </g>
 <!-- project_versions&#45;&gt;accounts -->
 <g id="edge23" class="edge">
 <title>project_versions&#45;&gt;accounts</title>
-<path fill="none" stroke="#537d89" d="M1374.7,-921C1366.94,-933.93 1361.5,-943 1361.5,-943 1361.5,-943 1137.5,-1286 1137.5,-1286 1137.5,-1286 1019.04,-1401.85 953.27,-1466.17"/>
-<polygon fill="#537d89" stroke="#537d89" points="951.44,-1464.64 948.24,-1471.09 954.76,-1468.04 951.44,-1464.64"/>
+<path fill="none" stroke="#537d89" d="M1559.48,-943.05C1547.37,-967.26 1537.5,-987 1537.5,-987 1537.5,-987 1275.5,-1330 1275.5,-1330 1275.5,-1330 1105.93,-1457.61 1023.91,-1519.33"/>
+<polygon fill="#537d89" stroke="#537d89" points="1022.16,-1517.67 1018.16,-1523.66 1025.03,-1521.47 1022.16,-1517.67"/>
 </g>
 <!-- project_versions&#45;&gt;projects -->
 <g id="edge24" class="edge">
 <title>project_versions&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M1374.7,-921C1366.94,-933.93 1361.5,-943 1361.5,-943 1361.5,-943 1052.7,-1061.58 926.89,-1109.88"/>
-<polygon fill="#537d89" stroke="#537d89" points="925.81,-1107.75 920.32,-1112.41 927.52,-1112.19 925.81,-1107.75"/>
+<path fill="none" stroke="#537d89" d="M1559.48,-943.05C1547.37,-967.26 1537.5,-987 1537.5,-987 1537.5,-987 1171.57,-1109.85 1032.91,-1156.41"/>
+<polygon fill="#537d89" stroke="#537d89" points="1031.77,-1154.28 1026.08,-1158.7 1033.29,-1158.79 1031.77,-1154.28"/>
 </g>
 <!-- tenants&#45;&gt;accounts -->
 <g id="edge50" class="edge">
 <title>tenants&#45;&gt;accounts</title>
-<path fill="none" stroke="#537d89" d="M885.59,-1409.07C887.69,-1417.38 889.92,-1426.26 892.17,-1435.18"/>
-<polygon fill="#537d89" stroke="#537d89" points="889.91,-1435.98 893.88,-1441.99 894.53,-1434.82 889.91,-1435.98"/>
+<path fill="none" stroke="#537d89" d="M882.06,-1446.95C899.21,-1465.25 919.91,-1487.35 937.9,-1506.54"/>
+<polygon fill="#537d89" stroke="#537d89" points="936.51,-1508.54 942.9,-1511.87 939.99,-1505.28 936.51,-1508.54"/>
 </g>
 <!-- provider_attempts -->
 <g id="node28" class="node">
 <title>provider_attempts</title>
-<polygon fill="#203c53" stroke="transparent" points="390.5,-388 390.5,-410 514.5,-410 514.5,-388 390.5,-388"/>
-<text text-anchor="start" x="395.5" y="-397.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">provider_attempts</text>
-<text text-anchor="start" x="395.5" y="-374.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="395.5" y="-352.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
-<text text-anchor="start" x="395.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;attempt</text>
-<text text-anchor="start" x="395.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">route_id</text>
-<text text-anchor="start" x="395.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">provider_ref</text>
-<text text-anchor="start" x="395.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">status</text>
-<text text-anchor="start" x="395.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">input_tokens</text>
-<text text-anchor="start" x="395.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">output_tokens</text>
-<text text-anchor="start" x="395.5" y="-198.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">cost</text>
-<text text-anchor="start" x="395.5" y="-176.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">currency</text>
-<polygon fill="none" stroke="#b3c6cc" points="389.5,-167 389.5,-411 515.5,-411 515.5,-167 389.5,-167"/>
+<polygon fill="#203c53" stroke="transparent" points="624.5,-388 624.5,-410 748.5,-410 748.5,-388 624.5,-388"/>
+<text text-anchor="start" x="629.5" y="-397.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">provider_attempts</text>
+<text text-anchor="start" x="629.5" y="-374.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="629.5" y="-352.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
+<text text-anchor="start" x="629.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;attempt</text>
+<text text-anchor="start" x="629.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">route_id</text>
+<text text-anchor="start" x="629.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">provider_ref</text>
+<text text-anchor="start" x="629.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">status</text>
+<text text-anchor="start" x="629.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">input_tokens</text>
+<text text-anchor="start" x="629.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">output_tokens</text>
+<text text-anchor="start" x="629.5" y="-198.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">cost</text>
+<text text-anchor="start" x="629.5" y="-176.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">currency</text>
+<polygon fill="none" stroke="#b3c6cc" points="623.5,-167 623.5,-411 749.5,-411 749.5,-167 623.5,-167"/>
 </g>
 <!-- provider_attempts&#45;&gt;ai_routes -->
 <g id="edge27" class="edge">
 <title>provider_attempts&#45;&gt;ai_routes</title>
-<path fill="none" stroke="#537d89" d="M483.74,-411.02C489.85,-434.66 496.12,-458.95 501.83,-481.06"/>
-<polygon fill="#537d89" stroke="#537d89" points="499.58,-481.86 503.58,-487.85 504.18,-480.67 499.58,-481.86"/>
+<path fill="none" stroke="#537d89" d="M683.42,-411.02C682.82,-434.55 682.2,-458.74 681.64,-480.77"/>
+<polygon fill="#537d89" stroke="#537d89" points="679.26,-480.99 681.46,-487.85 684.02,-481.11 679.26,-480.99"/>
 </g>
 <!-- provider_attempts&#45;&gt;jobs -->
 <g id="edge26" class="edge">
 <title>provider_attempts&#45;&gt;jobs</title>
-<path fill="none" stroke="#537d89" d="M515.63,-397.59C520.46,-405.81 523.5,-411 523.5,-411 523.5,-411 566.5,-444 566.5,-444 566.5,-444 568.64,-448.8 572.08,-456.49"/>
-<polygon fill="#537d89" stroke="#537d89" points="569.99,-457.67 574.94,-462.91 574.34,-455.73 569.99,-457.67"/>
+<path fill="none" stroke="#537d89" d="M749.51,-386.51C758.9,-400.89 765.5,-411 765.5,-411 765.5,-411 961.5,-444 961.5,-444 961.5,-444 963.64,-448.8 967.08,-456.49"/>
+<polygon fill="#537d89" stroke="#537d89" points="964.99,-457.67 969.94,-462.91 969.34,-455.73 964.99,-457.67"/>
 </g>
 <!-- quota_periods -->
 <g id="node29" class="node">
@@ -612,136 +615,136 @@
 <!-- subscriptions -->
 <g id="node30" class="node">
 <title>subscriptions</title>
-<polygon fill="#126e5c" stroke="transparent" points="3.5,-909 3.5,-931 96.5,-931 96.5,-909 3.5,-909"/>
-<text text-anchor="start" x="8.5" y="-918.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">subscriptions</text>
-<text text-anchor="start" x="8.5" y="-895.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;tenant_id</text>
-<text text-anchor="start" x="8.5" y="-873.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="8.5" y="-851.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">plan_code</text>
-<text text-anchor="start" x="8.5" y="-829.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">plan_version</text>
-<text text-anchor="start" x="8.5" y="-807.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">provider</text>
-<text text-anchor="start" x="8.5" y="-785.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">external_id</text>
-<text text-anchor="start" x="8.5" y="-763.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">access_until</text>
-<text text-anchor="start" x="8.5" y="-741.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">state</text>
-<polygon fill="none" stroke="#b3c6cc" points="2,-732 2,-932 97,-932 97,-732 2,-732"/>
+<polygon fill="#126e5c" stroke="transparent" points="73.5,-931 73.5,-953 166.5,-953 166.5,-931 73.5,-931"/>
+<text text-anchor="start" x="78.5" y="-940.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">subscriptions</text>
+<text text-anchor="start" x="78.5" y="-917.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;tenant_id</text>
+<text text-anchor="start" x="78.5" y="-895.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="78.5" y="-873.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">plan_code</text>
+<text text-anchor="start" x="78.5" y="-851.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">plan_version</text>
+<text text-anchor="start" x="78.5" y="-829.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">provider</text>
+<text text-anchor="start" x="78.5" y="-807.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">external_id</text>
+<text text-anchor="start" x="78.5" y="-785.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">access_until</text>
+<text text-anchor="start" x="78.5" y="-763.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">state</text>
+<polygon fill="none" stroke="#b3c6cc" points="72,-754 72,-954 167,-954 167,-754 72,-754"/>
 </g>
 <!-- quota_periods&#45;&gt;subscriptions -->
 <g id="edge28" class="edge">
 <title>quota_periods&#45;&gt;subscriptions</title>
-<path fill="none" stroke="#537d89" d="M49.5,-666.05C49.5,-685.29 49.5,-705.53 49.5,-724.98"/>
-<polygon fill="#537d89" stroke="#537d89" points="47.12,-725.03 49.5,-731.83 51.88,-725.03 47.12,-725.03"/>
+<path fill="none" stroke="#537d89" d="M73.79,-666.23C80.19,-692.4 87.13,-720.75 93.62,-747.25"/>
+<polygon fill="#537d89" stroke="#537d89" points="91.33,-747.91 95.26,-753.95 95.95,-746.78 91.33,-747.91"/>
 </g>
 <!-- subscriptions&#45;&gt;plan_versions -->
 <g id="edge39" class="edge">
 <title>subscriptions&#45;&gt;plan_versions</title>
-<path fill="none" stroke="#537d89" d="M49.5,-932.31C49.5,-981.57 49.5,-1038.97 49.5,-1079.18"/>
-<polygon fill="#537d89" stroke="#537d89" points="47.12,-1079.19 49.5,-1085.99 51.88,-1079.19 47.12,-1079.19"/>
+<path fill="none" stroke="#537d89" d="M119.5,-954.18C119.5,-1010.09 119.5,-1077.58 119.5,-1122.91"/>
+<polygon fill="#537d89" stroke="#537d89" points="117.12,-1123.18 119.5,-1129.98 121.88,-1123.18 117.12,-1123.18"/>
 </g>
 <!-- subscriptions&#45;&gt;tenants -->
 <g id="edge40" class="edge">
 <title>subscriptions&#45;&gt;tenants</title>
-<path fill="none" stroke="#537d89" d="M97.24,-926.77C102.22,-936.55 105.5,-943 105.5,-943 105.5,-943 671.9,-1252.35 832.51,-1340.07"/>
-<polygon fill="#537d89" stroke="#537d89" points="831.84,-1342.41 838.95,-1343.58 834.12,-1338.24 831.84,-1342.41"/>
+<path fill="none" stroke="#537d89" d="M167.14,-904.9C202.82,-942.28 245.5,-987 245.5,-987 245.5,-987 668.65,-1282.71 804.82,-1377.88"/>
+<polygon fill="#537d89" stroke="#537d89" points="803.77,-1380.04 810.7,-1381.98 806.49,-1376.14 803.77,-1380.04"/>
 </g>
 <!-- research_links -->
 <g id="node31" class="node">
 <title>research_links</title>
-<polygon fill="#203c53" stroke="transparent" points="719.5,-621 719.5,-643 823.5,-643 823.5,-621 719.5,-621"/>
-<text text-anchor="start" x="727" y="-630.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">research_links</text>
-<text text-anchor="start" x="724.5" y="-607.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="724.5" y="-585.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;from_id</text>
-<text text-anchor="start" x="724.5" y="-563.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;from_version</text>
-<text text-anchor="start" x="724.5" y="-541.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;to_id</text>
-<text text-anchor="start" x="724.5" y="-519.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;to_version</text>
-<text text-anchor="start" x="724.5" y="-497.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;relation</text>
-<polygon fill="none" stroke="#b3c6cc" points="718.5,-488 718.5,-644 824.5,-644 824.5,-488 718.5,-488"/>
+<polygon fill="#203c53" stroke="transparent" points="847.5,-621 847.5,-643 951.5,-643 951.5,-621 847.5,-621"/>
+<text text-anchor="start" x="855" y="-630.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">research_links</text>
+<text text-anchor="start" x="852.5" y="-607.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="852.5" y="-585.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;from_id</text>
+<text text-anchor="start" x="852.5" y="-563.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;from_version</text>
+<text text-anchor="start" x="852.5" y="-541.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;to_id</text>
+<text text-anchor="start" x="852.5" y="-519.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;to_version</text>
+<text text-anchor="start" x="852.5" y="-497.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;relation</text>
+<polygon fill="none" stroke="#b3c6cc" points="846.5,-488 846.5,-644 952.5,-644 952.5,-488 846.5,-488"/>
 </g>
 <!-- research_links&#45;&gt;decision_versions -->
 <g id="edge29" class="edge">
 <title>research_links&#45;&gt;decision_versions</title>
-<path fill="none" stroke="#537d89" d="M770.66,-644.07C771.71,-669.32 773.31,-697.84 775.17,-724.86"/>
-<polygon fill="#537d89" stroke="#537d89" points="772.8,-725.07 775.65,-731.69 777.55,-724.74 772.8,-725.07"/>
+<path fill="none" stroke="#537d89" d="M883.07,-644.02C877.9,-675.66 872.43,-712.82 867.88,-746.97"/>
+<polygon fill="#537d89" stroke="#537d89" points="865.52,-746.7 866.98,-753.75 870.24,-747.32 865.52,-746.7"/>
 </g>
 <!-- research_links&#45;&gt;decision_versions -->
 <g id="edge30" class="edge">
 <title>research_links&#45;&gt;decision_versions</title>
-<path fill="none" stroke="#537d89" d="M782.37,-644.07C784.44,-669.32 786.31,-697.84 787.7,-724.86"/>
-<polygon fill="#537d89" stroke="#537d89" points="785.33,-725.02 788.04,-731.69 790.08,-724.78 785.33,-725.02"/>
+<path fill="none" stroke="#537d89" d="M894.52,-644.02C890.69,-675.66 885.53,-712.82 880.25,-746.97"/>
+<polygon fill="#537d89" stroke="#537d89" points="877.88,-746.67 879.19,-753.75 882.59,-747.4 877.88,-746.67"/>
 </g>
 <!-- sections&#45;&gt;section_versions -->
 <g id="edge33" class="edge">
 <title>sections&#45;&gt;section_versions</title>
-<path fill="none" stroke="#537d89" stroke-dasharray="5,2" d="M971.7,-764.95C980.2,-733.84 989.67,-696.15 997.61,-662.05"/>
-<polygon fill="#537d89" stroke="#537d89" points="999.96,-662.44 999.18,-655.28 995.32,-661.36 999.96,-662.44"/>
+<path fill="none" stroke="#537d89" stroke-dasharray="5,2" d="M1141.92,-786.95C1148.91,-749.85 1156.66,-702.91 1162.63,-661.93"/>
+<polygon fill="#537d89" stroke="#537d89" points="1164.99,-662.21 1163.61,-655.14 1160.28,-661.53 1164.99,-662.21"/>
 </g>
 <!-- sections&#45;&gt;projects -->
 <g id="edge32" class="edge">
 <title>sections&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M932.76,-899.28C927.45,-920.31 921.33,-944.55 915.09,-969.25"/>
-<polygon fill="#537d89" stroke="#537d89" points="912.78,-968.71 913.42,-975.88 917.39,-969.87 912.78,-968.71"/>
+<path fill="none" stroke="#537d89" d="M1096.83,-921.39C1082.64,-954.26 1068.5,-987 1068.5,-987 1068.5,-987 1049.44,-1027.5 1029.06,-1070.81"/>
+<polygon fill="#537d89" stroke="#537d89" points="1026.79,-1070.05 1026.05,-1077.21 1031.1,-1072.07 1026.79,-1070.05"/>
 </g>
 <!-- snapshot_sections -->
 <g id="node33" class="node">
 <title>snapshot_sections</title>
-<polygon fill="#203c53" stroke="transparent" points="743.5,-344 743.5,-366 867.5,-366 867.5,-344 743.5,-344"/>
-<text text-anchor="start" x="748.5" y="-353.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">snapshot_sections</text>
-<text text-anchor="start" x="748.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="748.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;snapshot_id</text>
-<text text-anchor="start" x="748.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;section_id</text>
-<text text-anchor="start" x="748.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">version</text>
-<text text-anchor="start" x="748.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">title</text>
-<text text-anchor="start" x="748.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">position</text>
-<polygon fill="none" stroke="#b3c6cc" points="742.5,-211 742.5,-367 868.5,-367 868.5,-211 742.5,-211"/>
+<polygon fill="#203c53" stroke="transparent" points="984.5,-344 984.5,-366 1108.5,-366 1108.5,-344 984.5,-344"/>
+<text text-anchor="start" x="989.5" y="-353.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">snapshot_sections</text>
+<text text-anchor="start" x="989.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="989.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;snapshot_id</text>
+<text text-anchor="start" x="989.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;section_id</text>
+<text text-anchor="start" x="989.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">version</text>
+<text text-anchor="start" x="989.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">title</text>
+<text text-anchor="start" x="989.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">position</text>
+<polygon fill="none" stroke="#b3c6cc" points="983.5,-211 983.5,-367 1109.5,-367 1109.5,-211 983.5,-211"/>
 </g>
 <!-- snapshot_sections&#45;&gt;section_versions -->
 <g id="edge34" class="edge">
 <title>snapshot_sections&#45;&gt;section_versions</title>
-<path fill="none" stroke="#537d89" d="M850.87,-367.32C864.78,-391.03 876.5,-411 876.5,-411 876.5,-411 947.5,-444 947.5,-444 947.5,-444 953.6,-455.02 962.12,-470.4"/>
-<polygon fill="#537d89" stroke="#537d89" points="960.25,-471.95 965.63,-476.74 964.42,-469.64 960.25,-471.95"/>
+<path fill="none" stroke="#537d89" d="M1081.65,-367.33C1096.2,-399.34 1113.21,-436.76 1128.49,-470.38"/>
+<polygon fill="#537d89" stroke="#537d89" points="1126.34,-471.41 1131.32,-476.61 1130.68,-469.44 1126.34,-471.41"/>
 </g>
 <!-- snapshot_sections&#45;&gt;snapshots -->
 <g id="edge35" class="edge">
 <title>snapshot_sections&#45;&gt;snapshots</title>
-<path fill="none" stroke="#537d89" d="M759.49,-367.32C745.38,-391.03 733.5,-411 733.5,-411 733.5,-411 709.5,-444 709.5,-444 709.5,-444 685.55,-659.55 673.4,-768.92"/>
-<polygon fill="#537d89" stroke="#537d89" points="671,-768.94 672.62,-775.96 675.73,-769.47 671,-768.94"/>
+<path fill="none" stroke="#537d89" d="M1058.07,-367.45C1063.79,-405.8 1069.5,-444 1069.5,-444 1069.5,-444 1069.5,-688 1069.5,-688 1069.5,-688 1051.09,-744.25 1035.77,-791.06"/>
+<polygon fill="#537d89" stroke="#537d89" points="1033.48,-790.4 1033.63,-797.6 1038.01,-791.88 1033.48,-790.4"/>
 </g>
 <!-- sources&#45;&gt;projects -->
 <g id="edge38" class="edge">
 <title>sources&#45;&gt;projects</title>
-<path fill="none" stroke="#537d89" d="M1017.1,-921C1010.87,-933.93 1006.5,-943 1006.5,-943 1006.5,-943 961.6,-1006.61 924.17,-1059.63"/>
-<polygon fill="#537d89" stroke="#537d89" points="922.09,-1058.46 920.11,-1065.38 925.98,-1061.2 922.09,-1058.46"/>
+<path fill="none" stroke="#537d89" d="M1200.82,-943.05C1191.28,-967.26 1183.5,-987 1183.5,-987 1183.5,-987 1091.54,-1071.71 1031.41,-1127.1"/>
+<polygon fill="#537d89" stroke="#537d89" points="1029.45,-1125.68 1026.06,-1132.03 1032.67,-1129.18 1029.45,-1125.68"/>
 </g>
 <!-- suggestions -->
 <g id="node35" class="node">
 <title>suggestions</title>
-<polygon fill="#203c53" stroke="transparent" points="886.5,-366 886.5,-388 974.5,-388 974.5,-366 886.5,-366"/>
-<text text-anchor="start" x="893" y="-375.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">suggestions</text>
-<text text-anchor="start" x="891.5" y="-352.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="891.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
-<text text-anchor="start" x="891.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">job_id</text>
-<text text-anchor="start" x="891.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">section_id</text>
-<text text-anchor="start" x="891.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">base_version</text>
-<text text-anchor="start" x="891.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">proposed</text>
-<text text-anchor="start" x="891.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">state</text>
-<text text-anchor="start" x="891.5" y="-198.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">result_version</text>
-<polygon fill="none" stroke="#b3c6cc" points="885.5,-189 885.5,-389 975.5,-389 975.5,-189 885.5,-189"/>
+<polygon fill="#203c53" stroke="transparent" points="1127.5,-366 1127.5,-388 1215.5,-388 1215.5,-366 1127.5,-366"/>
+<text text-anchor="start" x="1134" y="-375.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">suggestions</text>
+<text text-anchor="start" x="1132.5" y="-352.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="1132.5" y="-330.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;id</text>
+<text text-anchor="start" x="1132.5" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">job_id</text>
+<text text-anchor="start" x="1132.5" y="-286.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">section_id</text>
+<text text-anchor="start" x="1132.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">base_version</text>
+<text text-anchor="start" x="1132.5" y="-242.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">proposed</text>
+<text text-anchor="start" x="1132.5" y="-220.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">state</text>
+<text text-anchor="start" x="1132.5" y="-198.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">result_version</text>
+<polygon fill="none" stroke="#b3c6cc" points="1126.5,-189 1126.5,-389 1216.5,-389 1216.5,-189 1126.5,-189"/>
 </g>
 <!-- suggestions&#45;&gt;section_versions -->
 <g id="edge42" class="edge">
 <title>suggestions&#45;&gt;section_versions</title>
-<path fill="none" stroke="#537d89" d="M955.04,-389.28C962.8,-415.66 971.5,-444.08 979.81,-470.21"/>
-<polygon fill="#537d89" stroke="#537d89" points="977.58,-471.05 981.92,-476.81 982.12,-469.6 977.58,-471.05"/>
+<path fill="none" stroke="#537d89" d="M1165.71,-389.28C1165.41,-415.55 1165.43,-443.84 1165.76,-469.88"/>
+<polygon fill="#537d89" stroke="#537d89" points="1163.38,-470.04 1165.86,-476.81 1168.14,-469.97 1163.38,-470.04"/>
 </g>
 <!-- suggestions&#45;&gt;section_versions -->
 <g id="edge43" class="edge">
 <title>suggestions&#45;&gt;section_versions</title>
-<path fill="none" stroke="#537d89" d="M967.34,-389.28C975.73,-415.66 984.39,-444.08 992,-470.21"/>
-<polygon fill="#537d89" stroke="#537d89" points="989.73,-470.94 993.91,-476.81 994.3,-469.61 989.73,-470.94"/>
+<path fill="none" stroke="#537d89" d="M1178.01,-389.28C1178.35,-415.55 1178.33,-443.84 1177.96,-469.88"/>
+<polygon fill="#537d89" stroke="#537d89" points="1175.57,-469.97 1177.85,-476.81 1180.33,-470.04 1175.57,-469.97"/>
 </g>
 <!-- suggestions&#45;&gt;jobs -->
 <g id="edge41" class="edge">
 <title>suggestions&#45;&gt;jobs</title>
-<path fill="none" stroke="#537d89" d="M886.28,-389.09C880.48,-402.08 876.5,-411 876.5,-411 876.5,-411 709.5,-444 709.5,-444 709.5,-444 690.55,-469.76 670.14,-497.51"/>
-<polygon fill="#537d89" stroke="#537d89" points="668.15,-496.19 666.04,-503.08 671.99,-499.01 668.15,-496.19"/>
+<path fill="none" stroke="#537d89" d="M1128.1,-389.09C1122.41,-402.08 1118.5,-411 1118.5,-411 1118.5,-411 1091.51,-451.36 1065.16,-490.76"/>
+<polygon fill="#537d89" stroke="#537d89" points="1063.08,-489.58 1061.28,-496.56 1067.04,-492.23 1063.08,-489.58"/>
 </g>
 <!-- task_decisions -->
 <g id="node36" class="node">
@@ -757,62 +760,101 @@
 <!-- task_decisions&#45;&gt;decision_versions -->
 <g id="edge45" class="edge">
 <title>task_decisions&#45;&gt;decision_versions</title>
-<path fill="none" stroke="#537d89" d="M447.87,-622.19C463.69,-654.1 480.5,-688 480.5,-688 480.5,-688 718.5,-721 718.5,-721 718.5,-721 720.28,-723.84 723.27,-728.6"/>
-<polygon fill="#537d89" stroke="#537d89" points="721.33,-729.99 726.96,-734.49 725.36,-727.46 721.33,-729.99"/>
+<path fill="none" stroke="#537d89" d="M447.87,-622.19C463.69,-654.1 480.5,-688 480.5,-688 480.5,-688 746.5,-721 746.5,-721 746.5,-721 768.67,-747.13 793.29,-776.15"/>
+<polygon fill="#537d89" stroke="#537d89" points="791.7,-777.95 797.91,-781.59 795.33,-774.87 791.7,-777.95"/>
 </g>
 <!-- task_decisions&#45;&gt;tasks -->
 <g id="edge46" class="edge">
 <title>task_decisions&#45;&gt;tasks</title>
-<path fill="none" stroke="#537d89" d="M420.71,-622.02C420.81,-648.76 420.94,-681.97 421.06,-713.99"/>
-<polygon fill="#537d89" stroke="#537d89" points="418.68,-714.01 421.08,-720.8 423.44,-713.99 418.68,-714.01"/>
+<path fill="none" stroke="#537d89" d="M420.5,-622.14C420.5,-648.51 420.5,-681.39 420.5,-713.99"/>
+<polygon fill="#537d89" stroke="#537d89" points="418.12,-714.14 420.5,-720.94 422.88,-714.14 418.12,-714.14"/>
 </g>
 <!-- task_dependencies -->
 <g id="node37" class="node">
 <title>task_dependencies</title>
-<polygon fill="#203c53" stroke="transparent" points="222.5,-588 222.5,-610 350.5,-610 350.5,-588 222.5,-588"/>
-<text text-anchor="start" x="227.5" y="-597.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">task_dependencies</text>
-<text text-anchor="start" x="227.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="227.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;task_id</text>
-<text text-anchor="start" x="227.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;requires_id</text>
-<polygon fill="none" stroke="#b3c6cc" points="221.5,-521 221.5,-611 351.5,-611 351.5,-521 221.5,-521"/>
+<polygon fill="#203c53" stroke="transparent" points="117.5,-588 117.5,-610 245.5,-610 245.5,-588 117.5,-588"/>
+<text text-anchor="start" x="122.5" y="-597.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">task_dependencies</text>
+<text text-anchor="start" x="122.5" y="-574.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="122.5" y="-552.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;task_id</text>
+<text text-anchor="start" x="122.5" y="-530.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;requires_id</text>
+<polygon fill="none" stroke="#b3c6cc" points="116.5,-521 116.5,-611 246.5,-611 246.5,-521 116.5,-521"/>
 </g>
 <!-- task_dependencies&#45;&gt;tasks -->
 <g id="edge47" class="edge">
 <title>task_dependencies&#45;&gt;tasks</title>
-<path fill="none" stroke="#537d89" d="M303.59,-611.13C325.06,-656.64 358.5,-721 358.5,-721 358.5,-721 364.16,-732.31 372.11,-747.68"/>
-<polygon fill="#537d89" stroke="#537d89" points="370.14,-749.06 375.39,-754 374.37,-746.87 370.14,-749.06"/>
+<path fill="none" stroke="#537d89" d="M202.08,-611.03C221.58,-645.62 247.5,-688 247.5,-688 247.5,-688 357.5,-721 357.5,-721 357.5,-721 363.36,-735.06 371.53,-754.01"/>
+<polygon fill="#537d89" stroke="#537d89" points="369.5,-755.31 374.39,-760.6 373.87,-753.42 369.5,-755.31"/>
 </g>
 <!-- task_dependencies&#45;&gt;tasks -->
 <g id="edge48" class="edge">
 <title>task_dependencies&#45;&gt;tasks</title>
-<path fill="none" stroke="#537d89" d="M315.99,-611.13C337.18,-648.1 363.22,-697.53 372.26,-714.8"/>
-<polygon fill="#537d89" stroke="#537d89" points="370.28,-716.15 375.54,-721.08 374.5,-713.95 370.28,-716.15"/>
+<path fill="none" stroke="#537d89" d="M215.56,-611.03C238.58,-645.62 264.5,-688 264.5,-688 264.5,-688 343.94,-711.83 367.8,-718.99"/>
+<polygon fill="#537d89" stroke="#537d89" points="367.22,-721.3 374.42,-720.98 368.59,-716.74 367.22,-721.3"/>
 </g>
 <!-- usage_entries -->
 <g id="node38" class="node">
 <title>usage_entries</title>
-<polygon fill="#203c53" stroke="transparent" points="138.5,-355 138.5,-377 234.5,-377 234.5,-355 138.5,-355"/>
-<text text-anchor="start" x="143.5" y="-364.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">usage_entries</text>
-<text text-anchor="start" x="143.5" y="-341.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
-<text text-anchor="start" x="143.5" y="-319.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
-<text text-anchor="start" x="143.5" y="-297.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">tenant_id</text>
-<text text-anchor="start" x="143.5" y="-275.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">period_id</text>
-<text text-anchor="start" x="143.5" y="-253.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">units</text>
-<text text-anchor="start" x="143.5" y="-231.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">status</text>
-<text text-anchor="start" x="143.5" y="-209.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">settled_at</text>
-<polygon fill="none" stroke="#b3c6cc" points="137.5,-200 137.5,-378 235.5,-378 235.5,-200 137.5,-200"/>
+<polygon fill="#203c53" stroke="transparent" points="259.5,-355 259.5,-377 355.5,-377 355.5,-355 259.5,-355"/>
+<text text-anchor="start" x="264.5" y="-364.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">usage_entries</text>
+<text text-anchor="start" x="264.5" y="-341.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="264.5" y="-319.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;job_id</text>
+<text text-anchor="start" x="264.5" y="-297.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">tenant_id</text>
+<text text-anchor="start" x="264.5" y="-275.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">period_id</text>
+<text text-anchor="start" x="264.5" y="-253.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">units</text>
+<text text-anchor="start" x="264.5" y="-231.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">status</text>
+<text text-anchor="start" x="264.5" y="-209.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">settled_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="258.5,-200 258.5,-378 356.5,-378 356.5,-200 258.5,-200"/>
 </g>
 <!-- usage_entries&#45;&gt;jobs -->
 <g id="edge52" class="edge">
 <title>usage_entries&#45;&gt;jobs</title>
-<path fill="none" stroke="#537d89" d="M235.71,-320.69C293.18,-356.54 380.5,-411 380.5,-411 380.5,-411 566.5,-444 566.5,-444 566.5,-444 568.64,-448.8 572.08,-456.49"/>
-<polygon fill="#537d89" stroke="#537d89" points="569.99,-457.67 574.94,-462.91 574.34,-455.73 569.99,-457.67"/>
+<path fill="none" stroke="#537d89" d="M356.64,-309.31C443.6,-343.47 615.5,-411 615.5,-411 615.5,-411 961.5,-444 961.5,-444 961.5,-444 963.64,-448.8 967.08,-456.49"/>
+<polygon fill="#537d89" stroke="#537d89" points="964.99,-457.67 969.94,-462.91 969.34,-455.73 964.99,-457.67"/>
 </g>
 <!-- usage_entries&#45;&gt;quota_periods -->
 <g id="edge51" class="edge">
 <title>usage_entries&#45;&gt;quota_periods</title>
-<path fill="none" stroke="#537d89" d="M141.23,-378.24C123.58,-412.65 107.5,-444 107.5,-444 107.5,-444 104.57,-450.12 100.02,-459.6"/>
+<path fill="none" stroke="#537d89" d="M258.32,-327.87C199.1,-373.47 107.5,-444 107.5,-444 107.5,-444 104.57,-450.12 100.02,-459.6"/>
 <polygon fill="#537d89" stroke="#537d89" points="97.79,-458.75 97,-465.91 102.08,-460.81 97.79,-458.75"/>
+</g>
+<!-- workspace -->
+<g id="node39" class="node">
+<title>workspace</title>
+<polygon fill="#203c53" stroke="transparent" points="650.5,-942 650.5,-964 736.5,-964 736.5,-942 650.5,-942"/>
+<text text-anchor="start" x="660" y="-951.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">workspace</text>
+<text text-anchor="start" x="655.5" y="-928.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="655.5" y="-906.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">version</text>
+<text text-anchor="start" x="655.5" y="-884.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">entry</text>
+<text text-anchor="start" x="655.5" y="-862.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">topic</text>
+<text text-anchor="start" x="655.5" y="-840.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">reason</text>
+<text text-anchor="start" x="655.5" y="-818.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">question</text>
+<text text-anchor="start" x="655.5" y="-796.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">objective</text>
+<text text-anchor="start" x="655.5" y="-774.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">method</text>
+<text text-anchor="start" x="655.5" y="-752.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">updated_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="649.5,-743 649.5,-965 737.5,-965 737.5,-743 649.5,-743"/>
+</g>
+<!-- workspace&#45;&gt;projects -->
+<g id="edge53" class="edge">
+<title>workspace&#45;&gt;projects</title>
+<path fill="none" stroke="#537d89" d="M737.58,-944.51C749.17,-968.05 758.5,-987 758.5,-987 758.5,-987 921.5,-1020 921.5,-1020 921.5,-1020 925.96,-1031.63 932.42,-1048.5"/>
+<polygon fill="#537d89" stroke="#537d89" points="930.23,-1049.45 934.89,-1054.94 934.68,-1047.74 930.23,-1049.45"/>
+</g>
+<!-- workspace_requests -->
+<g id="node40" class="node">
+<title>workspace_requests</title>
+<polygon fill="#203c53" stroke="transparent" points="490.5,-599 490.5,-621 627.5,-621 627.5,-599 490.5,-599"/>
+<text text-anchor="start" x="495.5" y="-608.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="white">workspace_requests</text>
+<text text-anchor="start" x="495.5" y="-585.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;project_id</text>
+<text text-anchor="start" x="495.5" y="-563.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">PK &#160;request_id</text>
+<text text-anchor="start" x="495.5" y="-541.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">fingerprint</text>
+<text text-anchor="start" x="495.5" y="-519.2" font-family="DejaVu Sans" font-size="11.00" fill="#21404d">created_at</text>
+<polygon fill="none" stroke="#b3c6cc" points="489,-510 489,-622 628,-622 628,-510 489,-510"/>
+</g>
+<!-- workspace_requests&#45;&gt;workspace -->
+<g id="edge54" class="edge">
+<title>workspace_requests&#45;&gt;workspace</title>
+<path fill="none" stroke="#537d89" d="M584.53,-622.14C602.09,-659.35 625.77,-709.51 646.57,-753.57"/>
+<polygon fill="#537d89" stroke="#537d89" points="644.43,-754.62 649.48,-759.75 648.73,-752.58 644.43,-754.62"/>
 </g>
 </g>
 </svg>

@@ -249,7 +249,7 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
     "auth/callback/google?code=synthetic&state=" +
     encodeURIComponent(url.searchParams.get("state")!);
   const success = await get(callback, stateCookies);
-  assert.equal(success.headers.location, "/akun");
+  assert.equal(success.headers.location, "/beranda");
   const googleCookie = secureCookie(
     success.headers["set-cookie"],
     "__Host-risetku",
@@ -379,6 +379,87 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         version: 1,
       });
 
+      {
+        const url = "/api/v1/projects/" + arifProject.id + "/workspace";
+        const save = (
+          baseVersion: number,
+          change: Record<string, unknown>,
+          headers = arifHeaders(),
+        ) =>
+          app.inject({
+            method: "POST",
+            url,
+            headers,
+            payload: { baseVersion, change },
+          });
+        const start = { kind: "start", entry: "draft" };
+        assert.equal((await save(0, start, raniHeaders())).statusCode, 404);
+        assert.equal(
+          (await save(0, start, { ...arifHeaders(), "x-csrf-token": "bad" }))
+            .statusCode,
+          403,
+        );
+        assert.equal(
+          (await save(0, { ...start, accountId: randomUUID() })).statusCode,
+          422,
+        );
+        const same = arifHeaders();
+        const opened = await save(0, start, same);
+        assert.equal(opened.statusCode, 200, opened.body);
+        assert.equal(opened.json().tasks.length, 7);
+        assert.equal((await save(0, start, same)).json().version, 1);
+        assert.equal((await save(0, start)).statusCode, 409);
+        const draft = {
+          kind: "draft",
+          chapter: "Pendahuluan",
+          body: "Tujuan penelitian",
+        };
+        for (const [i, change] of [
+          draft,
+          { ...draft, body: "Perbaikan" },
+          { kind: "note", body: "Catatan" },
+          {
+            kind: "source",
+            title: "Sumber",
+            author: "Penulis",
+            doi: "10.1234/test",
+          },
+          { kind: "task", id: opened.json().tasks[0].id, outcome: "Hasil" },
+        ].entries()) {
+          const saved = await save(i + 1, change);
+          assert.equal(saved.statusCode, 200, saved.body);
+        }
+        const read = await app.inject({
+          method: "GET",
+          url,
+          headers: arifHeaders(),
+        });
+        assert.equal(read.json().drafts[0].version, 2);
+        assert.equal(read.json().tasks[0].done, true);
+        const dup = await save(6, {
+          kind: "source",
+          title: "Buku",
+          author: "Pengarang",
+          doi: "10.1234/TEST",
+        });
+        assert.equal(dup.json().code, "duplicate_source");
+        const prioritized = await save(6, {
+          kind: "prioritize",
+          id: opened.json().tasks[2].id,
+        });
+        assert.equal(prioritized.json().tasks[2].priority, true);
+        const reopened = await save(7, {
+          kind: "task",
+          id: opened.json().tasks[0].id,
+          outcome: null,
+        });
+        assert.equal(reopened.json().tasks[0].done, false);
+        assert.equal(
+          (await app.inject({ method: "GET", url, headers: raniHeaders() }))
+            .statusCode,
+          404,
+        );
+      }
       // Identical idempotent retry returns 201 with the exact same project ID
       const retry = await app.inject({
         method: "POST",
@@ -491,6 +572,25 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
       assert.equal(archivedRes.json().version, 2);
       assert.equal(archivedRes.json().archived, true);
 
+      assert.equal(
+        (await get("projects/" + arifProject.id + "/workspace", googleCookie))
+          .statusCode,
+        404,
+      );
+      assert.equal(
+        (
+          await app.inject({
+            method: "POST",
+            url: "/api/v1/projects/" + arifProject.id + "/workspace",
+            headers: arifHeaders(),
+            payload: {
+              baseVersion: 8,
+              change: { kind: "note", body: "Arsip" },
+            },
+          })
+        ).statusCode,
+        404,
+      );
       // Idempotent retry of PATCH does not bump version
       const retryPatch = await app.inject({
         method: "PATCH",

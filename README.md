@@ -2,9 +2,13 @@
 
 Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa dapat menelusuri alasan keputusan, memeriksa bukti dan menilai dampak revisi sebelum mengubah proposal.
 
-**Sprint 1.2** · [Lapisan data proyek](database/README.md#data-proyek--sprint-12) menyimpan proyek privat, riwayat, status arsip dan konfirmasi pedoman. Permintaan identik dengan kunci sama menghasilkan satu perubahan. Integrasi HTTP dan halaman proyek dijadwalkan pada S1-04 dan S1-06.
+**Ruang kerja** · Setelah masuk, buka Beranda untuk melanjutkan proyek terakhir atau membuat proyek. Pilih pedoman kampus dan mulai dari ide, topik, sumber, atau draf. Ikhtisar merangkum tugas wajib, hasil yang dikonfirmasi dan prioritas. Materi penelitian tersimpan di PostgreSQL melalui API proyek. Peramban hanya menyimpan ID proyek terakhir per akun. Jalankan `npm run db:up` sebelum menjalankan versi ini agar migrasi 007 diterapkan.
 
-**Sprint 1.1** · [Panduan akun Better Auth](AUTHENTICATION.md). Pendaftaran, verifikasi email, login, pemulihan kata sandi dan pencabutan sesi sudah terhubung ke PostgreSQL. Google dan SMTP memerlukan konfigurasi. Proyek penelitian masih memakai data latihan di peramban.
+Alur manual mencakup referensi yang dimasukkan sendiri, naskah per bagian, catatan bimbingan dan pencetakan. Pembaca PDF, ekspor DOCX dan percakapan Mentor AI masih terpisah dari aplikasi. Pengaturan menampilkan izin AI efektif dan kuota bila tersedia.
+
+**Sprint 1.2** · [Lapisan data proyek](database/README.md#data-proyek--sprint-12) menyimpan proyek privat, riwayat, status arsip dan konfirmasi pedoman. Permintaan identik dengan kunci sama menghasilkan satu perubahan.
+
+**Sprint 1.1** · [Panduan akun Better Auth](AUTHENTICATION.md). Pendaftaran, verifikasi email, login, pemulihan kata sandi dan pencabutan sesi sudah terhubung ke PostgreSQL. Google dan SMTP memerlukan konfigurasi.
 
 ## Python Worker · Sprint 0
 
@@ -34,7 +38,7 @@ Buka [Risetku lokal](http://127.0.0.1:3000) dan [status kesiapan](http://127.0.0
 
 [Panduan API](API_SPECIFICATION.md) · [PDF](docs/api-specification.pdf) · [Katalog interaktif](docs/api.html) · [OpenAPI aplikasi](api/openapi.yaml) · [OpenAPI internal](api/internal.yaml)
 
-Unduh HTML dan buka secara lokal. Cari `previewDecision` untuk menelusuri revisi Arif atau `saveSection` lalu pilih 409 untuk melihat konflik dua tab. Kontrak memisahkan 73 operasi aplikasi dari dua operasi pekerja. Semua contoh sintetis. Rute autentikasi dan sesi sudah tersedia. Rute bisnis lainnya masih berupa kontrak.
+Unduh HTML dan buka secara lokal. Cari `previewDecision` untuk menelusuri revisi Arif atau `saveSection` lalu pilih 409 untuk melihat konflik dua tab. Kontrak memisahkan 75 operasi aplikasi dari dua operasi pekerja. Semua contoh sintetis. Autentikasi, sesi, proyek, izin paket, kebijakan dan penyimpanan ruang kerja sudah tersedia. Katalog juga memuat operasi untuk tahap berikutnya.
 
 ### Validasi dan pembuatan katalog
 

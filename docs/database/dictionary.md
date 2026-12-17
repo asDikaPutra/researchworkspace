@@ -1,6 +1,6 @@
 # Kamus data Risetku
 
-38 tabel di skema `riset`. Dibentuk dari katalog PostgreSQL dengan `tools/database_docs.py`. Kunci, pemeriksaan, nilai bawaan dan indeks mengikuti hasil migrasi. Lihat migrasi 003 dan 005 untuk kebijakan akses.
+40 tabel di skema `riset`. Dibentuk dari katalog PostgreSQL dengan `tools/database_docs.py`. Kunci, pemeriksaan, nilai bawaan dan indeks mengikuti hasil migrasi. Lihat migrasi 003 dan 005 untuk kebijakan akses.
 
 ## accounts
 
@@ -214,6 +214,7 @@ CREATE UNIQUE INDEX evidence_pkey ON riset.evidence USING btree (project_id, id)
 | confirmed_by | uuid | Tidak | — |
 | policy_version | integer | Tidak | — |
 | maximum_mode | text | Tidak | — |
+| institutional | boolean | Ya | false |
 
 ~~~sql
 CHECK ((((confirmed_by IS NULL) AND (policy_version IS NULL) AND (maximum_mode IS NULL)) OR ((confirmed_by IS NOT NULL) AND (confirmed_at IS NOT NULL) AND (maximum_mode IS NOT NULL) AND (policy_version IS NOT NULL) AND (policy_version > 0))))
@@ -350,7 +351,7 @@ CREATE UNIQUE INDEX plan_versions_pkey ON riset.plan_versions USING btree (plan_
 
 ~~~sql
 CHECK ((octet_length(fingerprint) = 32))
-CHECK ((operation = ANY (ARRAY['createProject'::text, 'updateProject'::text, 'confirmGuideline'::text])))
+CHECK ((operation = ANY (ARRAY['createProject'::text, 'updateProject'::text, 'confirmGuideline'::text, 'setPolicy'::text])))
 CHECK ((result_version > 0))
 FOREIGN KEY (actor) REFERENCES accounts(id)
 FOREIGN KEY (tenant_id, project_id) REFERENCES projects(tenant_id, id)
@@ -704,8 +705,11 @@ CREATE UNIQUE INDEX task_dependencies_pkey ON riset.task_dependencies USING btre
 | outcome | text | Tidak | — |
 | confirmed_at | timestamp with time zone | Tidak | — |
 | review_reason | text | Tidak | — |
+| area | text | Ya | 'tinjauan'::text |
+| created_at | timestamp with time zone | Ya | clock_timestamp() |
 
 ~~~sql
+CHECK ((area = ANY (ARRAY['eksplorasi'::text, 'pustaka'::text, 'rancangan'::text, 'naskah'::text, 'tinjauan'::text, 'seminar'::text])))
 CHECK (((state <> 'done'::text) OR ((confirmed_at IS NOT NULL) AND (outcome IS NOT NULL) AND (btrim(outcome) <> ''::text))))
 CHECK ((state = ANY (ARRAY['todo'::text, 'doing'::text, 'blocked'::text, 'review'::text, 'done'::text, 'cancelled'::text, 'archived'::text])))
 FOREIGN KEY (project_id) REFERENCES projects(id)
@@ -751,4 +755,43 @@ FOREIGN KEY (tenant_id, project_id, job_id) REFERENCES jobs(tenant_id, project_i
 PRIMARY KEY (project_id, job_id)
 CREATE INDEX usage_by_period ON riset.usage_entries USING btree (tenant_id, period_id, status)
 CREATE UNIQUE INDEX usage_entries_pkey ON riset.usage_entries USING btree (project_id, job_id)
+~~~
+
+## workspace
+
+| Kolom | Tipe | Wajib | Bawaan |
+| --- | --- | --- | --- |
+| project_id · PK | uuid | Ya | — |
+| version | integer | Ya | 0 |
+| entry | text | Tidak | — |
+| topic | text | Ya | ''::text |
+| reason | text | Ya | ''::text |
+| question | text | Ya | ''::text |
+| objective | text | Ya | ''::text |
+| method | text | Ya | ''::text |
+| updated_at | timestamp with time zone | Ya | now() |
+
+~~~sql
+CHECK ((entry = ANY (ARRAY['idea'::text, 'topic'::text, 'source'::text, 'draft'::text])))
+CHECK ((version >= 0))
+FOREIGN KEY (project_id) REFERENCES projects(id)
+PRIMARY KEY (project_id)
+CREATE UNIQUE INDEX workspace_pkey ON riset.workspace USING btree (project_id)
+~~~
+
+## workspace_requests
+
+| Kolom | Tipe | Wajib | Bawaan |
+| --- | --- | --- | --- |
+| project_id · PK | uuid | Ya | — |
+| request_id · PK | uuid | Ya | — |
+| fingerprint | bytea | Ya | — |
+| created_at | timestamp with time zone | Ya | now() |
+
+~~~sql
+CHECK ((octet_length(fingerprint) = 32))
+FOREIGN KEY (project_id) REFERENCES workspace(project_id)
+PRIMARY KEY (project_id, request_id)
+CREATE INDEX workspace_request_time ON riset.workspace_requests USING btree (created_at)
+CREATE UNIQUE INDEX workspace_requests_pkey ON riset.workspace_requests USING btree (project_id, request_id)
 ~~~

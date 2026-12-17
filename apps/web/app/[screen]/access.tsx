@@ -1,4 +1,5 @@
 "use client";
+import { Art } from "../proyek/art";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { components } from "@risetku/contracts";
@@ -227,7 +228,7 @@ export function Access({ screen }: { screen: Screen }) {
       );
       if (account) return location.replace("/masuk?keluar=1");
       if (action === "google") return location.assign(result.url);
-      if (action === "login") return location.replace(nextPath ?? "/akun");
+      if (action === "login") return location.replace(nextPath ?? "/beranda");
       if (action === "verify-email") return location.replace("/masuk?aktif=1");
       if (action === "reset-password")
         return location.replace("/masuk?pulih=1");
@@ -288,12 +289,12 @@ export function Access({ screen }: { screen: Screen }) {
         <div className="bar wrap">
           <a href="/" aria-label="Risetku beranda">
             <strong>
-              <Glyph kind="book" />
+              <Art name="logo" size={34} />
               Risetku
             </strong>
           </a>
-          <a href="/">
-            Ruang latihan <span aria-hidden="true">→</span>
+          <a href={account ? "/beranda" : "/"}>
+            Beranda <span aria-hidden="true">→</span>
           </a>
         </div>
       </header>
@@ -377,8 +378,8 @@ export function Access({ screen }: { screen: Screen }) {
                   })}
                   .
                 </p>
-                <a className="projects-link" href="/proyek">
-                  Buka proyek saya <span aria-hidden="true">→</span>
+                <a className="projects-link" href="/beranda">
+                  Buka beranda <span aria-hidden="true">→</span>
                 </a>
                 <button
                   className="primary"

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Risetku · Ruang latihan",
+  title: "Risetku · Ruang kerja penelitian",
   description:
-    "Latihan menilai bukti dan merevisi proposal skripsi atau tesis dengan contoh penelitian.",
+    "Kelola topik, pustaka, rancangan dan naskah penelitianmu dalam satu proyek.",
   robots: { index: false, follow: false },
 };
 export default function Layout({ children }: { children: ReactNode }) {

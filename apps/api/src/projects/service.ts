@@ -1,3 +1,4 @@
+import type { ChangeInput } from "./workspace.js";
 import { Inject, Injectable } from "@nestjs/common";
 import type { components } from "@risetku/contracts";
 import { z } from "zod";
@@ -9,6 +10,8 @@ import type { ProjectCursor, Session } from "../project-store.js";
 type Schemas = components["schemas"];
 
 export type ProjectProblemCode =
+  | "duplicate_source"
+  | "workspace_changed"
   | "invalid_request"
   | "unauthenticated"
   | "forbidden"
@@ -139,6 +142,23 @@ export class ProjectsService {
         throw new ProjectError(422, "invalid_input");
     }
     throw error;
+  }
+
+  async workspace(
+    session: Session,
+    id: string,
+    mutation?: { key: string; input: ChangeInput },
+  ) {
+    try {
+      return await this.database.projects.workspace(session, id, mutation);
+    } catch (error) {
+      const { code, message } = pgError(error);
+      if (code === "P0001" && message === "stale_version")
+        throw new ProjectError(409, "workspace_changed");
+      if (code === "P0001" && message === "duplicate_source")
+        throw new ProjectError(409, "duplicate_source");
+      return this.translateError(error, session, id);
+    }
   }
 
   async list(
