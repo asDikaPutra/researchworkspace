@@ -197,6 +197,8 @@ def check():
         req = uuid4()
         job = one(c, reserve, a, period, req)
         assert job == one(c, reserve, a, period, req)
+        with reject(c, "P0001", "project_busy"):
+            one(c, "SELECT update_project(%s,%s,1,'Demo','explore',true)", a, uuid4())
         assert one(c, "SELECT count(*) FROM outbox") == 1
         assert one(c, "SELECT settle_ai(%s,%s,'failed')", a, job) == "released"
         print("PASS DOI, evidence, vector dimensions, AI modes, retry and release")

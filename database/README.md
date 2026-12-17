@@ -17,6 +17,7 @@ for migration in database/migrations/*.sql; do
 done
 python -m pip install 'psycopg[binary]>=3.2,<4'
 python database/tests/test_database.py
+python database/tests/test_projects.py
 ~~~
 
 Bootstrap membuat dua peran pada tingkat klaster. Jalankan hanya satu kali pada klaster baru dengan administrator. Untuk pengujian berikutnya di klaster yang sama, gunakan database kosong baru dan lewati bootstrap. Migrasi dan pengujian mengasumsikan administrator lab dapat memasang ekstensi, memindahkan kepemilikan fungsi, menyemai data serta berganti peran. Jangan jalankan uji ini pada database produksi. Uji meninggalkan data sintetis.
@@ -27,6 +28,7 @@ Bootstrap membuat dua peran pada tingkat klaster. Jalankan hanya satu kali pada 
 | 002_transactions.sql | Menambah fungsi serta pemicu untuk versi, reservasi, finalisasi dan pencabutan. |
 | 003_access.sql | Memasang RLS, membatasi perubahan langsung dan mengalihkan kepemilikan fungsi ke riset_tx. |
 | 004_identity.sql | Akun dan sesi Better Auth, verifikasi, audit, pembatasan percobaan dan pengaitan akun ke tenant. |
+| 005_projects.sql | Menambah versi metadata, riwayat, bukti konfirmasi pedoman dan perlindungan terhadap pengulangan permintaan. |
 
 Gunakan [setup lokal](../ENGINEERING.md) untuk membuat login pengembangan. Terapkan izin minimal di infra/auth-grants.sql setelah peran riset_login tersedia. Jalankan npm run db:test untuk mencakup pengujian identitas.
 
@@ -46,6 +48,28 @@ COMMIT;
 ~~~
 
 Parameter pertama untuk setiap perintah set_config terpisah adalah ID akun hasil verifikasi server, lalu ID proyek terpilih. Jangan izinkan klien mengirim SQL atau menentukan identitas aktor. Batalkan transaksi setelah galat. Gunakan kunci idempotensi dari permintaan asli saat mengulangi transaksi.
+
+## Data proyek · Sprint 1.2
+
+Di NestJS, [ProjectStore](../apps/api/src/project-store.ts) menerima sesi yang baru diverifikasi oleh Better Auth. Setiap operasi berjalan dengan satu koneksi dan konteks lokal sampai commit atau rollback. Endpoint proyek belum dibuka. Data dari ruang latihan tetap terpisah.
+
+| Operasi internal | Hasil |
+| --- | --- |
+| create | Mengambil tenant dari sesi, membuat proyek manual dan menyimpan versi pertama. Mengembalikan UUID proyek. |
+| get | Mengambil metadata milik pemanggil. Proyek asing dan terhapus menghasilkan null. Hak efektif AI harus diperiksa terpisah. |
+| update | Mengunci proyek dan memeriksa baseVersion. Mengembalikan nomor versi metadata baru. Riwayat mencatat nama, tahap, waktu arsip, waktu pencatatan dan aktor. |
+| confirmGuideline | Memerlukan konfirmasi eksplisit dan baseVersion yang mengacu ke policyVersion. Menyimpan asal, aturan, batas mode, waktu server dan aktor. Mengembalikan versi kebijakan baru tanpa mengubah versi metadata. |
+
+Konfirmasi pribadi tidak mengaktifkan AI. Operasi ini terbatas pada proyek manual. Penerapan kebijakan institusi dan paket masuk S1-05. Saat proyek diarsipkan, riwayat metadata tetap tersedia bagi pemilik. Isi penelitian dan pedoman disembunyikan. Untuk memulihkan, kirim nama dan tahap yang sama dengan archived bernilai false. Selesaikan pekerjaan dan reservasi yang belum ditutup sebelum mengarsipkan.
+
+### Pengulangan dan konflik
+
+Gunakan satu UUID per maksud. PostgreSQL menghitung SHA-256 dari parameter bertipe dalam urutan tetap. Ruang kunci mencakup aktor, tenant, operasi dan proyek untuk objek yang telah dibuat. Transaksi yang sama menyimpan hasil dan catatan permintaan. Dua pembuatan identik memakai kunci transaksi yang sama. Operasi pada proyek yang ada mengunci baris proyek. Setiap pengulangan memeriksa kembali akses. Jadwalkan [pembersihan catatan](maintenance/expired-project-requests.sql) dengan peran pemeliharaan setelah 24 jam. Setelah dibersihkan, kunci pembuatan yang lama tidak lagi mencegah duplikasi.
+
+- `P0002` berarti objek tidak tersedia. Hindari mengungkap pemilik atau keberadaan proyek lain.
+- `stale_version` berarti data dasar tertinggal. Pertahankan suntingan pengguna dan baca versi terbaru.
+- `request_conflict` berarti kunci sama dipakai dengan isi berbeda. Gunakan kunci baru hanya untuk maksud baru.
+- `project_busy` menandai pekerjaan aktif atau saldo tertahan. `project_archived` menolak perubahan sebelum pemulihan.
 
 ## Regenerasi dokumentasi
 

@@ -9,7 +9,7 @@ import psycopg
 out = Path("docs/database")
 out.mkdir(parents=True, exist_ok=True)
 groups = {
-    "ownership": "accounts tenants projects guidelines plan_versions subscriptions quota_periods billing_events",
+    "ownership": "accounts tenants projects project_versions project_requests guidelines plan_versions subscriptions quota_periods billing_events",
     "research": "projects decisions decision_versions research_links tasks task_decisions supervision_notes note_tasks task_dependencies",
     "evidence": "projects sections section_versions sources source_versions citations claims claim_evidence evidence embeddings",
     "processing": "projects snapshots snapshot_sections section_versions jobs outbox usage_entries quota_periods ai_routes provider_attempts job_results conversations messages suggestions",
@@ -52,7 +52,7 @@ assert set(tables) == set().union(*groups.values()), "Update diagram groups"
 md = [
     "# Kamus data Risetku",
     "",
-    f"{len(tables)} tabel di skema `riset`. Dibentuk dari katalog PostgreSQL dengan `tools/database_docs.py`. Kunci, pemeriksaan, nilai bawaan dan indeks mengikuti hasil migrasi. Lihat migrasi 003 untuk kebijakan akses.",
+    f"{len(tables)} tabel di skema `riset`. Dibentuk dari katalog PostgreSQL dengan `tools/database_docs.py`. Kunci, pemeriksaan, nilai bawaan dan indeks mengikuti hasil migrasi. Lihat migrasi 003 dan 005 untuk kebijakan akses.",
     "",
 ]
 for t in tables:
@@ -65,6 +65,8 @@ for t in tables:
         ]
     )
     for name, kind, required, default, pk in columns[t]:
+        if default and "\n" in default:
+            default = " ".join(line.strip() for line in default.splitlines() if line.strip())
         md.append(
             f"| {name}{' · PK' if pk else ''} | {kind} | {'Ya' if required else 'Tidak'} | {default or '—'} |"
         )

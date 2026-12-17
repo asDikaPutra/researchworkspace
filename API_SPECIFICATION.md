@@ -172,6 +172,6 @@ Durasi retensi, pengecualian hukum, batas ekspor arsip dan prosedur konfirmasi p
 
 Jalankan `python api/check.py` untuk validasi dua kontrak, contoh JSON, bentuk izin, kasus negatif serta kesesuaian katalog alat dengan TypeScript. Jalankan `python api/build.py` untuk menerbitkan ulang katalog. Instruksi instalasi tersedia di README.
 
-Migrasi 001–004 menyediakan dasar penyimpanan, RLS, versi, saldo dan identitas. Tabel serta transaksi tambahan di atas tetap dibutuhkan. Validasi skema tidak menguji otorisasi saat runtime, keberhasilan transaksi atau mutu akademik. Tambahkan pengujian HTTP dengan dua identitas dan PostgreSQL sebelum pilot.
+Migrasi 001–005 menyediakan dasar penyimpanan, RLS, versi, saldo, identitas dan transaksi proyek. Endpoint proyek masih berupa kontrak. Tabel serta transaksi tambahan di atas tetap dibutuhkan. Validasi skema tidak menguji otorisasi saat runtime, keberhasilan transaksi atau mutu akademik. Tambahkan pengujian HTTP dengan dua identitas dan PostgreSQL sebelum pilot.
 
 **Batas cakupan.** Pilot awal mencakup bantuan satu bagian. Percakapan persisten, tinjauan lintas bagian, latihan seminar, pengelolaan paket berbayar dan webhook vendor menunggu kontrak tersendiri. Perubahan kompatibel dapat menambah operasi. Perubahan yang mematahkan klien memerlukan jalur versi baru dan masa migrasi.

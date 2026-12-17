@@ -6,6 +6,8 @@ import {
   randomUUID,
 } from "node:crypto";
 import test from "node:test";
+import { Pool } from "pg";
+import { ProjectStore } from "../src/project-store.js";
 import { createApp } from "../src/app.js";
 import type { Letter } from "../src/auth/config.js";
 import { Identity } from "../src/auth/identity.js";
@@ -177,7 +179,7 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
   assert.equal((await post("auth/reset-password", reset)).statusCode, 400);
   assert.equal((await get("session", fourth.cookie)).statusCode, 401);
   assert.equal((await post("auth/login", creds)).statusCode, 401);
-  await login(reset.newPassword);
+  const emailLogin = await login(reset.newPassword);
   const google = await post("auth/google", {});
   assert.equal(google.statusCode, 200, google.body);
   const url = new URL(google.json().url);
@@ -249,6 +251,76 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
   assert.equal(
     (await get(callback, stateCookies)).headers.location,
     "/masuk?google=gagal",
+  );
+  await t.test(
+    "ProjectStore isolates two verified accounts on one pooled connection",
+    async () => {
+      const pool = new Pool({
+        host: "127.0.0.1",
+        port: 55432,
+        database,
+        user: "riset_app",
+        password: process.env.RISETKU_DB_PASSWORD,
+        max: 1,
+      });
+      try {
+        const projects = new ProjectStore(pool);
+        const rani = await identity.session(emailLogin.cookie);
+        const arif = await identity.session(googleCookie);
+        assert.ok(rani && arif);
+        const createKey = randomUUID();
+        const data = {
+          name: "Skripsi",
+          degree: "S1",
+          language: "id",
+          stage: "explore",
+        } as const;
+        const id = await projects.create(rani, createKey, data);
+        assert.equal(await projects.create(rani, createKey, data), id);
+        assert.equal(await projects.get(arif, id), null);
+        const update = {
+          baseVersion: 1,
+          name: "Riset",
+          stage: "proposal",
+          archived: false,
+        } as const;
+        await assert.rejects(projects.update(arif, id, randomUUID(), update), {
+          code: "P0002",
+        });
+        assert.equal(await projects.update(rani, id, randomUUID(), update), 2);
+        assert.equal(
+          await projects.confirmGuideline(rani, id, randomUUID(), {
+            baseVersion: 1,
+            confirm: true,
+            guideline: {
+              origin: "Fakultas",
+              maximumMode: "review",
+              rules: "Tinjauan saja.",
+            },
+          }),
+          2,
+        );
+        assert.deepEqual(await projects.get(rani, id), {
+          ...data,
+          id,
+          name: "Riset",
+          stage: "proposal",
+          version: 2,
+          policyVersion: 2,
+          archived: false,
+          aiMode: "manual",
+        });
+        await assert.rejects(projects.update(rani, id, randomUUID(), update), {
+          message: "stale_version",
+        });
+        assert.equal(
+          (await pool.query("SELECT * FROM riset.projects")).rowCount,
+          0,
+        );
+      } finally {
+        await pool.end();
+      }
+    },
   );
   const tokens = await identity.pool.query(
     `SELECT 1 FROM authn.account WHERE "providerId"='google' AND ("accessToken" IS NOT NULL OR "refreshToken" IS NOT NULL OR "idToken" IS NOT NULL)`,

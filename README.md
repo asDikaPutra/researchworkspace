@@ -2,6 +2,8 @@
 
 Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa dapat menelusuri alasan keputusan, memeriksa bukti dan menilai dampak revisi sebelum mengubah proposal.
 
+**Sprint 1.2** · [Lapisan data proyek](database/README.md#data-proyek--sprint-12) menyimpan proyek privat, riwayat, status arsip dan konfirmasi pedoman. Permintaan identik dengan kunci sama menghasilkan satu perubahan. Integrasi HTTP dan halaman proyek dijadwalkan pada S1-04 dan S1-06.
+
 **Sprint 1.1** · [Panduan akun Better Auth](AUTHENTICATION.md). Pendaftaran, verifikasi email, login, pemulihan kata sandi dan pencabutan sesi sudah terhubung ke PostgreSQL. Google dan SMTP memerlukan konfigurasi. Proyek penelitian masih memakai data latihan di peramban.
 
 ## Python Worker · Sprint 0
@@ -10,7 +12,7 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa
 
 Python 3.12 memakai uv, Pydantic, Ruff dan Pytest. Setelah npm ci dan instalasi uv, jalankan `npm run worker:check`, `npm run worker:build` lalu `npm run worker:smoke`. Container sekali jalan hanya memvalidasi pesan pekerjaan sintetis. Implementasi antrean dan ekstraksi PDF dijadwalkan pada S4.
 
-## Implementation Roadmap & Engineering Setup · v0.2
+## Implementation Roadmap & Engineering Setup · v0.3
 
 [Roadmap](IMPLEMENTATION_ROADMAP.md) · [PDF delapan halaman](docs/implementation-roadmap.pdf) · [Instalasi, pengujian dan migrasi](ENGINEERING.md)
 
@@ -58,7 +60,7 @@ Unduh HTML lalu buka di peramban. Sesuaikan templat, tinjau memori aktif dan uji
 
 Unduh simulator HTML lalu buka di peramban untuk mencoba 12 skenario. Gunakan Node.js 24 dan jalankan `node --test ai/*.test.mjs` untuk menguji kebijakan. Simulasi ini memakai data serta penilaian sintetis dan belum terhubung ke model berbayar, PostgreSQL atau editor. Dokumen memisahkan perilaku yang diuji dari kontrak dan migrasi yang masih dibutuhkan.
 
-## Database Design & ERD · v0.1
+## Database Design & ERD · v0.2
 
 [Rancangan](DATABASE_DESIGN.md) · [PDF](docs/database-design.pdf) · [ERD lengkap](docs/database/erd.pdf) · [SVG](docs/database/all.svg) · [Kamus data](docs/database/dictionary.md) · [Migrasi dan uji](database/README.md)
 

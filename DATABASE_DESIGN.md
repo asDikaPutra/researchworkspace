@@ -1,6 +1,6 @@
 # Risetku
 
-**Database Design & ERD v0.1** · PostgreSQL 17 dan pgvector · Rancangan untuk tinjauan
+**Database Design & ERD v0.2** · PostgreSQL 17 dan pgvector · Rancangan untuk tinjauan
 
 Skema awal SaaS individu mendukung satu pelanggan dengan beberapa proyek privat. Tujuan utamanya adalah menjaga pemisahan proyek, mempertahankan alasan revisi dan mencegah penagihan ganda ketika pekerjaan AI diulang.
 
@@ -17,7 +17,7 @@ Skema awal SaaS individu mendukung satu pelanggan dengan beberapa proyek privat.
 | 05–06 | Bagaimana data dilindungi saat terjadi persaingan akses? | RLS, transaksi, konflik dan idempotensi |
 | 07 | Apa yang sudah diuji? | Hasil pengujian dan batas implementasi |
 
-**Hasil pembacaan katalog** · 36 tabel, 214 kolom, 47 kunci asing dan satu tampilan progres. Gambar per bagian menampilkan kunci primer dan relasi antartabel yang dipilih. Panah menuju tabel yang dirujuk. Garis putus-putus menunjukkan pemeriksaan relasi yang bisa ditunda hingga akhir transaksi.
+**Hasil pembacaan katalog** · 38 tabel, 234 kolom, 52 kunci asing dan satu tampilan progres dalam skema riset. Skema authn terpisah. Gambar per bagian menampilkan kunci primer dan relasi antartabel yang dipilih. Panah menuju tabel yang dirujuk. Garis putus-putus menunjukkan pemeriksaan relasi yang bisa ditunda hingga akhir transaksi.
 
 Lihat [ERD lengkap](docs/database/all.svg) untuk semua kolom dan [kamus data](docs/database/dictionary.md) untuk tipe, aturan dan indeks. [Panduan migrasi](database/README.md) memuat urutan eksekusi dan cara mengulang pengujian.
 
@@ -27,9 +27,9 @@ Acuan · [Arsitektur teknis](TECHNICAL_ARCHITECTURE.md), PRD 0.1 hlm. 11–26, [
 
 ![Kepemilikan, langganan dan saldo](docs/database/ownership.svg)
 
-**Akun.** Gabungan penerbit identitas dan subjek OIDC harus unik. Satu akun memiliki maksimal satu ruang pelanggan individu. Identitas penyedia disimpan terpisah dari data akademik. Sandi dan kunci layanan tidak disimpan pada tabel ini.
+**Akun.** Setiap akun Better Auth memakai UUID tetap dan memiliki pasangan penerbit dan subjek yang unik. Satu akun memiliki maksimal satu ruang pelanggan individu. Identitas penyedia disimpan terpisah dari data akademik. Sandi dan kunci layanan tidak disimpan pada tabel ini.
 
-**Proyek.** Satu pelanggan dapat memiliki banyak proyek. Nama kerja, jenjang dan tahap dapat disimpan sebelum ada judul final. Mode awal manual. Pedoman dapat memiliki beberapa versi. API perlu memastikan versi kebijakan selalu mengikuti aturan yang sudah dikonfirmasi.
+**Proyek.** Satu pelanggan dapat memiliki banyak proyek. Riwayat nama kerja, tahap dan pengarsipan memiliki nomor versi tersendiri. Konfirmasi pedoman mencatat aktor, waktu dan batas mode pada versi kebijakan baru. Proyek baru tetap manual.
 
 **Paket.** Langganan terikat ke versi paket tertentu. Periode menyimpan batas unit, reservasi dan penggunaan final. Aturan saldo menjaga ketiganya tetap tidak negatif dan mencegah jumlah reservasi serta pemakaian melebihi batas.
 
@@ -110,6 +110,8 @@ Sebelum produksi, pisahkan identitas penerbit outbox, pekerja, sinkronisasi pemb
 
 | Fungsi SQL | Hasil dan kasus gagal |
 | --- | --- |
+| create_project, update_project | Kunci permintaan pembuatan atau baris proyek. Tulis riwayat dan hasil dalam transaksi yang sama. Periksa versi sebelum menyimpan. |
+| confirm_guideline | Verifikasi konfirmasi eksplisit dan versi kebijakan. Simpan bukti tanpa mengaktifkan AI. |
 | save_section | Kunci bagian, bandingkan versi dasar dan buat revisi. Permintaan identik mengembalikan versi pertama. Tolak teks berbeda dengan kunci sama. |
 | revise_decision | Kunci keputusan. Tambah riwayat dan buka kembali tugas selesai yang terkait. Klien perlu pratinjau baru ketika versi dasar berubah. |
 | reserve_ai | Periksa mode proyek, fitur paket, waktu berlaku dan saldo. Simpan reservasi, pekerjaan dan outbox secara atomik. |
@@ -126,11 +128,12 @@ Indeks tambahan mencakup katalog proyek, status dan tenggat tugas, dampak keputu
 
 ## 07 · Bukti uji dan pekerjaan lanjutan
 
-**Lingkungan lokal** · PostgreSQL 17.12, pgvector 0.8.0, data sintetis dua akun dan empat proyek. Migrasi dijalankan berurutan pada basis data kosong. Uji melakukan transaksi nyata dengan peran runtime dan dua koneksi independen untuk persaingan saldo.
+**Lingkungan lokal** · PostgreSQL 17.12, pgvector 0.8.0, data sintetis dua akun dan empat proyek. Migrasi diuji pada basis data kosong dan dari skema 004 berisi sesi serta proyek sintetis. Uji melakukan transaksi nyata dengan peran runtime dan dua koneksi independen untuk persaingan saldo.
 
 | Kasus | Hasil yang diamati |
 | --- | --- |
 | Isolasi akun dan proyek | Proyek asing serta konten proyek lain tersembunyi. Tanpa konteks transaksi, katalog kosong. Saldo tidak dapat diubah langsung. |
+| Versi proyek | Dua simpan serentak memakai versi yang sama. Satu berhasil dan satu ditolak. Dua pembuatan identik menghasilkan satu proyek. |
 | Editor | Pengulangan identik mendapat versi yang sama. Versi dasar lama dan kunci dengan muatan berbeda ditolak. |
 | Revisi | Siklus prasyarat ditolak. Perubahan populasi menghasilkan 5/8 → 4/8 → 5/8. Teks tetap sama. |
 | Pustaka | DOI duplikat, metadata sebagai bukti, sitasi lintas proyek dan dimensi vektor salah ditolak. |
@@ -142,4 +145,4 @@ Indeks tambahan mencakup katalog proyek, status dan tenggat tugas, dampak keputu
 
 Pengujian ini membuktikan kasus integrasi lokal di atas. Belum ada pengujian beban, peninjauan keamanan menyeluruh, integrasi cloud, pengukuran biaya nyata, atau validasi kualitas AI dengan mahasiswa dan pembimbing.
 
-Tahap berikutnya adalah AI Architecture. Tentukan struktur konteks berversi, bukti yang diizinkan, aturan peralihan penyedia, penyelesaian status tidak pasti dan evaluasi mutu. Lanjutkan dengan kontrak API dan integrasi backend. Sebelum pilot, lengkapi siklus penghapusan, audit, pemulihan dan pengujian akses per fungsi.
+Berikutnya, uji integrasi autentikasi di staging dan hubungkan transaksi proyek ke API. Sebelum pilot, lengkapi siklus penghapusan, audit, pemulihan dan pengujian akses per fungsi.

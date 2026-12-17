@@ -1,6 +1,6 @@
 # Pengembangan lokal Risetku
 
-Panduan Sprint 1.1 untuk Linux, macOS atau WSL2. Lihat [roadmap](IMPLEMENTATION_ROADMAP.md) untuk batas fitur. Aplikasi ini hanya untuk pengembangan dengan data sintetis.
+Panduan Sprint 1.2 untuk Linux, macOS atau WSL2. Lihat [roadmap](IMPLEMENTATION_ROADMAP.md) untuk batas fitur. Aplikasi ini hanya untuk pengembangan dengan data sintetis.
 
 ## Menyiapkan lingkungan
 
@@ -50,7 +50,7 @@ npm run smoke
 ~~~
 
 - **check** memeriksa format, lint, tipe ketiga workspace, kebijakan AI, endpoint kesehatan dan kontrak OpenAPI. Jalankan `npm run format` untuk merapikan sumber aplikasi. YAML adalah acuan skema. Jika sengaja mengubahnya, sertakan hasil regenerasi katalog dalam commit.
-- **db:test** membuat nama database acak di container Compose, menerapkan migrasi dengan urutan nama, menguji autentikasi, isolasi peran, RLS serta transaksi, lalu menghapus database tes tersebut. Skrip memerlukan klaster lokal hasil setup dengan peran bootstrap. Jangan arahkan ke lingkungan bersama.
+- **db:test** memeriksa pembaruan skema Sprint 1.1 dengan sesi dan proyek sintetis lalu menjalankan ulang pembaruan. Database kosong terpisah menguji autentikasi, isolasi peran, RLS, pengulangan, konkurensi, dan transaksi. Kedua database tes dihapus setelah pengujian. Skrip memerlukan klaster lokal hasil setup dengan peran bootstrap. Jangan arahkan ke lingkungan bersama.
 - **build** menghasilkan dist API dan .next web. **smoke** menjalankan kedua hasil build sementara, memeriksa live, ready, sesi anonim, halaman masuk, beranda, aset latihan serta respons 404 jalur internal, lalu menutup keduanya. Gunakan `npm start` untuk menjalankan hasil build secara lokal lebih lama.
 - **generate** juga menyalin prototipe dan dua simulator ke public/lab. Edit sumber di prototype atau ai, lalu jalankan generator terkait di [panduan AI](ai/README.md) dan ulangi `npm run generate`. Jangan mengedit salinan di public/lab.
 
@@ -69,7 +69,7 @@ GitHub Actions menjalankan pemeriksaan ini pada job worker terpisah. Perintah np
 
 ## Mengelola migrasi
 
-Perintah db:up menyusun infra/local.sql dari bootstrap, migrasi berurutan dan skrip peran lokal. PostgreSQL menjalankannya saat inisialisasi volume baru. Pada volume Sprint 0, cadangkan data terlebih dahulu dan jalankan ulang setup. Setelah Compose siap, db:up menerapkan migrasi 004 beserta peran autentikasi dalam satu transaksi jika skema authn belum ada. Pertahankan sandi lama. Gunakan nomor migrasi berikutnya untuk perubahan baru dan uji pada salinan volume sebelum penerapan.
+Perintah db:up menyusun infra/local.sql dari bootstrap, migrasi berurutan dan skrip peran lokal. PostgreSQL menjalankannya saat inisialisasi volume baru. Pada volume Sprint 0, cadangkan data terlebih dahulu dan jalankan ulang setup. Setelah Compose siap, db:up menerapkan migrasi 004 beserta peran autentikasi dalam satu transaksi jika skema authn belum ada. Untuk volume Sprint 1.1, jalankan `npm ci`, `npm run setup`, lalu `npm run db:up` setelah membuat cadangan. Skrip [upgrade-db](tools/upgrade-db.mjs) menerapkan 005 jika tabel project_versions belum ada. Metadata proyek yang belum dihapus menjadi versi 1. Aktor lama yang tidak diketahui tetap kosong. Pedoman dan sesi yang ada dipertahankan. Jika 005 gagal, transaksi dibatalkan. Hentikan API dan selidiki kegagalan sebelum mengulang. Pertahankan sandi lama. Gunakan nomor migrasi berikutnya untuk perubahan baru dan uji pada salinan volume sebelum penerapan.
 
 ### Jika pemeriksaan gagal
 

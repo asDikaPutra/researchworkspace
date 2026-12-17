@@ -1,6 +1,6 @@
 # Kamus data Risetku
 
-36 tabel di skema `riset`. Dibentuk dari katalog PostgreSQL dengan `tools/database_docs.py`. Kunci, pemeriksaan, nilai bawaan dan indeks mengikuti hasil migrasi. Lihat migrasi 003 untuk kebijakan akses.
+38 tabel di skema `riset`. Dibentuk dari katalog PostgreSQL dengan `tools/database_docs.py`. Kunci, pemeriksaan, nilai bawaan dan indeks mengikuti hasil migrasi. Lihat migrasi 003 dan 005 untuk kebijakan akses.
 
 ## accounts
 
@@ -211,12 +211,20 @@ CREATE UNIQUE INDEX evidence_pkey ON riset.evidence USING btree (project_id, id)
 | origin | text | Ya | — |
 | rules | jsonb | Ya | — |
 | confirmed_at | timestamp with time zone | Tidak | — |
+| confirmed_by | uuid | Tidak | — |
+| policy_version | integer | Tidak | — |
+| maximum_mode | text | Tidak | — |
 
 ~~~sql
+CHECK ((((confirmed_by IS NULL) AND (policy_version IS NULL) AND (maximum_mode IS NULL)) OR ((confirmed_by IS NOT NULL) AND (confirmed_at IS NOT NULL) AND (maximum_mode IS NOT NULL) AND (policy_version IS NOT NULL) AND (policy_version > 0))))
+CHECK ((maximum_mode = ANY (ARRAY['manual'::text, 'review'::text, 'draft'::text])))
 CHECK ((version > 0))
+FOREIGN KEY (confirmed_by) REFERENCES accounts(id)
 FOREIGN KEY (project_id) REFERENCES projects(id)
 PRIMARY KEY (project_id, version)
+UNIQUE (project_id, policy_version)
 CREATE UNIQUE INDEX guidelines_pkey ON riset.guidelines USING btree (project_id, version)
+CREATE UNIQUE INDEX guidelines_project_id_policy_version_key ON riset.guidelines USING btree (project_id, policy_version)
 ~~~
 
 ## job_results
@@ -326,6 +334,51 @@ PRIMARY KEY (plan_code, version)
 CREATE UNIQUE INDEX plan_versions_pkey ON riset.plan_versions USING btree (plan_code, version)
 ~~~
 
+## project_requests
+
+| Kolom | Tipe | Wajib | Bawaan |
+| --- | --- | --- | --- |
+| actor · PK | uuid | Ya | — |
+| tenant_id · PK | uuid | Ya | — |
+| project_id | uuid | Ya | — |
+| operation · PK | text | Ya | — |
+| scope_id · PK | uuid | Ya | CASE WHEN (operation = 'createProject'::text) THEN tenant_id ELSE project_id END |
+| request_id · PK | uuid | Ya | — |
+| fingerprint | bytea | Ya | — |
+| result_version | integer | Ya | — |
+| created_at | timestamp with time zone | Ya | clock_timestamp() |
+
+~~~sql
+CHECK ((octet_length(fingerprint) = 32))
+CHECK ((operation = ANY (ARRAY['createProject'::text, 'updateProject'::text, 'confirmGuideline'::text])))
+CHECK ((result_version > 0))
+FOREIGN KEY (actor) REFERENCES accounts(id)
+FOREIGN KEY (tenant_id, project_id) REFERENCES projects(tenant_id, id)
+PRIMARY KEY (actor, tenant_id, operation, scope_id, request_id)
+CREATE INDEX project_requests_age ON riset.project_requests USING btree (created_at)
+CREATE UNIQUE INDEX project_requests_pkey ON riset.project_requests USING btree (actor, tenant_id, operation, scope_id, request_id)
+~~~
+
+## project_versions
+
+| Kolom | Tipe | Wajib | Bawaan |
+| --- | --- | --- | --- |
+| project_id · PK | uuid | Ya | — |
+| version · PK | integer | Ya | — |
+| name | text | Ya | — |
+| stage | text | Ya | — |
+| archived_at | timestamp with time zone | Tidak | — |
+| changed_by | uuid | Tidak | — |
+| recorded_at | timestamp with time zone | Ya | clock_timestamp() |
+
+~~~sql
+CHECK ((version > 0))
+FOREIGN KEY (changed_by) REFERENCES accounts(id)
+FOREIGN KEY (project_id) REFERENCES projects(id)
+PRIMARY KEY (project_id, version)
+CREATE UNIQUE INDEX project_versions_pkey ON riset.project_versions USING btree (project_id, version)
+~~~
+
 ## projects
 
 | Kolom | Tipe | Wajib | Bawaan |
@@ -342,16 +395,19 @@ CREATE UNIQUE INDEX plan_versions_pkey ON riset.plan_versions USING btree (plan_
 | archived_at | timestamp with time zone | Tidak | — |
 | deleted_at | timestamp with time zone | Tidak | — |
 | created_at | timestamp with time zone | Ya | now() |
+| version | integer | Ya | 1 |
 
 ~~~sql
 CHECK ((ai_mode = ANY (ARRAY['manual'::text, 'review'::text, 'draft'::text])))
 CHECK ((degree = ANY (ARRAY['S1'::text, 'S2'::text])))
 CHECK ((btrim(name) <> ''::text))
 CHECK ((policy_version > 0))
+CHECK ((version > 0))
 FOREIGN KEY (tenant_id) REFERENCES tenants(id)
 PRIMARY KEY (id)
 UNIQUE (tenant_id, id)
 CREATE INDEX projects_catalog ON riset.projects USING btree (tenant_id, created_at DESC) WHERE (deleted_at IS NULL)
+CREATE INDEX projects_page ON riset.projects USING btree (tenant_id, ((archived_at IS NOT NULL)), created_at DESC, id DESC) WHERE (deleted_at IS NULL)
 CREATE UNIQUE INDEX projects_pkey ON riset.projects USING btree (id)
 CREATE UNIQUE INDEX projects_tenant_id_id_key ON riset.projects USING btree (tenant_id, id)
 ~~~
