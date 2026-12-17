@@ -1,0 +1,29 @@
+digraph G {
+graph [bgcolor="transparent" ranksep=".38" nodesep=".32" pad=.1]
+node [shape=box style="rounded,filled" fontname="DejaVu Sans" fontsize=12 fillcolor="#eef4f8" color="#b2cbd5" fontcolor="#17384c" margin=".14,.12"]
+edge [arrowsize=.68 color="#668493" fontname="DejaVu Sans" fontsize=10 fontcolor="#335b6b"]
+client [label="Mahasiswa · Peramban" fillcolor="#153e50" fontcolor=white]
+lb [label="HTTPS · Penyeimbang beban"]
+web [label="Next.js\nTampilan web"]
+api [label="NestJS + Fastify\nAPI tanpa status sesi lokal" fillcolor="#d8f6e9"]
+external [label="Identitas · OIDC\nPembayaran · Sandbox"]
+db [label="PostgreSQL + pgvector\nTransaksi, versi, outbox" fillcolor="#fff0ce"]
+relay [label="Penerbit outbox"]
+files [label="Penyimpanan privat\nPDF dan hasil ekspor" fillcolor="#fff0ce"]
+queues [label="Antrean terpisah beserta antrean gagal"]
+ai [label="Pekerja AI\nKebijakan dan adaptor" fillcolor="#e5e2fa"]
+pdf [label="Pekerja PDF\nEkstraksi dan indeks" fillcolor="#d8f6e9"]
+export [label="Pekerja ekspor\nDOCX dan PDF" fillcolor="#d8f6e9"]
+vendors [label="OpenAI · Anthropic · Google\nSesuai izin dan jenis tugas" fillcolor="#e5e2fa"]
+client -> lb
+lb -> web [label=" halaman"]
+lb -> api [label=" /api/v1"]
+external -> api [dir=both]
+api -> db [dir=both]
+api -> files [dir=both]
+db -> relay -> queues
+queues -> {ai pdf export}
+ai -> vendors [dir=both]
+{rank=same web api external}
+{rank=same db files}
+}

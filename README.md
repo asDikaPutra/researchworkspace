@@ -4,6 +4,12 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa
 
 **Tahap proyek** · Perancangan produk. Repositori ini memuat rancangan dan prototipe interaktif lokal. Layanan produksi dan uji pengguna masih perlu dikerjakan.
 
+## Arsitektur teknis · Usulan v0.1
+
+[Baca rancangan](TECHNICAL_ARCHITECTURE.md) · [Dokumen PDF](docs/technical-architecture.pdf) · [Diagram](docs/architecture/system.svg) · [Simulasi kapasitas dan biaya](docs/architecture/capacity.html)
+
+Rancangan SaaS berlangganan memakai Next.js, API NestJS dengan Fastify, PostgreSQL dan antrean pekerja terpisah untuk AI, PDF serta ekspor. Unduh HTML simulasi dan buka di peramban untuk mencoba asumsi kapasitas atau biaya per rute AI. Nilai awal hanya ilustrasi. Layanan ini belum terpasang pada prototipe.
+
 ## UI/UX · Risetku v0.1
 
 [Panduan desain](DESIGN.md) · [Kode prototipe](prototype/) · [Pratinjau PDF](docs/risetku-ui.pdf)

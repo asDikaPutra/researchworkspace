@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risetku · Simulasi kapasitas dan biaya AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:38px 22px;max-width:1140px;color:#19374a;background:#f4f8f7;font:16px/1.55 system-ui,sans-serif}
+header,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(27px,4.5vw,44px);line-height:1.15;letter-spacing:-.04em}
+h2{font-size:21px}
+header{color:#086c50;font-weight:800;letter-spacing:.08em;margin-bottom:20px}
+p,small{color:#456271}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px}
+article,details{background:white;border:1px solid #d8e6e1;border-radius:20px;padding:22px;min-width:0}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;font-size:15px;font-weight:600}
+input,button{border:1px solid #acbfbc;border-radius:9px;background:white;color:#19374a;font:inherit;padding:9px 11px}
+input{width:118px;text-align:right}
+input:invalid{border-color:#b94b22}
+button{cursor:pointer;font-weight:700;font-size:14px}
+:focus-visible{outline:3px solid #3585d0;outline-offset:2px}
+output{display:block;color:#125a49;background:#e1f7ed;border-radius:12px;margin-top:18px;padding:17px;overflow-wrap:anywhere}
+output strong{display:block;font-size:clamp(21px,3vw,29px);letter-spacing:-.04em}
+output.warn{background:#fff2df;color:#814919}
+details{margin-top:18px}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:12px}
+meter{display:block;width:100%;height:16px;margin:10px 0}
+@media(max-width:450px){body{padding:18px 12px}article{padding:16px}input{width:99px}}
+</style>
+<body>
+<header>RISETKU　/　SIMULASI <button form="sim" type="reset">Atur ulang</button></header>
+<h1>Kapasitas antrean dan biaya AI</h1>
+<p>Ubah angka untuk menguji skenario. Seluruh nilai awal adalah contoh perhitungan, tanpa tarif vendor atau anggaran yang sudah disepakati. Kalkulator berjalan di perangkat Anda.</p>
+<form id="sim" class="grid">
+<article><h2>01　Satu antrean pekerjaan</h2>
+<p>Gunakan satu jenis pekerjaan, misalnya ekstraksi PDF. Satu slot menangani satu pekerjaan pada satu waktu.</p>
+<label>Pekerjaan masuk per menit <input id="rate" type="number" value="12" required min="0" step="any" max="1000000"></label>
+<label>Durasi rata-rata dalam detik <input id="duration" type="number" value="20" required min="0.001" step="any" max="86400"></label>
+<label>Target penggunaan slot (%) <input id="util" type="number" value="70" required min="1" max="99"></label>
+<label>Slot per pekerja <input id="slots" type="number" value="2" min="1" max="10000" required></label>
+<label>Pekerja yang tersedia <input id="live" type="number" value="2" min="0" max="100000" required></label>
+<output id="pool" aria-live="polite"></output>
+</article>
+<article><h2>02　Satu rute AI per bulan</h2>
+<p>Masukkan nilai rata-rata satu pasangan model dan penyedia. Hitung terpisah untuk setiap rute lalu jumlahkan biayanya.</p>
+<label>Pelanggan yang memakai rute ini <input id="sub" type="number" min="0" max="100000000" value="100" required></label>
+<label>Panggilan berbiaya per pelanggan <input id="calls" type="number" min="0" max="1000000" step="any" value="40" required></label>
+<label>Token masukan per panggilan <input id="tin" type="number" min="0" max="10000000" value="3000" required></label>
+<label>Token keluaran per panggilan <input id="tout" type="number" min="0" max="10000000" value="750" required></label>
+<label>Rp per sejuta token masukan <input id="pin" type="number" min="0" max="10000000000" step="any" value="30000" required></label>
+<label>Rp per sejuta token keluaran <input id="pout" type="number" min="0" max="10000000000" step="any" value="120000" required></label>
+<output id="cost" aria-live="polite"></output>
+</article></form>
+<details open><summary>Asumsi dan batas penggunaan</summary>
+<p><b>Kapasitas.</b> Bagi hasil kali kedatangan per menit dan durasi dalam detik dengan 60 kali target penggunaan dalam pecahan. Bulatkan ke atas untuk slot minimum, lalu bagi dengan slot per pekerja dan bulatkan lagi. Ini kebutuhan rata-rata pada beban stabil. Ukur latensi p95, lonjakan, antrean tertua, memori dan batas koneksi sebelum mengubah jumlah pekerja.</p>
+<p><b>Biaya.</b> Kalikan token masukan dan keluaran dengan tarifnya masing-masing, jumlahkan lalu bagi sejuta. Kalikan dengan semua panggilan berbiaya termasuk percobaan ulang yang ditagih penyedia. Harga dibulatkan untuk tampilan. Belum mencakup biaya tetap, cache dengan tarif berbeda, pencarian, penyimpanan, pajak, atau pemrosesan pembayaran.</p>
+</details>
+<script>
+const el=id=>document.getElementById(id);
+const v=id=>el(id).valueAsNumber;
+const number=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2});
+const rp=n=>'Rp'+number(n);
+function update(){
+ const pool=el('pool'),cost=el('cost');
+ const valid=target=>target.closest('article').querySelector('input:invalid')===null;
+ if(valid(pool)){
+ const required=Math.ceil(v('rate')*v('duration')/(.6*v('util')));
+ const workers=Math.ceil(required/v('slots'));
+ const current=v('live')*v('slots')*60/v('duration')*v('util')/100;
+ const deficit=Math.max(0,workers-v('live'));
+ pool.className=deficit?'warn':'';
+ pool.innerHTML='<strong>'+number(workers)+' pekerja diperlukan</strong>'+number(required)+' slot minimum. '+(deficit?'Perlu '+number(deficit)+' pekerja tambahan.':'Kapasitas saat ini mencukupi dalam simulasi.')+'<meter aria-label="Pekerja tersedia dibanding kebutuhan" min="0" max="'+Math.max(1,workers,v('live'))+'" value="'+v('live')+'"></meter>Kapasitas saat ini pada target penggunaan sekitar '+number(current)+' pekerjaan per menit.';
+ }else pool.textContent='Periksa isian kapasitas. Target penggunaan harus 1–99%.';
+ if(valid(cost)){
+ const per=(v('tin')*v('pin')+v('tout')*v('pout'))/1000000;
+ cost.innerHTML='<strong>'+rp(v('sub')*v('calls')*per)+' per bulan</strong>'+rp(per)+' per panggilan · '+rp(v('calls')*per)+' per pelanggan pengguna rute.';
+ }else cost.textContent='Lengkapi semua isian dengan nilai yang valid.';
+}
+el('sim').oninput=update;
+el('sim').onreset=()=>setTimeout(update,0);
+el('sim').onsubmit=e=>e.preventDefault();
+update();
+</script></body></html>
