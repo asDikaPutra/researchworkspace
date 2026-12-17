@@ -15,6 +15,10 @@ const input = [
   "\\if :upgrade_projects",
   read("database/migrations/005_projects.sql"),
   "\\endif",
+  "SELECT to_regprocedure('riset.set_policy(uuid,uuid,integer,text,boolean,text,text,text)') IS NULL AS upgrade_policy \\gset",
+  "\\if :upgrade_policy",
+  read("database/migrations/006_policy.sql"),
+  "\\endif",
 ].join("\n");
 if (process.argv.includes("--sql")) {
   process.stdout.write(input);

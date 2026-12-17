@@ -17,24 +17,34 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
   assert.match(database ?? "", /^check_[0-9a-f]{32}$/);
   const letters: Letter[] = [];
   const origin = "https://app.example.org";
-  const app = await createApp({
-    origin,
-    secret: randomBytes(32).toString("hex"),
-    database: {
+  const app = await createApp(
+    {
+      origin,
+      secret: randomBytes(32).toString("hex"),
+      database: {
+        host: "127.0.0.1",
+        port: 55432,
+        database,
+        user: "riset_login",
+        password: process.env.RISETKU_AUTH_DB_PASSWORD,
+      },
+      google: {
+        clientId: "test.apps.googleusercontent.com",
+        clientSecret: "synthetic",
+      },
+      deliver: async (letter) => {
+        letters.push(letter);
+      },
+    },
+    {
       host: "127.0.0.1",
       port: 55432,
       database,
-      user: "riset_login",
-      password: process.env.RISETKU_AUTH_DB_PASSWORD,
+      user: "riset_app",
+      password: process.env.RISETKU_DB_PASSWORD,
+      max: 1,
     },
-    google: {
-      clientId: "test.apps.googleusercontent.com",
-      clientSecret: "synthetic",
-    },
-    deliver: async (letter) => {
-      letters.push(letter);
-    },
-  });
+  );
   t.after(() => app.close());
   await app.init();
   const identity = app.get(Identity);
@@ -320,6 +330,352 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
       } finally {
         await pool.end();
       }
+    },
+  );
+  await t.test(
+    "Projects HTTP API isolates two accounts, enforces idempotency, versions and archiving",
+    async () => {
+      const arifSessionRes = await get("session", googleCookie);
+      assert.equal(arifSessionRes.statusCode, 200);
+      const arifHeaders = (key = randomUUID()) => ({
+        origin,
+        cookie: googleCookie,
+        "x-csrf-token": arifSessionRes.json().csrfToken as string,
+        "idempotency-key": key,
+        "content-type": "application/json",
+      });
+      const raniHeaders = (key = randomUUID()) => ({
+        origin,
+        cookie: emailLogin.cookie,
+        "x-csrf-token": emailLogin["x-csrf-token"],
+        "idempotency-key": key,
+        "content-type": "application/json",
+      });
+
+      const createKey = randomUUID();
+      const arifBody = {
+        name: "Tesis Arif",
+        degree: "S2",
+        field: "Manajemen",
+        language: "id",
+        stage: "proposal",
+      };
+      const created = await app.inject({
+        method: "POST",
+        url: "/api/v1/projects",
+        headers: arifHeaders(createKey),
+        payload: arifBody,
+      });
+      assert.equal(created.statusCode, 201, created.body);
+      assert.equal(created.headers["cache-control"], "no-store");
+      const arifProject = created.json();
+      assert.deepEqual(arifProject, {
+        ...arifBody,
+        id: arifProject.id,
+        archived: false,
+        policyVersion: 1,
+        aiMode: "manual",
+        effectiveMode: "manual",
+        version: 1,
+      });
+
+      // Identical idempotent retry returns 201 with the exact same project ID
+      const retry = await app.inject({
+        method: "POST",
+        url: "/api/v1/projects",
+        headers: arifHeaders(createKey),
+        payload: arifBody,
+      });
+      assert.equal(retry.statusCode, 201);
+      assert.equal(retry.json().id, arifProject.id);
+
+      // Reusing same key with different payload returns 409 request_conflict
+      const conflict = await app.inject({
+        method: "POST",
+        url: "/api/v1/projects",
+        headers: arifHeaders(createKey),
+        payload: { ...arifBody, name: "Tesis Berbeda" },
+      });
+      assert.equal(conflict.statusCode, 409);
+      assert.equal(conflict.json().code, "request_conflict");
+
+      // Create second project for Arif to verify keyset pagination & search
+      const secondCreated = await app.inject({
+        method: "POST",
+        url: "/api/v1/projects",
+        headers: arifHeaders(),
+        payload: {
+          name: "Artikel Metodologi",
+          degree: "S2",
+          language: "en",
+          stage: "explore",
+        },
+      });
+      assert.equal(secondCreated.statusCode, 201);
+      const arifSecond = secondCreated.json();
+      assert.equal("field" in arifSecond, false);
+
+      // Rani cannot read or update Arif's project (uniform 404)
+      const foreignGet = await get(
+        `projects/${arifProject.id}`,
+        emailLogin.cookie,
+      );
+      assert.equal(foreignGet.statusCode, 404);
+      assert.equal(foreignGet.json().code, "not_found");
+
+      const foreignPatch = await app.inject({
+        method: "PATCH",
+        url: `/api/v1/projects/${arifProject.id}`,
+        headers: raniHeaders(),
+        payload: {
+          baseVersion: 1,
+          name: "Diubah Rani",
+          stage: "seminar",
+          archived: false,
+        },
+      });
+      assert.equal(foreignPatch.statusCode, 404);
+      assert.equal(foreignPatch.json().code, "not_found");
+
+      // Arif lists own projects with limit=1 and walks cursor
+      const page1 = await get("projects?limit=1", googleCookie);
+      assert.equal(page1.statusCode, 200);
+      assert.equal(page1.json().items.length, 1);
+      assert.ok(page1.json().nextCursor);
+      const page2 = await get(
+        `projects?limit=1&cursor=${encodeURIComponent(page1.json().nextCursor as string)}`,
+        googleCookie,
+      );
+      assert.equal(page2.statusCode, 200);
+      assert.equal(page2.json().items.length, 1);
+      assert.equal(page2.json().nextCursor, undefined);
+      assert.deepEqual(
+        new Set([page1.json().items[0].id, page2.json().items[0].id]),
+        new Set([arifProject.id, arifSecond.id]),
+      );
+
+      // Rani cannot replay Arif's cursor
+      const stolenCursor = await get(
+        `projects?limit=1&cursor=${encodeURIComponent(page1.json().nextCursor as string)}`,
+        emailLogin.cookie,
+      );
+      assert.equal(stolenCursor.statusCode, 422);
+
+      // Search filter q matches by name or field
+      const searched = await get("projects?q=Manajemen", googleCookie);
+      assert.equal(searched.statusCode, 200);
+      assert.deepEqual(
+        searched.json().items.map((p: { id: string }) => p.id),
+        [arifProject.id],
+      );
+
+      // Owner GET, PATCH, idempotent retry, stale_version with currentVersion
+      const ownGet = await get(`projects/${arifProject.id}`, googleCookie);
+      assert.equal(ownGet.statusCode, 200);
+      assert.equal(ownGet.json().name, "Tesis Arif");
+
+      const patchKey = randomUUID();
+      const archivePayload = {
+        baseVersion: 1,
+        name: "Tesis Arif",
+        stage: "revision",
+        archived: true,
+      };
+      const archivedRes = await app.inject({
+        method: "PATCH",
+        url: `/api/v1/projects/${arifProject.id}`,
+        headers: arifHeaders(patchKey),
+        payload: archivePayload,
+      });
+      assert.equal(archivedRes.statusCode, 200, archivedRes.body);
+      assert.equal(archivedRes.json().version, 2);
+      assert.equal(archivedRes.json().archived, true);
+
+      // Idempotent retry of PATCH does not bump version
+      const retryPatch = await app.inject({
+        method: "PATCH",
+        url: `/api/v1/projects/${arifProject.id}`,
+        headers: arifHeaders(patchKey),
+        payload: archivePayload,
+      });
+      assert.equal(retryPatch.statusCode, 200);
+      assert.equal(retryPatch.json().version, 2);
+
+      // Stale version returns 409 with currentVersion
+      const stale = await app.inject({
+        method: "PATCH",
+        url: `/api/v1/projects/${arifProject.id}`,
+        headers: arifHeaders(),
+        payload: {
+          baseVersion: 1,
+          name: "Lama",
+          stage: "proposal",
+          archived: false,
+        },
+      });
+      assert.equal(stale.statusCode, 409);
+      assert.equal(stale.json().code, "stale_version");
+      assert.equal(stale.json().currentVersion, 2);
+
+      // Archived project moves out of active list into archived=true list
+      const activeList = await get("projects?archived=false", googleCookie);
+      assert.deepEqual(
+        activeList.json().items.map((p: { id: string }) => p.id),
+        [arifSecond.id],
+      );
+      const archivedList = await get("projects?archived=true", googleCookie);
+      assert.deepEqual(
+        archivedList.json().items.map((p: { id: string }) => p.id),
+        [arifProject.id],
+      );
+
+      // Editing name while archived is rejected with 409 project_archived
+      const editArchived = await app.inject({
+        method: "PATCH",
+        url: `/api/v1/projects/${arifProject.id}`,
+        headers: arifHeaders(),
+        payload: {
+          baseVersion: 2,
+          name: "Diubah Saat Arsip",
+          stage: "revision",
+          archived: false,
+        },
+      });
+      assert.equal(editArchived.statusCode, 409);
+      assert.equal(editArchived.json().code, "project_archived");
+
+      // Restoring archived project with same name and stage succeeds
+      const restored = await app.inject({
+        method: "PATCH",
+        url: `/api/v1/projects/${arifProject.id}`,
+        headers: arifHeaders(),
+        payload: {
+          baseVersion: 2,
+          name: "Tesis Arif",
+          stage: "revision",
+          archived: false,
+        },
+      });
+      assert.equal(restored.statusCode, 200);
+      assert.equal(restored.json().version, 3);
+      assert.equal(restored.json().archived, false);
+
+      // S1-05: Entitlements without active subscription return free/none with empty operations
+      const freeEntitlements = await get("billing/entitlements", googleCookie);
+      assert.equal(freeEntitlements.statusCode, 200);
+      assert.equal(freeEntitlements.headers["cache-control"], "no-store");
+      assert.deepEqual(freeEntitlements.json(), {
+        plan: "free",
+        planVersion: 1,
+        state: "none",
+        operations: [],
+      });
+
+      // S1-05: Initial policy is manual with policyVersion 1; foreign user gets 404
+      const initialPolicy = await get(
+        `projects/${arifProject.id}/policy`,
+        googleCookie,
+      );
+      assert.equal(initialPolicy.statusCode, 200);
+      assert.deepEqual(initialPolicy.json(), {
+        policyVersion: 1,
+        aiMode: "manual",
+        effectiveMode: "manual",
+      });
+      assert.equal(
+        (await get(`projects/${arifProject.id}/policy`, emailLogin.cookie))
+          .statusCode,
+        404,
+      );
+
+      // S1-05: Confirming review guideline raises policyVersion, keeps effectiveMode manual without active period
+      const policyKey = randomUUID();
+      const reviewPolicyBody = {
+        baseVersion: 1,
+        aiMode: "review",
+        confirm: true,
+        guideline: {
+          origin: "Pedoman fakultas",
+          maximumMode: "review",
+          rules: "Tinjauan saja.",
+        },
+      };
+      const setPolicyRes = await app.inject({
+        method: "PUT",
+        url: `/api/v1/projects/${arifProject.id}/policy`,
+        headers: arifHeaders(policyKey),
+        payload: reviewPolicyBody,
+      });
+      assert.equal(setPolicyRes.statusCode, 200, setPolicyRes.body);
+      assert.equal(setPolicyRes.json().policyVersion, 2);
+      assert.equal(setPolicyRes.json().aiMode, "review");
+      assert.equal(setPolicyRes.json().effectiveMode, "manual");
+      assert.deepEqual(
+        setPolicyRes.json().guideline,
+        reviewPolicyBody.guideline,
+      );
+      assert.ok(setPolicyRes.json().confirmedAt);
+
+      // Idempotent retry of setPolicy returns 200 without bumping policyVersion
+      const retryPolicy = await app.inject({
+        method: "PUT",
+        url: `/api/v1/projects/${arifProject.id}/policy`,
+        headers: arifHeaders(policyKey),
+        payload: reviewPolicyBody,
+      });
+      assert.equal(retryPolicy.statusCode, 200);
+      assert.equal(retryPolicy.json().policyVersion, 2);
+
+      // Key conflict and stale baseVersion on setPolicy
+      const conflictPolicy = await app.inject({
+        method: "PUT",
+        url: `/api/v1/projects/${arifProject.id}/policy`,
+        headers: arifHeaders(policyKey),
+        payload: { ...reviewPolicyBody, aiMode: "manual" },
+      });
+      assert.equal(conflictPolicy.statusCode, 409);
+      assert.equal(conflictPolicy.json().code, "request_conflict");
+
+      const stalePolicy = await app.inject({
+        method: "PUT",
+        url: `/api/v1/projects/${arifProject.id}/policy`,
+        headers: arifHeaders(),
+        payload: { baseVersion: 1, aiMode: "manual", confirm: true },
+      });
+      assert.equal(stalePolicy.statusCode, 409);
+      assert.equal(stalePolicy.json().code, "stale_version");
+      assert.equal(stalePolicy.json().currentVersion, 2);
+
+      // Loosening aiMode beyond confirmed guideline ceiling is rejected with 403 policy_restricted
+      const loosenPolicy = await app.inject({
+        method: "PUT",
+        url: `/api/v1/projects/${arifProject.id}/policy`,
+        headers: arifHeaders(),
+        payload: { baseVersion: 2, aiMode: "draft", confirm: true },
+      });
+      assert.equal(loosenPolicy.statusCode, 403);
+      assert.equal(loosenPolicy.json().code, "policy_restricted");
+
+      // Foreign user cannot update policy
+      const foreignPolicyPut = await app.inject({
+        method: "PUT",
+        url: `/api/v1/projects/${arifProject.id}/policy`,
+        headers: raniHeaders(),
+        payload: { baseVersion: 2, aiMode: "manual", confirm: true },
+      });
+      assert.equal(foreignPolicyPut.statusCode, 404);
+
+      // Tightening back to manual succeeds and bumps policyVersion to 3
+      const tightenPolicy = await app.inject({
+        method: "PUT",
+        url: `/api/v1/projects/${arifProject.id}/policy`,
+        headers: arifHeaders(),
+        payload: { baseVersion: 2, aiMode: "manual", confirm: true },
+      });
+      assert.equal(tightenPolicy.statusCode, 200);
+      assert.equal(tightenPolicy.json().policyVersion, 3);
+      assert.equal(tightenPolicy.json().aiMode, "manual");
+      assert.equal(tightenPolicy.json().effectiveMode, "manual");
     },
   );
   const tokens = await identity.pool.query(

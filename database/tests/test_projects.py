@@ -141,6 +141,26 @@ def check():
         assert one(c, update, *winner) == 2
         assert one(c, "SELECT count(*) FROM project_versions") == 4
         c.commit()
+        # Verified institutional guideline cannot be loosened via set_policy.
+        c.execute(
+            """INSERT INTO riset.guidelines(
+                 project_id, version, origin, rules, confirmed_at, confirmed_by,
+                 policy_version, maximum_mode, institutional
+               ) VALUES (%s, 2, 'Senat Universitas', '{"rules":"Tinjauan saja"}',
+                         now(), %s, 99, 'review', true)""",
+            (a, rani),
+        )
+        context(c, rani, a)
+        set_pol = "SELECT set_policy(%s,%s,%s,%s,%s,%s,%s,%s)"
+        with reject(c, "P0001", "policy_restricted"):
+            one(c, set_pol, a, uuid4(), 2, "draft", True, None, None, None)
+        with reject(c, "P0001", "policy_restricted"):
+            one(c, set_pol, a, uuid4(), 2, "review", True, "Pribadi", "draft", "Longgar")
+        pol_key = uuid4()
+        assert one(c, set_pol, a, pol_key, 2, "review", True, None, None, None) == 3
+        assert one(c, set_pol, a, pol_key, 2, "review", True, None, None, None) == 3
+        assert one(c, set_pol, a, uuid4(), 3, "manual", True, None, None, None) == 4
+        c.commit()
         c.execute("UPDATE riset.projects SET deleted_at=now() WHERE id=%s", (a,))
         context(c, rani, a)
         with reject(c, "P0002"):

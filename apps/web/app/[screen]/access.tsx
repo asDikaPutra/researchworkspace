@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { components } from "@risetku/contracts";
+import { safeNextPath } from "../proyek/api";
 import type { Screen } from "./page";
 
 type Session = components["schemas"]["SessionInfo"];
@@ -153,6 +154,7 @@ export function Access({ screen }: { screen: Screen }) {
   const [busy, setBusy] = useState(false);
   const [token, setToken] = useState("");
   const [notice, setNotice] = useState("");
+  const [nextPath, setNextPath] = useState<string | null>(null);
   const active = useRef(false);
   useEffect(() => {
     let alive = true;
@@ -163,9 +165,12 @@ export function Access({ screen }: { screen: Screen }) {
     }
     if (login) {
       const query = new URLSearchParams(location.search);
+      setNextPath(safeNextPath(query.get("next")));
       if (query.has("google"))
         setError("Login Google tidak selesai. Coba lagi atau gunakan email.");
       if (query.has("keluar")) setNotice("Kamu sudah keluar.");
+      if (query.has("sesi"))
+        setNotice("Sesi berakhir. Masuk kembali untuk melanjutkan.");
       if (query.has("pulih"))
         setNotice("Kata sandi diperbarui. Masuk dengan kata sandi baru.");
       if (query.has("aktif"))
@@ -222,7 +227,7 @@ export function Access({ screen }: { screen: Screen }) {
       );
       if (account) return location.replace("/masuk?keluar=1");
       if (action === "google") return location.assign(result.url);
-      if (action === "login") return location.replace("/akun");
+      if (action === "login") return location.replace(nextPath ?? "/akun");
       if (action === "verify-email") return location.replace("/masuk?aktif=1");
       if (action === "reset-password")
         return location.replace("/masuk?pulih=1");
@@ -372,6 +377,9 @@ export function Access({ screen }: { screen: Screen }) {
                   })}
                   .
                 </p>
+                <a className="projects-link" href="/proyek">
+                  Buka proyek saya <span aria-hidden="true">→</span>
+                </a>
                 <button
                   className="primary"
                   disabled={busy}

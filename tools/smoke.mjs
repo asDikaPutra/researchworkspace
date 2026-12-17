@@ -58,7 +58,11 @@ try {
   await check("/health/ready", /"status":"ready"/);
   await check("/api/v1/auth/config", /"csrfToken"/);
   await check("/api/v1/session", /unauthenticated/, 401);
+  await check("/api/v1/billing/entitlements", /unauthenticated/, 401);
+  await check("/api/v1/projects", /unauthenticated/, 401);
   await check("/masuk", /Selamat datang/);
+  await check("/proyek", /Proyek saya/);
+  await check("/proyek/baru", /Buat proyek penelitian/);
   await check("/", /Buka ruang latihan/);
   await check("/lab/workspace/index.html", /Ruang kerja penelitian/);
   await check("/lab/workspace/app.js", /Skripsi Rani/);

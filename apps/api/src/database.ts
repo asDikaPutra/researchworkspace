@@ -1,7 +1,10 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { Inject, Injectable, Logger, Optional } from "@nestjs/common";
 import type { OnModuleDestroy } from "@nestjs/common";
 import { Pool } from "pg";
+import type { PoolConfig } from "pg";
 import { ProjectStore } from "./project-store.js";
+
+export const DATABASE_CONFIG = Symbol("DATABASE_CONFIG");
 
 export const readinessQuery = `
   SELECT NOT rolsuper AND NOT rolbypassrls
@@ -14,6 +17,7 @@ export const readinessQuery = `
     AND has_function_privilege(current_user, 'riset.create_project(uuid,text,text,text,text,text)', 'EXECUTE')
     AND has_function_privilege(current_user, 'riset.update_project(uuid,uuid,integer,text,text,boolean)', 'EXECUTE')
     AND has_function_privilege(current_user, 'riset.confirm_guideline(uuid,uuid,integer,boolean,text,text,text)', 'EXECUTE')
+    AND has_function_privilege(current_user, 'riset.set_policy(uuid,uuid,integer,text,boolean,text,text,text)', 'EXECUTE')
     AND to_regprocedure('riset.save_section(uuid,uuid,integer,uuid,jsonb)') IS NOT NULL
     AND EXISTS (SELECT FROM pg_extension WHERE extname = 'vector') AS ready
   FROM pg_roles WHERE rolname = current_user
@@ -21,21 +25,28 @@ export const readinessQuery = `
 
 @Injectable()
 export class Database implements OnModuleDestroy {
-  private readonly pool = new Pool({
-    host: process.env.RISETKU_DB_HOST ?? "127.0.0.1",
-    port: Number(process.env.RISETKU_DB_PORT ?? 55432),
-    user: "riset_app",
-    password: process.env.RISETKU_DB_PASSWORD,
-    database: "risetku",
-    max: 4,
-    connectionTimeoutMillis: 1500,
-    query_timeout: 2000,
-    statement_timeout: 1800,
-  });
+  private readonly pool: Pool;
+  readonly projects: ProjectStore;
 
-  readonly projects = new ProjectStore(this.pool);
-
-  constructor() {
+  constructor(@Optional() @Inject(DATABASE_CONFIG) config?: PoolConfig) {
+    const host = process.env.RISETKU_DB_HOST ?? "127.0.0.1";
+    this.pool = new Pool(
+      config ?? {
+        host,
+        port: Number(process.env.RISETKU_DB_PORT ?? 55432),
+        user: "riset_app",
+        password: process.env.RISETKU_DB_PASSWORD,
+        database: process.env.RISETKU_DB_NAME ?? "risetku",
+        max: 4,
+        connectionTimeoutMillis: 1500,
+        query_timeout: 2000,
+        statement_timeout: 1800,
+        ssl: ["localhost", "127.0.0.1"].includes(host)
+          ? false
+          : { rejectUnauthorized: true },
+      },
+    );
+    this.projects = new ProjectStore(this.pool);
     this.pool.on("error", () =>
       Logger.warn("Koneksi PostgreSQL terputus.", "Database"),
     );

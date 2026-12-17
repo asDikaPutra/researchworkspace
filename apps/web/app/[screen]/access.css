@@ -270,6 +270,24 @@
 .access .account .secondary {
   margin-top: 16px;
 }
+.access .projects-link {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 13px;
+  margin-top: 16px;
+  background: #e1f7ed;
+  color: #055f42;
+  border: 1px solid #b8e8d3;
+  font-weight: 850;
+}
+.access .projects-link:hover {
+  background: #d2f3e4;
+}
 @media (max-width: 850px) {
   .access .panel {
     padding: 32px;
