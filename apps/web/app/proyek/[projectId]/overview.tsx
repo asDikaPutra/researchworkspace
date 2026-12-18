@@ -4,7 +4,9 @@ import { Art, LineIcon } from "../art";
 import { ProjectFrame, type Context, type Area } from "../shell";
 import { MODE_LABELS, LANGUAGE_LABELS, STAGE_LABELS } from "../api";
 import { Journey, pending, Tasks } from "./tasks";
-import { ResearchArea } from "./research";
+import { contextOf } from "../draft-context";
+import { ContextFields } from "../research-input";
+import { Editor, ResearchArea } from "./research";
 function Dashboard({ ctx }: { ctx: Context }) {
   const { session, project, work, root } = ctx;
   const next = pending(work);
@@ -83,7 +85,8 @@ function Dashboard({ ctx }: { ctx: Context }) {
   );
 }
 function Profile({ ctx }: { ctx: Context }) {
-  const { work: w, project: p, root } = ctx;
+  const { work: w, project: p } = ctx;
+  const [value, change] = useState(() => contextOf(w));
   return (
     <section className="card stack">
       <h1>{p.name}</h1>
@@ -92,24 +95,18 @@ function Profile({ ctx }: { ctx: Context }) {
           .filter(Boolean)
           .join(" · ")}
       </p>
-      {(
-        [
-          ["Topik", w.topic, "eksplorasi"],
-          ["Alasan", w.reason, "eksplorasi"],
-          ["Pertanyaan penelitian", w.question, "rancangan"],
-          ["Tujuan", w.objective, "rancangan"],
-          ["Metode", w.method, "rancangan"],
-        ] as const
-      ).map(([title, value, key]) => (
-        <div className="item" key={title}>
-          <h3>{title}</h3>
-          <p className="preserve">{value}</p>
-          <a className="text" href={root + "/" + key}>
-            {value ? "Tinjau" : "Lengkapi"}{" "}
-            <LineIcon name="arrowRight" size={16} />
-          </a>
-        </div>
-      ))}
+      <h2>Konteks riset</h2>
+      <p>
+        Semua isian opsional. Perubahan di sini juga berlaku di Eksplorasi dan
+        Rancangan.
+      </p>
+      <Editor
+        ctx={ctx}
+        label="Simpan konteks"
+        input={() => ({ kind: "context", context: contextOf(value) })}
+      >
+        <ContextFields value={value} change={change} expanded />
+      </Editor>
     </section>
   );
 }

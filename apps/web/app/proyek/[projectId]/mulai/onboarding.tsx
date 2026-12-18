@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Art, LineIcon } from "../../art";
 import { ProjectFrame, useAction, type Context } from "../../shell";
 import { MODE_LABELS, type Policy } from "../../api";
+import { useResearchInput } from "../../research-input";
 import { PolicyForm } from "../policy";
 const entries = {
   idea: [
@@ -26,19 +27,29 @@ const entries = {
   draft: [
     "paper",
     "Sudah punya draf",
-    "Tempel tulisan per bagian di Naskah.",
+    "Unggah draf atau lanjutkan tulisan di Naskah.",
     "naskah",
   ],
 } as const;
 function Setup({ ctx }: { ctx: Context }) {
   const [policy, confirm] = useState<Policy>();
+  const research = useResearchInput(ctx.work);
+  const imported = ctx.work.drafts.some((d) => d.chapter === "Draf awal");
   const [entry, pick] = useState<keyof typeof entries>(
     ctx.work.entry ??
-      (new URLSearchParams(location.search).get("jalur") === "draft"
+      (imported || new URLSearchParams(location.search).get("jalur") === "draft"
         ? "draft"
-        : "idea"),
+        : ctx.work.topic
+          ? "topic"
+          : "idea"),
   );
   const a = useAction();
+  const canImport = entry === "draft" && !imported && !ctx.work.entry;
+  const change = {
+    kind: "start" as const,
+    entry,
+    ...(canImport ? research.data : {}),
+  };
   return (
     <section className="card stack narrow">
       <span className="eyebrow">Langkah 2 dari 2 · {ctx.project.name}</span>
@@ -54,7 +65,7 @@ function Setup({ ctx }: { ctx: Context }) {
             {MODE_LABELS[policy.effectiveMode]} · Semua bagian bisa kamu buka
             kembali dari Beranda.
           </p>
-          <fieldset className="pair">
+          <fieldset className="pair" disabled={a.busy}>
             <legend className="sr">Pilih titik awal</legend>
             {(Object.keys(entries) as (keyof typeof entries)[]).map((key) => {
               const [icon, title, body] = entries[key];
@@ -64,6 +75,9 @@ function Setup({ ctx }: { ctx: Context }) {
                     type="radio"
                     name="entry"
                     checked={key === entry}
+                    disabled={
+                      key !== "draft" && (research.reading || research.hasFile)
+                    }
                     onChange={() => pick(key)}
                   />
                   <Art name={icon} size={34} />
@@ -73,6 +87,19 @@ function Setup({ ctx }: { ctx: Context }) {
               );
             })}
           </fieldset>
+          {canImport && (
+            <fieldset className="stack" disabled={a.busy}>
+              {research.hasFile && (
+                <small>Lepas draf untuk memilih titik awal lain.</small>
+              )}
+              {research.render(true)}
+            </fieldset>
+          )}
+          {imported && (
+            <p className="success">
+              Draf awal tersimpan. Kamu bisa membukanya di Naskah.
+            </p>
+          )}
           {a.feedback}
           <div className="spread">
             <button
@@ -84,10 +111,10 @@ function Setup({ ctx }: { ctx: Context }) {
             </button>
             <button
               className="action"
-              disabled={a.busy}
+              disabled={a.busy || (canImport && research.blocked)}
               onClick={() =>
-                a.run(entry, async (key) => {
-                  await ctx.save({ kind: "start", entry }, key);
+                a.run(change, async (key) => {
+                  await ctx.save(change, key);
                   location.assign(ctx.root + "/" + entries[entry][3]);
                 })
               }

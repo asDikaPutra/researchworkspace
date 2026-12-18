@@ -1308,3 +1308,110 @@ body:has(dialog[open]) {
     height: 36px;
   }
 }
+
+.rw .research-input,
+.rw .research-fields,
+.rw .context-content {
+  gap: 16px;
+}
+.rw .context-box {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.rw .context-toggle,
+.rw label.draft-picker {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  cursor: pointer;
+  border-radius: 15px;
+  font-weight: 850;
+  color: #193e3b;
+}
+.rw .context-toggle:hover,
+.rw .context-toggle[aria-expanded="true"] {
+  background: #f4faf8;
+}
+.rw .context-toggle[aria-expanded="true"] > svg:last-child {
+  transform: rotate(180deg);
+}
+.rw .context-content {
+  padding: 16px;
+}
+.rw .draft-import {
+  gap: 8px;
+}
+.rw label.draft-picker {
+  position: relative;
+  background: #f2fbf7;
+  border: 1.5px dashed #66b99b;
+}
+.rw label.draft-picker:focus-within {
+  outline: 3px solid var(--green);
+}
+.rw .draft-picker input {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+}
+.rw .draft-browse,
+.rw .research-input summary,
+.rw .research-fields summary {
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 850;
+  font-size: 14px;
+}
+.rw .research-fields details > .stack {
+  margin-top: 14px;
+  gap: 16px;
+}
+.rw .from-draft {
+  font-weight: 800;
+  color: #036e50;
+  background: #e1f7ed;
+  font-size: 12px;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.rw .draft-preview {
+  background: #f6f9fb;
+  max-height: 220px;
+  overflow: auto;
+  padding: 12px;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.rw .research-input label.group {
+  align-items: flex-start;
+  font-size: 14px;
+}
+.rw .create-project :is(textarea, input[type="checkbox"]) {
+  scroll-margin-bottom: 100px;
+}
+.rw .create-project input[type="checkbox"] {
+  padding: 0;
+}
+.rw .create-project .create-actions {
+  z-index: 1;
+}
+@media (max-width: 550px) {
+  .rw .context-content,
+  .rw .context-toggle,
+  .rw label.draft-picker {
+    padding: 12px;
+  }
+  .rw .draft-browse {
+    display: none;
+  }
+  .rw .research-fields textarea {
+    padding: 10px;
+  }
+}

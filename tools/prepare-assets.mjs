@@ -14,3 +14,10 @@ for (const name of [
   "lucide-LICENSE.txt",
 ])
   copyFileSync("prototype/assets/" + name, dir + "/" + name);
+// Serve the matching PDF.js worker from our own origin, never a CDN.
+copyFileSync(
+  "node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
+  dir + "/pdf.worker.min.mjs",
+);
+copyFileSync("node_modules/pdfjs-dist/LICENSE", dir + "/pdfjs-LICENSE.txt");
+copyFileSync("node_modules/fflate/LICENSE", dir + "/fflate-LICENSE.txt");

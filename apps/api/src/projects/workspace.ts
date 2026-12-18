@@ -21,14 +21,32 @@ const chapters = [
   "Pendahuluan",
   "Kajian pustaka",
   "Metode penelitian",
+  "Draf awal",
 ] as const;
+const contextSchema = z.strictObject({
+  title: text(500).optional(),
+  topic: text(500).optional(),
+  reason: text(4000).optional(),
+  question: text(2000).optional(),
+  objective: text(2000).optional(),
+  scope: text(2000).optional(),
+  method: text(4000).optional(),
+  dataSource: text(2000).optional(),
+  contribution: text(2000).optional(),
+});
+export const initialFields = {
+  context: contextSchema.optional(),
+  draftText: text(100000).optional(),
+};
 export const changeSchema = z.strictObject({
   baseVersion: z.number().int().min(0).max(2147483646),
   change: z.discriminatedUnion("kind", [
     z.strictObject({
       kind: z.literal("start"),
+      ...initialFields,
       entry: z.enum(["idea", "topic", "source", "draft"]),
     }),
+    z.strictObject({ kind: z.literal("context"), context: contextSchema }),
     z.strictObject({
       kind: z.literal("topic"),
       topic: text(500),
@@ -78,7 +96,7 @@ const plan = [
 // One statement keeps counts, draft bodies and the optimistic version consistent.
 export async function readWorkspace(c: PoolClient) {
   const { rows } = await c.query(`
-  SELECT coalesce(w.version,0) AS version,w.entry,w.topic,w.reason,w.question,w.objective,w.method,
+  SELECT coalesce(w.version,0) AS version,w.entry,w.title,w.scope,w.data_source AS "dataSource",w.contribution,w.topic,w.reason,w.question,w.objective,w.method,
     (SELECT coalesce(jsonb_agg(jsonb_build_object('id',id,'title',title,'area',area,
       'done',state='done','priority',state='doing','outcome',outcome) ORDER BY created_at,id),'[]')
       FROM riset.tasks WHERE project_id=p.id AND state NOT IN ('cancelled','archived') AND mandatory) AS tasks,
@@ -100,6 +118,83 @@ export async function readWorkspace(c: PoolClient) {
 }
 function fail(message: string): never {
   throw Object.assign(Error(message), { code: "P0001" });
+}
+type ResearchContext = z.infer<typeof contextSchema>;
+async function saveContext(c: PoolClient, p: string, x: ResearchContext) {
+  await c.query(
+    `UPDATE riset.workspace SET title=$2,topic=$3,reason=$4,question=$5,objective=$6,
+     scope=$7,method=$8,data_source=$9,contribution=$10 WHERE project_id=$1`,
+    [
+      p,
+      x.title ?? "",
+      x.topic ?? "",
+      x.reason ?? "",
+      x.question ?? "",
+      x.objective ?? "",
+      x.scope ?? "",
+      x.method ?? "",
+      x.dataSource ?? "",
+      x.contribution ?? "",
+    ],
+  );
+}
+async function saveDraft(
+  c: PoolClient,
+  p: string,
+  key: string,
+  chapter: string,
+  body: string,
+) {
+  const existing = await c.query(
+    "SELECT id,current_version FROM riset.sections WHERE project_id=$1 AND title=$2 FOR UPDATE",
+    [p, chapter],
+  );
+  const section =
+    existing.rows[0] ??
+    (
+      await c.query(
+        "INSERT INTO riset.sections(project_id,title,position) SELECT $1,$2,coalesce(max(position),0)+1 FROM riset.sections WHERE project_id=$1 RETURNING id",
+        [p, chapter],
+      )
+    ).rows[0];
+  await c.query("SELECT riset.save_section($1,$2,$3,$4,$5)", [
+    p,
+    section.id,
+    section.current_version ?? 0,
+    key,
+    { text: body },
+  ]);
+}
+
+// The project receipt covers metadata. Bind its initial content to the same
+// transaction and never overwrite later edits when a creation request is retried.
+export async function initializeWorkspace(
+  c: PoolClient,
+  p: string,
+  key: string,
+  context?: ResearchContext,
+  draftText?: string,
+) {
+  const digest = createHash("sha256")
+    .update(JSON.stringify([context ?? {}, draftText ?? ""]))
+    .digest();
+  const inserted = await c.query(
+    "INSERT INTO riset.workspace(project_id,creation_digest) VALUES($1,$2) ON CONFLICT DO NOTHING",
+    [p, digest],
+  );
+  if (!inserted.rowCount) {
+    const prior = (
+      await c.query(
+        "SELECT creation_digest FROM riset.workspace WHERE project_id=$1",
+        [p],
+      )
+    ).rows[0]?.creation_digest;
+    if (prior ? !prior.equals(digest) : context || draftText)
+      fail("request_conflict");
+    return;
+  }
+  if (context) await saveContext(c, p, context);
+  if (draftText) await saveDraft(c, p, key, "Draf awal", draftText);
 }
 export async function writeWorkspace(
   c: PoolClient,
@@ -132,8 +227,26 @@ export async function writeWorkspace(
   if (current.version !== baseVersion) fail("stale_version");
   if (!current.entry && x.kind !== "start") fail("invalid_input");
   switch (x.kind) {
+    case "context":
+      await saveContext(c, p, x.context);
+      break;
     case "start":
+      if (current.entry && (x.context || x.draftText)) fail("invalid_input");
       if (!current.entry) {
+        if (x.context) await saveContext(c, p, x.context);
+        if (x.draftText) {
+          if (
+            x.entry !== "draft" ||
+            (
+              await c.query(
+                "SELECT 1 FROM riset.sections WHERE project_id=$1 AND title='Draf awal'",
+                [p],
+              )
+            ).rowCount
+          )
+            fail("invalid_input");
+          await saveDraft(c, p, key, "Draf awal", x.draftText);
+        }
         const existing = await c.query(
           "SELECT 1 FROM riset.tasks WHERE project_id=$1 AND mandatory AND state NOT IN ('cancelled','archived') LIMIT 1",
           [p],
@@ -171,25 +284,7 @@ export async function writeWorkspace(
       break;
     }
     case "draft": {
-      const existing = await c.query(
-        "SELECT id,current_version FROM riset.sections WHERE project_id=$1 AND title=$2 FOR UPDATE",
-        [p, x.chapter],
-      );
-      const section =
-        existing.rows[0] ??
-        (
-          await c.query(
-            "INSERT INTO riset.sections(project_id,title,position) SELECT $1,$2,coalesce(max(position),0)+1 FROM riset.sections WHERE project_id=$1 RETURNING id",
-            [p, x.chapter],
-          )
-        ).rows[0];
-      await c.query("SELECT riset.save_section($1,$2,$3,$4,$5)", [
-        p,
-        section.id,
-        section.current_version ?? 0,
-        key,
-        { text: x.body },
-      ]);
+      await saveDraft(c, p, key, x.chapter, x.body);
       break;
     }
     case "note":

@@ -2,7 +2,9 @@
 
 import os
 import re
+from io import BytesIO
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
 from uuid import uuid4
 
 from playwright.sync_api import expect
@@ -319,6 +321,127 @@ def check_workspace(page, base):
     menu.get_by_text("Literasi digital").click()
     expect(page.locator(".switch")).to_contain_text("Literasi digital")
     expect(page.locator(".vista a")).to_have_attribute("href", re.compile("/pustaka$"))
+    previous = page.url
+    # A real PDF, DOCX and UTF-8 draft must all stay in the browser until review.
+    page.goto(base + "/proyek/baru?jalur=draft")
+    expect(create).to_be_visible()
+    fill("name", "Minat baca")
+    uploads = page.locator('input[type="file"]')
+
+    def attach(name, content):
+        uploads.set_input_files(
+            {"name": name, "mimeType": "application/octet-stream", "buffer": content}
+        )
+
+    attach("rusak.docx", b"unreadable")
+    expect(create.get_by_role("alert")).to_contain_text("tidak")
+    attach("kosong.txt", b"   ")
+    expect(create.get_by_role("alert")).to_contain_text("Tidak ada teks")
+    sample = page.context.browser.new_page()
+    sample.set_content(
+        "<p>Judul: Perpustakaan dan kebiasaan membaca</p><p>Topik: Minat baca</p><p>Tujuan penelitian: Mengukur minat baca.</p>"
+    )
+    attach("riset.pdf", sample.pdf())
+    sample.close()
+    expect(create.locator(".draft-import")).to_contain_text("riset.pdf")
+    expect(create.locator('[name="topic"]')).to_have_value("Minat baca")
+    expect(create.locator('[name="objective"]')).to_have_value("Mengukur minat baca.")
+    click("Lepas draf")
+    doc = BytesIO()
+    with ZipFile(doc, "w", ZIP_DEFLATED) as out:
+        out.writestr(
+            "word/document.xml",
+            """<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+        <w:p><w:r><w:t>1.2 Rumusan </w:t></w:r><w:r><w:t>Masalah</w:t></w:r></w:p>
+        <w:p><w:r><w:t>Bagaimana minat baca?</w:t></w:r></w:p>
+        <w:p><w:r><w:t>1.3 Tujuan Penelitian</w:t></w:r></w:p>
+        <w:p><w:r><w:t>Mengukur minat baca.</w:t></w:r></w:p>
+        </w:body></w:document>""",
+        )
+    attach("riset.docx", doc.getvalue())
+    expect(create.locator('[name="question"]')).to_have_value("Bagaimana minat baca?")
+    expect(create.locator('[name="objective"]')).to_have_value("Mengukur minat baca.")
+    click("Lepas draf")
+    fill("topic", "Literasi siswa")
+    draft = """Judul: Hubungan Akses Perpustakaan dengan Minat Baca Siswa
+Topik: Minat baca
+BAB I PENDAHULUAN
+1.1 Latar Belakang
+Jumlah kunjungan menurun.
+1.2 Rumusan Masalah
+Bagaimana minat baca siswa?
+1.3 Tujuan Penelitian
+Mengukur minat baca siswa.
+Manfaat: Evaluasi program sekolah
+Ruang Lingkup: Sekolah menengah di Bandung
+BAB III METODE PENELITIAN
+Survei
+Populasi dan sampel: Siswa kelas XI
+Daftar Pustaka
+Contoh referensi"""
+    attach("Proposal literasi.txt", draft.encode())
+    expect(create.locator(".from-draft")).to_have_count(8)
+    expect(create.locator('[name="topic"]')).to_have_value("Literasi siswa")
+    confirm = page.locator(".review-context input")
+    submit = create.get_by_role("button", name="Buat dan lanjutkan")
+    expect(submit).to_be_disabled()
+    confirm.check()
+    fill("objective", "Menilai minat baca.")
+    expect(submit).to_be_disabled()
+    page.locator('[name="objective"]').blur()
+    for width in (390, 1440):
+        page.set_viewport_size({"width": width, "height": 960})
+        create.evaluate(
+            "el=>el.scrollTop=el.querySelector('.draft-import').offsetTop - 12"
+        )
+        layout(width, "konteks-draf")
+        assert create.evaluate("el=>el.scrollWidth <= el.clientWidth")
+    confirm.check()
+    submit.click()
+    click("Lanjutkan tanpa AI")
+    click("Mulai riset")
+    expect(page.locator('[name="body"]')).to_have_value(draft)
+    newroot = page.url.removesuffix("/naskah")
+    page.goto(newroot + "/profil")
+    expect(page.locator('[name="objective"]')).to_have_value("Menilai minat baca.")
+    expect(page.locator('[name="dataSource"]')).to_have_value("Siswa kelas XI")
+    expect(page.locator('[name="method"]')).to_have_value("Survei")
+    expect(page.locator('[name="scope"]')).to_have_value("Sekolah menengah di Bandung")
+    expect(page.locator('[name="reason"]')).to_have_value("Jumlah kunjungan menurun.")
+    fill("question", "Apa pengaruh akses perpustakaan?")
+    fill("contribution", "")
+    click("Simpan konteks")
+    saved()
+    page.reload()
+    expect(page.locator('[name="contribution"]')).to_have_value("")
+    click("Rancangan")
+    expect(page.locator('[name="question"]')).to_have_value(
+        "Apa pengaruh akses perpustakaan?"
+    )
+    click("Eksplorasi")
+    expect(page.locator('[name="topic"]')).to_have_value("Literasi siswa")
+    page.goto(base + "/proyek/baru")
+    fill("name", "Riset manual")
+    page.locator(".context-toggle").click()
+    fill("title", "Judul sementara")
+    click("Buat dan lanjutkan")
+    click("Lanjutkan tanpa AI")
+    click("Sudah punya draf")
+    attach("catatan.txt", b"Judul: Judul berbeda\nTopic: Libraries")
+    expect(page.locator('[name="title"]')).to_have_value("Judul sementara")
+    expect(page.locator('[name="topic"]')).to_have_value("Libraries")
+    page.locator(".context-content input[type=checkbox]").uncheck()
+    confirm.check()
+    click("Mulai riset")
+    expect(page.locator('[name="body"]')).to_have_value("")
+    page.goto(page.url.removesuffix("/naskah") + "/profil")
+    expect(page.locator('[name="title"]')).to_have_value("Judul sementara")
+    expect(page.locator('[name="topic"]')).to_have_value("Libraries")
+    print(
+        "OK · konteks riset, PDF, DOCX, TXT, tinjauan, profil, dan pilihan tanpa teks draf"
+    )
+    page.goto(previous)
+    expect(page.locator(".switch")).to_contain_text("Literasi digital")
     assert not errors, errors
     print(
         "OK · proyek, persiapan, tujuh bagian, tugas, arsip, pemulihan dan empat titik awal"

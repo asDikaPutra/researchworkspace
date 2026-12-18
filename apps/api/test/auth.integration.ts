@@ -361,11 +361,16 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         language: "id",
         stage: "proposal",
       };
+      const initial = {
+        ...arifBody,
+        context: { topic: "UMKM", title: "Akses modal" },
+        draftText: "Topik: UMKM",
+      };
       const created = await app.inject({
         method: "POST",
         url: "/api/v1/projects",
         headers: arifHeaders(createKey),
-        payload: arifBody,
+        payload: initial,
       });
       assert.equal(created.statusCode, 201, created.body);
       assert.equal(created.headers["cache-control"], "no-store");
@@ -408,6 +413,9 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         const opened = await save(0, start, same);
         assert.equal(opened.statusCode, 200, opened.body);
         assert.equal(opened.json().tasks.length, 7);
+        assert.equal(opened.json().title, "Akses modal");
+        assert.equal(opened.json().topic, "UMKM");
+        assert.equal(opened.json().drafts[0].body, "Topik: UMKM");
         assert.equal((await save(0, start, same)).json().version, 1);
         assert.equal((await save(0, start)).statusCode, 409);
         const draft = {
@@ -435,7 +443,7 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
           url,
           headers: arifHeaders(),
         });
-        assert.equal(read.json().drafts[0].version, 2);
+        assert.equal(read.json().drafts[1].version, 2);
         assert.equal(read.json().tasks[0].done, true);
         const dup = await save(6, {
           kind: "source",
@@ -455,6 +463,18 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
           outcome: null,
         });
         assert.equal(reopened.json().tasks[0].done, false);
+        const revision = {
+          kind: "context",
+          context: { title: "Revisi", objective: "Menguji akses" },
+        };
+        const revised = await save(8, revision);
+        assert.equal(revised.json().title, "Revisi");
+        assert.equal(revised.json().topic, "");
+        assert.equal((await save(8, revision)).statusCode, 409);
+        assert.equal(
+          (await save(9, { ...start, draftText: "Timpa" })).statusCode,
+          422,
+        );
         assert.equal(
           (await app.inject({ method: "GET", url, headers: raniHeaders() }))
             .statusCode,
@@ -466,10 +486,30 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         method: "POST",
         url: "/api/v1/projects",
         headers: arifHeaders(createKey),
-        payload: arifBody,
+        payload: initial,
       });
       assert.equal(retry.statusCode, 201);
       assert.equal(retry.json().id, arifProject.id);
+      const current = await get(
+        "projects/" + arifProject.id + "/workspace",
+        googleCookie,
+      );
+      assert.equal(current.json().title, "Revisi");
+      assert.equal(current.json().drafts[0].version, 1);
+      for (const payload of [
+        arifBody,
+        { ...initial, context: { title: "Lain" } },
+        { ...initial, draftText: "Ganti" },
+      ]) {
+        const changed = await app.inject({
+          method: "POST",
+          url: "/api/v1/projects",
+          headers: arifHeaders(createKey),
+          payload,
+        });
+        assert.equal(changed.statusCode, 409);
+        assert.equal(changed.json().code, "request_conflict");
+      }
 
       // Reusing same key with different payload returns 409 request_conflict
       const conflict = await app.inject({

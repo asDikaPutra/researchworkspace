@@ -158,6 +158,18 @@ test("Projects HTTP controller validates auth, CSRF, headers, input, cursors and
   assert.equal(badKey.json().code, "invalid_input");
 
   for (const payload of [
+    ...[
+      { context: { topic: " " } },
+      { context: { title: "x".repeat(501) } },
+      { context: { accountId: randomUUID() } },
+      { draftText: "x".repeat(100001) },
+    ].map((extra) => ({
+      name: "Riset",
+      degree: "S1",
+      language: "id",
+      stage: "proposal",
+      ...extra,
+    })),
     { name: "   ", degree: "S1", language: "id", stage: "explore" },
     {
       name: "Skripsi",

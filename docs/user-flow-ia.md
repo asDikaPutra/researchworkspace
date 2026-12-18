@@ -96,11 +96,11 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 
 ![Pilihan awal dari ide, sumber atau draf](flows/mulai.svg)
 
-**F02 · Persiapan.** A03 menerima nama kerja tanpa judul final. A04 menyimpan struktur, identitas pedoman dan versi. Mode manual berlaku sampai ada konfirmasi. Jika aturan bertentangan, tampilkan keduanya dan pakai batas lebih ketat.
+**F02 · Persiapan.** A03 menerima nama kerja tanpa judul final. Konteks riset dapat diisi sebagian atau dilewati. Tampilkan judul, topik, rumusan masalah dan tujuan terlebih dahulu. Detail mencakup latar belakang, ruang lingkup, metode, sumber data dan kontribusi. Profil penelitian memperbarui data yang sama dengan Eksplorasi dan Rancangan. A04 menyimpan struktur, identitas pedoman dan versi. Mode manual berlaku sampai ada konfirmasi. Jika aturan bertentangan, tampilkan keduanya dan pakai batas lebih ketat.
 
 - **Ide atau topik.** Bedakan “Belum tahu” dan topik yang sudah ada. Keduanya masuk E01. Pengguna bertopik dapat langsung memeriksa kelayakan tanpa membuat alternatif baru.
 - **Sumber.** Bawa DOI, PDF atau entri manual ke P01. Simpan pertanyaan eksplorasi jika bukti belum cukup. Sumber boleh disimpan tanpa keputusan.
-- **Draf.** Tempel per bagian di N01. Isi profil sendiri atau periksa identifikasi yang diizinkan. Hasil identifikasi tetap berupa usulan sampai dikonfirmasi.
+- **Draf.** Pilih PDF berteks, DOCX atau TXT di A03 atau saat memilih jalur draf di A04. Isian manual dipertahankan. Periksa usulan bertanda Dari draf, koreksi atau kosongkan, lalu setujui sebelum menyimpan. Teks lengkap dapat disertakan sebagai Draf awal di N01 atau dikecualikan. Jika berkas tak terbaca, pilih berkas lain atau lanjutkan dengan menempel per bagian di N01.
 
 Jika tidak ada topik layak, tawarkan mempersempit objek atau membuat tugas verifikasi akses. Tunda tanpa mengisi keputusan fiktif. Tampilkan kemajuan yang benar saat proyek dibuka kembali.
 

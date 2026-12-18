@@ -13,7 +13,7 @@ import {
 import { Tasks } from "./tasks";
 
 type Change = WorkspaceUpdate["change"];
-function Editor({
+export function Editor({
   ctx,
   children,
   input,
@@ -150,7 +150,10 @@ const chapters = [
   "Metode penelitian",
 ] as const;
 function Manuscript({ ctx }: { ctx: Context }) {
-  const [chapter, choose] = useState<(typeof chapters)[number]>(chapters[0]);
+  const sections = ctx.work.drafts.some((d) => d.chapter === "Draf awal")
+    ? (["Draf awal", ...chapters] as const)
+    : chapters;
+  const [chapter, choose] = useState<(typeof sections)[number]>(sections[0]);
   const draft = ctx.work.drafts.find((d) => d.chapter === chapter);
   const [text, write] = useState(draft?.body ?? "");
   return (
@@ -172,7 +175,7 @@ function Manuscript({ ctx }: { ctx: Context }) {
             write(ctx.work.drafts.find((d) => d.chapter === name)?.body ?? "");
           }}
         >
-          {chapters.map((c) => (
+          {sections.map((c) => (
             <option key={c}>{c}</option>
           ))}
         </select>
@@ -240,14 +243,20 @@ function Seminar({ ctx }: { ctx: Context }) {
       ))}
       {!!w.drafts.length && (
         <>
-          <p>Cetak bagian yang sudah disimpan beserta daftar sumber.</p>
+          <p>
+            Cetak bab yang sudah disimpan beserta daftar sumber. Jika belum ada
+            bab, Draf awal akan dicetak.
+          </p>
           <button className="action" onClick={() => window.print()}>
             Cetak naskah
           </button>
           <article className="printout">
-            <h1>{w.topic || ctx.project.name}</h1>
+            <h1>{w.title || w.topic || ctx.project.name}</h1>
             <p>{ctx.session.name}</p>
-            {chapters.map((c) => {
+            {(chapters.some((c) => w.drafts.some((d) => d.chapter === c))
+              ? chapters
+              : ["Draf awal"]
+            ).map((c) => {
               const d = w.drafts.find((s) => s.chapter === c);
               return (
                 d && (

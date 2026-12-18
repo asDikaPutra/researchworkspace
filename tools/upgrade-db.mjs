@@ -23,6 +23,10 @@ const input = [
   "\\if :upgrade_workspace",
   read("database/migrations/007_workspace.sql"),
   "\\endif",
+  "SELECT NOT EXISTS (SELECT FROM pg_attribute WHERE attrelid='riset.workspace'::regclass AND attname='creation_digest' AND NOT attisdropped) AS upgrade_context \\gset",
+  "\\if :upgrade_context",
+  read("database/migrations/008_research_context.sql"),
+  "\\endif",
 ].join("\n");
 if (process.argv.includes("--sql")) {
   process.stdout.write(input);

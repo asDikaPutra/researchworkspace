@@ -21,7 +21,7 @@
     "start": "concurrently -k -n api,web \"npm start -w @risetku/api\" \"npm start -w @risetku/web\"",
     "lint": "eslint apps tools/*.mjs",
     "typecheck": "npm run generate && npm run typecheck --workspaces --if-present",
-    "test": "node --test ai/*.test.mjs && npm test -w @risetku/api",
+    "test": "node --test ai/*.test.mjs apps/web/test/*.test.mjs && npm test -w @risetku/api",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && python api/check.py",
     "smoke": "node tools/smoke.mjs",
     "format": "prettier --write apps packages tools/{prepare-db,prepare-assets,setup,upgrade-db,smoke}.mjs eslint.config.mjs package.json",

@@ -7,6 +7,7 @@ import {
   STAGE_LABELS,
   type NewProject,
 } from "./api";
+import { useResearchInput } from "./research-input";
 import { LineIcon } from "./art";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { Modal, useAction, field } from "./ui";
@@ -48,6 +49,7 @@ export function CreateProject({
   close: () => void;
 }) {
   const action = useAction();
+  const research = useResearchInput();
   const [destination, setDestination] = useState("");
   // An editor with unsaved changes can prevent navigation after the API succeeds.
   if (destination)
@@ -81,8 +83,10 @@ export function CreateProject({
         className="stack"
         onSubmit={(e) => {
           e.preventDefault();
+          if (research.blocked || action.busy) return;
           const f = new FormData(e.currentTarget);
           const input: NewProject = {
+            ...research.data,
             name: field(f, "name"),
             degree: field(f, "degree") as NewProject["degree"],
             stage: field(f, "stage") as NewProject["stage"],
@@ -92,7 +96,10 @@ export function CreateProject({
           void action.run(input, async (key) => {
             const p = await createProject(session.csrfToken, input, key);
             const href =
-              "/proyek/" + p.id + "/mulai" + (draft ? "?jalur=draft" : "");
+              "/proyek/" +
+              p.id +
+              "/mulai" +
+              (draft || research.hasFile ? "?jalur=draft" : "");
             setDestination(href);
             location.assign(href);
           });
@@ -154,6 +161,7 @@ export function CreateProject({
               </select>
             </label>
           </div>
+          {research.render(draft)}
         </fieldset>
         {action.feedback}
         <div className="spread create-actions">
@@ -165,7 +173,7 @@ export function CreateProject({
           >
             Batal
           </button>
-          <button className="action" disabled={action.busy}>
+          <button className="action" disabled={action.busy || research.blocked}>
             {action.busy ? "Menyimpan…" : "Buat dan lanjutkan"}{" "}
             <LineIcon name="arrowRight" />
           </button>

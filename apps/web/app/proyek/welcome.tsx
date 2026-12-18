@@ -46,7 +46,7 @@ export function Welcome({ name }: { name: string }) {
             [
               "paper",
               "Lanjutkan draf",
-              "Tempel tulisan yang sudah ada ke bagian naskah.",
+              "Unggah draf untuk mengisi konteks penelitianmu.",
             ],
           ] as const
         ).map(([icon, label, body]) => (

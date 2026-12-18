@@ -1,4 +1,8 @@
-import { readWorkspace, writeWorkspace } from "./projects/workspace.js";
+import {
+  initializeWorkspace,
+  readWorkspace,
+  writeWorkspace,
+} from "./projects/workspace.js";
 import type { ChangeInput } from "./projects/workspace.js";
 import type { components } from "@risetku/contracts";
 import type { Pool, PoolClient } from "pg";
@@ -314,6 +318,14 @@ export class ProjectStore {
       );
       const project = await selectActiveProject(client);
       if (!project) throw Object.assign(Error("not_found"), { code: "P0002" });
+      if (!project.archived)
+        await initializeWorkspace(
+          client,
+          id,
+          key,
+          input.context,
+          input.draftText,
+        );
       const entitlement = buildEntitlements(await selectEntitlements(client));
       return attachEffectiveMode(client, project, entitlement.operations);
     });

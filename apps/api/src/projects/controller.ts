@@ -1,4 +1,4 @@
-import { changeSchema } from "./workspace.js";
+import { changeSchema, initialFields } from "./workspace.js";
 import {
   Catch,
   Controller,
@@ -157,6 +157,7 @@ const listQuerySchema = z.strictObject({
 });
 
 const newProjectSchema = z.strictObject({
+  ...initialFields,
   name: nonBlankText(140),
   degree: z.enum(["S1", "S2"]),
   field: nonBlankText(120).optional(),

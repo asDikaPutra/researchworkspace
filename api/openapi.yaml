@@ -841,6 +841,10 @@ paths:
               example:
                 version: 0
                 entry: null
+                title: null
+                scope: null
+                dataSource: null
+                contribution: null
                 topic: null
                 reason: null
                 question: null
@@ -886,6 +890,10 @@ paths:
               example:
                 version: 1
                 entry: topic
+                title: ''
+                scope: ''
+                dataSource: ''
+                contribution: ''
                 topic: ''
                 reason: ''
                 question: ''
@@ -4458,12 +4466,57 @@ components:
             minimum: 1
             maximum: 2147483647
   schemas:
+    ResearchContext:
+      type: object
+      additionalProperties: false
+      description: Isian opsional yang sudah ditinjau pengguna. Saat mengganti profil, isian yang tidak dikirim dikosongkan.
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 500
+        topic:
+          type: string
+          minLength: 1
+          maxLength: 500
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        question:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        objective:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        scope:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        method:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        dataSource:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        contribution:
+          type: string
+          minLength: 1
+          maxLength: 2000
     Workspace:
       type: object
       additionalProperties: false
       required:
       - version
       - entry
+      - title
+      - scope
+      - dataSource
+      - contribution
       - topic
       - reason
       - question
@@ -4487,6 +4540,22 @@ components:
           - source
           - draft
           - null
+        title:
+          type:
+          - string
+          - 'null'
+        scope:
+          type:
+          - string
+          - 'null'
+        dataSource:
+          type:
+          - string
+          - 'null'
+        contribution:
+          type:
+          - string
+          - 'null'
         topic:
           type:
           - string
@@ -4586,6 +4655,7 @@ components:
                 - Pendahuluan
                 - Kajian pustaka
                 - Metode penelitian
+                - Draf awal
               body:
                 type: string
               version:
@@ -4630,6 +4700,12 @@ components:
               kind:
                 type: string
                 const: start
+              context:
+                $ref: '#/components/schemas/ResearchContext'
+              draftText:
+                type: string
+                minLength: 1
+                maxLength: 100000
               entry:
                 type: string
                 enum:
@@ -4637,6 +4713,15 @@ components:
                 - topic
                 - source
                 - draft
+          - type: object
+            additionalProperties: false
+            required: [kind, context]
+            properties:
+              kind:
+                type: string
+                const: context
+              context:
+                $ref: '#/components/schemas/ResearchContext'
           - type: object
             additionalProperties: false
             required:
@@ -4717,6 +4802,7 @@ components:
                 - Pendahuluan
                 - Kajian pustaka
                 - Metode penelitian
+                - Draf awal
               body:
                 type: string
                 minLength: 1
@@ -5065,6 +5151,12 @@ components:
       - language
       - stage
       properties:
+        context:
+          $ref: '#/components/schemas/ResearchContext'
+        draftText:
+          type: string
+          minLength: 1
+          maxLength: 100000
         name:
           type: string
           minLength: 1
