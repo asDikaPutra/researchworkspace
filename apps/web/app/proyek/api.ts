@@ -1,4 +1,4 @@
-import type { components } from "@risetku/contracts";
+import type { components, operations } from "@risetku/contracts";
 
 export type SessionInfo = components["schemas"]["SessionInfo"];
 export type Project = components["schemas"]["Project"];
@@ -88,7 +88,8 @@ async function apiFetch<T>(
   const method = options.method ?? "GET";
   const headers: Record<string, string> = {};
   if (method !== "GET") {
-    headers["Content-Type"] = "application/json";
+    if (options.body !== undefined)
+      headers["Content-Type"] = "application/json";
     if (options.csrf) headers["X-CSRF-Token"] = options.csrf;
     headers["Idempotency-Key"] = options.idempotencyKey ?? crypto.randomUUID();
   }
@@ -119,6 +120,12 @@ export function isAbortError(error: unknown): boolean {
 
 export function fetchSession(signal?: AbortSignal) {
   return apiFetch<SessionInfo>("session", { signal });
+}
+
+export function claimFirstProjectPrompt(csrf: string, signal: AbortSignal) {
+  return apiFetch<
+    operations["claimFirstProjectPrompt"]["responses"][200]["content"]["application/json"]
+  >("first-project-prompt", { method: "POST", csrf, signal });
 }
 
 export function fetchEntitlements(signal?: AbortSignal) {
@@ -204,9 +211,11 @@ export function changeWorkspace(
 }
 
 export type ContextExtraction = components["schemas"]["ContextExtraction"];
-export function contextOptions(id: string, signal: AbortSignal) {
+export function contextOptions(id: string | undefined, signal: AbortSignal) {
   return apiFetch<components["schemas"]["ContextOptions"]>(
-    "projects/" + encodeURIComponent(id) + "/context-extraction",
+    id === undefined
+      ? "projects/context-extraction"
+      : "projects/" + encodeURIComponent(id) + "/context-extraction",
     { signal },
   );
 }

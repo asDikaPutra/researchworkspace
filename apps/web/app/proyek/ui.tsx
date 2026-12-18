@@ -128,6 +128,7 @@ export function Modal({
       aria-label={title}
       className={drawer ? "drawer" : anchored ? "project-menu" : className}
       onCancel={(e) => {
+        e.stopPropagation();
         e.preventDefault();
         if (!locked) close();
       }}
@@ -140,6 +141,7 @@ export function Modal({
           <h2>{title}</h2>
           <button
             className="icon"
+            type="button"
             aria-label="Tutup"
             disabled={locked}
             onClick={close}

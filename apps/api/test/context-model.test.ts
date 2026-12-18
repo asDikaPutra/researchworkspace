@@ -148,6 +148,7 @@ test("Missing entitlements and stale inputs block calls, subscription changes wi
   const settlements: string[] = [];
   const db = {
     projects: {
+      entitlements: async () => entitlements,
       contextTransaction: async (
         _: Session,
         _id: string,
@@ -194,7 +195,13 @@ test("Missing entitlements and stale inputs block calls, subscription changes wi
       async () => true,
     );
   const period = entitlements.period;
+  assert.ok((await service.options({} as Session)).routes.includes(route));
+  assert.equal((await service.options({} as Session)).available, 5);
   entitlements.period = null;
+  assert.deepEqual(await service.options({} as Session), {
+    routes: [],
+    available: 0,
+  });
   await assert.rejects(run(), { status: 403 });
   entitlements.period = period;
   await assert.rejects(run({ baseVersion: 1 }), { status: 409 });

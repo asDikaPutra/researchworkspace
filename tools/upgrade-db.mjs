@@ -35,6 +35,10 @@ const input = [
   "\\if :retire_project_policy",
   read("database/migrations/010_retire_project_policy.sql"),
   "\\endif",
+  "SELECT NOT EXISTS (SELECT FROM pg_attribute WHERE attrelid='authn.user'::regclass AND attname='first_project_prompt_key' AND NOT attisdropped) AS upgrade_first_project \\gset",
+  "\\if :upgrade_first_project",
+  read("database/migrations/011_first_project.sql"),
+  "\\endif",
 ].join("\n");
 if (process.argv.includes("--sql")) {
   process.stdout.write(input);

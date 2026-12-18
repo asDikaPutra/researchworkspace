@@ -34,6 +34,7 @@ export const contextSchema = z.strictObject({
   dataSource: text(2000).optional(),
   contribution: text(2000).optional(),
 });
+export const entrySchema = z.enum(["idea", "topic", "source", "draft"]);
 export const initialFields = {
   context: contextSchema.optional(),
   draftText: text(100000).optional(),
@@ -44,7 +45,7 @@ export const changeSchema = z.strictObject({
     z.strictObject({
       kind: z.literal("start"),
       ...initialFields,
-      entry: z.enum(["idea", "topic", "source", "draft"]),
+      entry: entrySchema,
     }),
     z.strictObject({ kind: z.literal("context"), context: contextSchema }),
     z.strictObject({
@@ -174,9 +175,17 @@ export async function initializeWorkspace(
   key: string,
   context?: ResearchContext,
   draftText?: string,
+  entry?: z.infer<typeof entrySchema>,
 ) {
+  // Preserve the digest of requests created before entry was optional.
   const digest = createHash("sha256")
-    .update(JSON.stringify([context ?? {}, draftText ?? ""]))
+    .update(
+      JSON.stringify([
+        context ?? {},
+        draftText ?? "",
+        ...(entry ? [entry] : []),
+      ]),
+    )
     .digest();
   const inserted = await c.query(
     "INSERT INTO riset.workspace(project_id,creation_digest) VALUES($1,$2) ON CONFLICT DO NOTHING",
@@ -189,12 +198,17 @@ export async function initializeWorkspace(
         [p],
       )
     ).rows[0]?.creation_digest;
-    if (prior ? !prior.equals(digest) : context || draftText)
+    if (prior ? !prior.equals(digest) : context || draftText || entry)
       fail("request_conflict");
     return;
   }
   if (context) await saveContext(c, p, context);
   if (draftText) await saveDraft(c, p, key, "Draf awal", draftText);
+  if (entry)
+    await writeWorkspace(c, key, {
+      baseVersion: 0,
+      change: { kind: "start", entry },
+    });
 }
 export async function writeWorkspace(
   c: PoolClient,
@@ -236,7 +250,6 @@ export async function writeWorkspace(
         if (x.context) await saveContext(c, p, x.context);
         if (x.draftText) {
           if (
-            x.entry !== "draft" ||
             (
               await c.query(
                 "SELECT 1 FROM riset.sections WHERE project_id=$1 AND title='Draf awal'",

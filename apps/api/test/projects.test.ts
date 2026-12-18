@@ -160,6 +160,7 @@ test("Projects HTTP controller validates auth, CSRF, headers, input, cursors and
       { context: { title: "x".repeat(501) } },
       { context: { accountId: randomUUID() } },
       { draftText: "x".repeat(100001) },
+      { entry: "unknown" },
     ].map((extra) => ({
       name: "Riset",
       degree: "S1",

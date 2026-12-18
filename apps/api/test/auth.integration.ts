@@ -161,6 +161,42 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
   const first = await login(),
     second = await login();
   assert.notEqual(first.cookie, second.cookie);
+  const prompt = "first-project-prompt";
+  assert.equal((await post(prompt, {})).statusCode, 401);
+  assert.equal(
+    (await post(prompt, {}, { ...first, origin: "https://other.example.org" }))
+      .statusCode,
+    403,
+  );
+  assert.equal(
+    (
+      await post(
+        prompt,
+        {},
+        { ...first, "x-csrf-token": second["x-csrf-token"] },
+      )
+    ).statusCode,
+    403,
+  );
+  assert.equal(
+    (await post(prompt, {}, { ...first, "idempotency-key": "invalid" }))
+      .statusCode,
+    422,
+  );
+  const attempts = await Promise.all(
+    [first, second].map(async (headers) => {
+      const reply = await post(prompt, {}, headers);
+      assert.equal(reply.statusCode, 200);
+      assert.equal(reply.headers["cache-control"], "no-store");
+      const { show, recoveryKey } = reply.json();
+      assert.ok(typeof recoveryKey === "string" && recoveryKey.length === 43);
+      assert.equal((await post(prompt, {}, headers)).json().show, show);
+      return { show, recoveryKey };
+    }),
+  );
+  assert.deepEqual(attempts.map((a) => a.show).sort(), [false, true]);
+  const originalKey = attempts[0]!.recoveryKey;
+  assert.ok(attempts[1]!.recoveryKey === originalKey);
   assert.equal(
     (
       await post(
@@ -288,7 +324,29 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         } as const;
         const id = await projects.create(rani, createKey, data);
         assert.equal(await projects.create(rani, createKey, data), id);
+        const start = {
+          key: randomUUID(),
+          input: {
+            baseVersion: 0,
+            change: { kind: "start", entry: "draft", draftText: "Draf R1" },
+          },
+        } as const;
+        const original = await projects.workspace(rani, id, start);
+        assert.equal(original.drafts[0].body, "Draf R1");
         assert.equal(await projects.get(arif, id), null);
+        await assert.rejects(projects.workspace(arif, id), { code: "P0002" });
+        await assert.rejects(
+          projects.workspace(arif, id, {
+            key: randomUUID(),
+            input: {
+              baseVersion: original.version,
+              change: { kind: "note", body: "Catatan A1" },
+            },
+          }),
+          { code: "P0002" },
+        );
+        assert.deepEqual(await projects.workspace(rani, id), original);
+        assert.deepEqual(await projects.workspace(rani, id, start), original);
         const update = {
           baseVersion: 1,
           name: "Riset",
@@ -322,6 +380,19 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
   await t.test(
     "Projects HTTP API isolates two accounts, enforces idempotency, versions and archiving",
     async () => {
+      function expectUnavailable(response: Awaited<ReturnType<typeof get>>) {
+        assert.equal(response.statusCode, 404);
+        const body = response.json();
+        assert.match(body.requestId, /^[0-9a-f-]{36}$/);
+        assert.deepEqual(body, {
+          type: "urn:risetku:error:not_found",
+          title: "Proyek tidak tersedia.",
+          status: 404,
+          code: "not_found",
+          requestId: body.requestId,
+        });
+      }
+
       const arifSessionRes = await get("session", googleCookie);
       assert.equal(arifSessionRes.statusCode, 200);
       const arifHeaders = (key = randomUUID()) => ({
@@ -340,6 +411,12 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
       });
 
       const createKey = randomUUID();
+      const arifPrompt = (await post(prompt, {}, arifHeaders())).json();
+      const raniPrompt = (await post(prompt, {}, raniHeaders())).json();
+      assert.equal(arifPrompt.show, true);
+      assert.equal(raniPrompt.show, false);
+      assert.ok(raniPrompt.recoveryKey === originalKey);
+      assert.ok(arifPrompt.recoveryKey !== originalKey);
       const arifBody = {
         name: "Tesis Arif",
         degree: "S2",
@@ -382,7 +459,12 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
             payload: { baseVersion, change },
           });
         const start = { kind: "start", entry: "draft" };
-        assert.equal((await save(0, start, raniHeaders())).statusCode, 404);
+        const readOwn = () =>
+          get("projects/" + arifProject.id + "/workspace", googleCookie);
+        const before = await readOwn();
+        assert.equal(before.statusCode, 200);
+        expectUnavailable(await save(0, start, raniHeaders()));
+        assert.deepEqual((await readOwn()).json(), before.json());
         assert.equal(
           (await save(0, start, { ...arifHeaders(), "x-csrf-token": "bad" }))
             .statusCode,
@@ -399,7 +481,8 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         assert.equal(opened.json().title, "Akses modal");
         assert.equal(opened.json().topic, "UMKM");
         assert.equal(opened.json().drafts[0].body, "Topik: UMKM");
-        assert.equal((await save(0, start, same)).json().version, 1);
+        assert.deepEqual((await save(0, start, same)).json(), opened.json());
+        assert.deepEqual((await readOwn()).json(), opened.json());
         assert.equal((await save(0, start)).statusCode, 409);
         const draft = {
           kind: "draft",
@@ -458,10 +541,8 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
           (await save(9, { ...start, draftText: "Timpa" })).statusCode,
           422,
         );
-        assert.equal(
-          (await app.inject({ method: "GET", url, headers: raniHeaders() }))
-            .statusCode,
-          404,
+        expectUnavailable(
+          await app.inject({ method: "GET", url, headers: raniHeaders() }),
         );
       }
       // Identical idempotent retry returns 201 with the exact same project ID
@@ -511,6 +592,7 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         headers: arifHeaders(),
         payload: {
           name: "Artikel Metodologi",
+          draftText: "Draf A2",
           degree: "S2",
           language: "en",
           stage: "explore",
@@ -520,13 +602,70 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
       const arifSecond = secondCreated.json();
       assert.equal("field" in arifSecond, false);
 
+      // R1 was saved via the single-connection store above. Check all four
+      // markers through HTTP, independent of project order in the list.
+      const firstDraft = {
+        name: "Media belajar",
+        degree: "S1",
+        language: "id",
+        stage: "proposal",
+        entry: "draft",
+        draftText: "Draf R2",
+      };
+      const firstHeaders = raniHeaders();
+      const raniSecond = await post("projects", firstDraft, firstHeaders);
+      assert.equal(raniSecond.statusCode, 201);
+      const path = `projects/${raniSecond.json().id}/workspace`;
+      const started = (await get(path, emailLogin.cookie)).json();
+      assert.equal(started.entry, "draft");
+      assert.equal(started.version, 1);
+      assert.equal(started.tasks.length, 7);
+      assert.deepEqual(
+        (await post("projects", firstDraft, firstHeaders)).json(),
+        raniSecond.json(),
+      );
+      const changedEntry = await post(
+        "projects",
+        { ...firstDraft, entry: "topic" },
+        firstHeaders,
+      );
+      assert.equal(changedEntry.statusCode, 409);
+      assert.deepEqual((await get(path, emailLogin.cookie)).json(), started);
+      async function checkDrafts(
+        cookie: string,
+        drafts: Record<string, string>,
+      ) {
+        const list = await get("projects", cookie);
+        assert.equal(list.statusCode, 200);
+        const items: { id: string; name: string }[] = list.json().items;
+        assert.deepEqual(
+          items.map((p) => p.name).sort(),
+          Object.keys(drafts).sort(),
+        );
+        for (const project of items) {
+          const workspace = await get(
+            `projects/${project.id}/workspace`,
+            cookie,
+          );
+          assert.equal(workspace.statusCode, 200);
+          assert.equal(workspace.json().drafts[0].body, drafts[project.name]);
+        }
+      }
+      await checkDrafts(emailLogin.cookie, {
+        Riset: "Draf R1",
+        "Media belajar": "Draf R2",
+      });
+      await checkDrafts(googleCookie, {
+        "Tesis Arif": "Topik: UMKM",
+        "Artikel Metodologi": "Draf A2",
+      });
+
       // Rani cannot read or update Arif's project (uniform 404)
       const foreignGet = await get(
         `projects/${arifProject.id}`,
         emailLogin.cookie,
       );
-      assert.equal(foreignGet.statusCode, 404);
-      assert.equal(foreignGet.json().code, "not_found");
+      expectUnavailable(foreignGet);
 
       const foreignPatch = await app.inject({
         method: "PATCH",
@@ -539,8 +678,11 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
           archived: false,
         },
       });
-      assert.equal(foreignPatch.statusCode, 404);
-      assert.equal(foreignPatch.json().code, "not_found");
+      expectUnavailable(foreignPatch);
+      assert.deepEqual(
+        (await get(`projects/${arifProject.id}`, googleCookie)).json(),
+        arifProject,
+      );
 
       // Arif lists own projects with limit=1 and walks cursor
       const page1 = await get("projects?limit=1", googleCookie);
@@ -695,6 +837,12 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         operations: [],
       });
 
+      const optionsPath = "projects/context-extraction";
+      assert.equal((await get(optionsPath)).statusCode, 401);
+      const options = await get(optionsPath, googleCookie);
+      assert.equal(options.statusCode, 200);
+      assert.match(String(options.headers["cache-control"]), /no-store/);
+      assert.deepEqual(options.json(), { routes: [], available: 0 });
       const extractUrl =
         "/api/v1/projects/" + arifProject.id + "/context-extraction";
       const extraction = {

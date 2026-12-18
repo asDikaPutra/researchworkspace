@@ -4,38 +4,14 @@ import { Art, LineIcon } from "../../art";
 import { ProjectFrame, useAction, type Context } from "../../shell";
 import { ContextAssistant } from "../../context-assistant";
 import { ContextFields, useResearchInput } from "../../research-input";
-const entries = {
-  idea: [
-    "bulb",
-    "Belum tahu topiknya",
-    "Mulai dari minat dan masalah yang kamu temui.",
-    "eksplorasi",
-  ],
-  topic: [
-    "compass",
-    "Sudah punya topik",
-    "Periksa ruang lingkup dan kelayakannya.",
-    "eksplorasi",
-  ],
-  source: [
-    "books",
-    "Punya sumber bacaan",
-    "Tambahkan referensi pertamamu ke Pustaka.",
-    "pustaka",
-  ],
-  draft: [
-    "paper",
-    "Sudah punya draf",
-    "Unggah draf atau lanjutkan tulisan di Naskah.",
-    "naskah",
-  ],
-} as const;
+import { entries, type Entry } from "../../entries";
+
 function Setup({ ctx }: { ctx: Context }) {
   const research = useResearchInput(ctx.work);
   const imported = ctx.work.drafts.find((d) => d.chapter === "Draf awal");
   const [applied, markApplied] = useState(false);
   const source = imported?.body ?? research.source;
-  const [entry, pick] = useState<keyof typeof entries>(
+  const [entry, pick] = useState<Entry>(
     ctx.work.entry ??
       (imported || new URLSearchParams(location.search).get("jalur") === "draft"
         ? "draft"
@@ -60,7 +36,7 @@ function Setup({ ctx }: { ctx: Context }) {
       </p>
       <fieldset className="pair" disabled={a.busy}>
         <legend className="sr">Pilih titik awal</legend>
-        {(Object.keys(entries) as (keyof typeof entries)[]).map((key) => {
+        {(Object.keys(entries) as Entry[]).map((key) => {
           const [icon, title, body] = entries[key];
           return (
             <label key={key} className="choice">

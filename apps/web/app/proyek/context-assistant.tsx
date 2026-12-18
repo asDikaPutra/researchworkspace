@@ -1,64 +1,151 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Context } from "./shell";
-import { ApiError, contextOptions, extractContext } from "./api";
+import {
+  ApiError,
+  contextOptions,
+  extractContext,
+  type ContextExtraction,
+} from "./api";
 import { fields, keys, type Key, type ResearchContext } from "./draft-context";
 import { Modal, useAction, useData } from "./ui";
 import { Art } from "./art";
 
-type Props = {
-  ctx: Context;
+type Review = {
   draft: string;
   value: ResearchContext;
   apply: (next: ResearchContext) => void;
 };
+type Run = (input: ContextExtraction, key: string) => Promise<ResearchContext>;
+type Props = Review & ({ ctx: Context } | { prepare: Run; created: boolean });
+
 export function ContextAssistant(props: Props) {
+  const onboarding = "prepare" in props;
+  const projectId = onboarding ? undefined : props.ctx.project.id;
   const [open, show] = useState(false);
+  const [manual, skip] = useState(false);
   const [load] = useState(
-    () => (signal: AbortSignal) => contextOptions(props.ctx.project.id, signal),
+    () => (signal: AbortSignal) => contextOptions(projectId, signal),
   );
-  const { data } = useData(load);
-  if (!data?.routes.length) return null;
+  const { data, error } = useData(load);
+  // Keep a successful review in this upload only. Reopening it costs no units.
+  const [review, remember] = useState<{
+    model: string;
+    quotes: ResearchContext;
+  }>();
+  const attempt = useRef<{ signature: string; key: string } | null>(null);
+  if (!review && (!data?.routes.length || (onboarding && !data.available))) {
+    if (!onboarding) return null;
+    return (
+      <small role="status" className="ai-availability">
+        {error
+          ? "Kuota AI belum bisa diperiksa. Kamu tetap bisa mengisi sendiri."
+          : !data
+            ? "Mengecek pilihan AI…"
+            : !data.routes.length
+              ? "AI belum tersedia untuk akun ini. Kamu bisa memeriksa isian sendiri."
+              : "Kuota AI habis. Kamu tetap bisa mengisi sendiri."}
+      </small>
+    );
+  }
+  const button = (
+    <button
+      className="action outline context-assistant"
+      type="button"
+      aria-haspopup="dialog"
+      onClick={() => show(true)}
+    >
+      <Art name="star" size={22} />
+      {review
+        ? "Lihat lagi usulan AI"
+        : onboarding && !manual
+          ? "Ya, bantu aku!"
+          : "Ekstrak konteks dengan AI"}
+    </button>
+  );
+  const run: Run = async (input, key) => {
+    // Reuse the receipt even when a lost response led to closing the dialog.
+    const signature = JSON.stringify(input);
+    if (attempt.current?.signature !== signature)
+      attempt.current = { signature, key };
+    const receipt = attempt.current.key;
+    const quotes = await (onboarding
+      ? props.prepare(input, receipt)
+      : extractContext(
+          props.ctx.project.id,
+          props.ctx.session.csrfToken,
+          input,
+          receipt,
+        ));
+    if (onboarding) remember({ model: input.route, quotes });
+    attempt.current = null;
+    return quotes;
+  };
   return (
     <>
-      <button
-        className="action outline context-assistant"
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => show(true)}
-      >
-        <Art name="star" size={22} />
-        Ekstrak konteks dengan AI
-      </button>
-      {open && <ExtractionDialog {...props} close={() => show(false)} />}
+      {onboarding && !manual && !review ? (
+        <div className="ai-invite stack">
+          <strong>Boleh aku bantu pahami risetmu?</strong>
+          <p>
+            AI bisa mencari kutipan tentang topik, tujuan, dan metode. Kamu yang
+            pilih mana yang cocok.
+          </p>
+          <small>
+            1 unit tinjauan · Tersisa {data?.available}. Cek teks dulu sebelum
+            dikirim.
+          </small>
+          <div className="row">
+            {button}
+            <button type="button" className="text" onClick={() => skip(true)}>
+              Isi sendiri
+            </button>
+          </div>
+        </div>
+      ) : (
+        button
+      )}
+      {open && (
+        <ExtractionDialog
+          {...props}
+          run={run}
+          review={review}
+          close={() => show(false)}
+        />
+      )}
     </>
   );
 }
 
-function ExtractionDialog({
-  ctx,
-  draft,
-  value,
-  apply,
-  close,
-}: Props & { close: () => void }) {
+function ExtractionDialog(
+  props: Props & {
+    run: Run;
+    review?: { model: string; quotes: ResearchContext };
+    close: () => void;
+  },
+) {
+  const { draft, value, apply, close, review } = props;
+  const onboarding = "prepare" in props;
+  const creating = onboarding && !props.created;
   const [load] = useState(
-    () => (signal: AbortSignal) => contextOptions(ctx.project.id, signal),
+    () => (signal: AbortSignal) =>
+      contextOptions(onboarding ? undefined : props.ctx.project.id, signal),
   );
   const { data, error } = useData(load);
   const [text, setText] = useState(() => draft.slice(0, 12000));
   const [route, choose] = useState("");
   const [consent, allow] = useState(false);
   const [uncertain, hold] = useState(false);
-  const [result, setResult] = useState<ResearchContext>();
+  const [result, setResult] = useState<ResearchContext | undefined>(
+    review?.quotes,
+  );
   const [selected, select] = useState<Key[]>([]);
   const action = useAction();
-  const model = route || data?.routes[0] || "";
+  const model = review?.model || route || data?.routes[0] || "";
   const input = {
     text: text.trim(),
     route: model,
     consent: true as const,
-    baseVersion: ctx.work.version,
+    baseVersion: onboarding ? 0 : props.ctx.work.version,
   };
   const ready =
     !!data &&
@@ -74,6 +161,7 @@ function ExtractionDialog({
   );
   return (
     <Modal
+      key={result ? "review" : "preview"}
       title={result ? "Tinjau usulan AI" : "Ekstrak konteks dengan AI"}
       className="extraction-dialog"
       close={close}
@@ -83,7 +171,7 @@ function ExtractionDialog({
         <>
           <p>
             {matches.length
-              ? "Pilih kutipan yang sesuai dengan penelitianmu. Periksa kembali sebelum menyimpan profil."
+              ? "Pilih kutipan yang sesuai dengan penelitianmu. Periksa kembali sebelum menyimpan konteks."
               : "Kutipan yang ditemukan sudah sesuai dengan isianmu."}
           </p>
           {matches.map((k) => (
@@ -143,6 +231,14 @@ function ExtractionDialog({
             Pilih bagian yang menjelaskan masalah, tujuan, dan metode. Hapus
             identitas pribadi, data mentah responden, serta informasi rahasia.
           </p>
+          {creating && (
+            <p className="ai-notice">
+              Saat kamu menekan <b>Buat proyek dan ekstrak</b>, detail proyek
+              dan isian manualmu disimpan lebih dulu. Proyek tetap ada jika AI
+              gagal. Teks draf masuk ke Naskah hanya jika kamu menyetujuinya
+              saat Mulai riset.
+            </p>
+          )}
           <fieldset className="stack" disabled={action.busy || uncertain}>
             <label>
               Model yang menerima teks
@@ -193,9 +289,15 @@ function ExtractionDialog({
           </fieldset>
           <small>
             1 unit per hasil terverifikasi · Tersedia {data.available} unit.
-            Profil hanya berubah setelah kamu menyimpannya.
+            Hanya kutipan yang kamu pilih yang akan masuk ke isian.
           </small>
           {action.feedback}
+          {onboarding && action.failed && (
+            <small>
+              {props.created ? "Proyekmu sudah dibuat. " : ""}Kamu bisa tutup
+              jendela ini dan lanjut mengisi sendiri.
+            </small>
+          )}
           <div className="spread">
             <button
               type="button"
@@ -212,14 +314,7 @@ function ExtractionDialog({
               onClick={() =>
                 action.run(input, async (key) => {
                   try {
-                    setResult(
-                      await extractContext(
-                        ctx.project.id,
-                        ctx.session.csrfToken,
-                        input,
-                        key,
-                      ),
-                    );
+                    setResult(await props.run(input, key));
                   } catch (e) {
                     if (
                       e instanceof ApiError &&
@@ -231,7 +326,11 @@ function ExtractionDialog({
                 })
               }
             >
-              {action.busy ? "Membaca kutipan…" : "Ekstrak konteks"}
+              {action.busy
+                ? "Membaca kutipan…"
+                : creating
+                  ? "Buat proyek dan ekstrak"
+                  : "Ekstrak konteks"}
             </button>
           </div>
         </>

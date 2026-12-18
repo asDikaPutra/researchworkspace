@@ -15,7 +15,7 @@ export function NewProjectActions() {
   );
 }
 
-export function Welcome({ name }: { name: string }) {
+export function Welcome({ name, resume }: { name: string; resume: boolean }) {
   return (
     <>
       <section className="vista">
@@ -23,11 +23,24 @@ export function Welcome({ name }: { name: string }) {
           <h1>
             Halo, {name.trim().split(/\s+/)[0]}! <Art name="wave" size={34} />
           </h1>
-          <p>
-            Mulai dari ide, sumber bacaan, atau draf yang sudah kamu tulis.
-            Judul penelitian bisa menyusul.
-          </p>
-          <NewProjectActions />
+          {resume ? (
+            <>
+              <p>
+                Tadi kamu sudah mulai. Yuk, lanjutkan dari jawaban terakhir!
+              </p>
+              <CreateButton className="action">
+                Lanjutkan persiapan <LineIcon name="arrowRight" />
+              </CreateButton>
+            </>
+          ) : (
+            <>
+              <p>
+                Mulai dari ide, sumber bacaan, atau draf yang sudah kamu tulis.
+                Judul penelitian bisa menyusul.
+              </p>
+              <NewProjectActions />
+            </>
+          )}
         </div>
       </section>
       <div className="benefits">

@@ -4,11 +4,17 @@ import { ProjectsHub, type ProjectFilter } from "./projects-hub";
 import { Modal, useData } from "./ui";
 export { Modal, useAction, useData, field } from "./ui";
 import { CreateProject, CreateButton, ProjectLauncher } from "./create-project";
+import {
+  openRecovery,
+  forgetOnboarding,
+  type Recovery,
+} from "./onboarding-recovery";
 import { Welcome } from "./welcome";
 import { Art, LineIcon, type ArtName } from "./art";
 import {
   ApiError,
   fetchSession,
+  claimFirstProjectPrompt,
   listProjects,
   getProject,
   getWorkspace,
@@ -129,6 +135,8 @@ function AccountGuard({ session }: { session: Session }) {
   }, [session]);
   return null;
 }
+type Onboarding = { automatic: boolean; recovery?: Recovery };
+
 export function Shell({
   session,
   project,
@@ -136,13 +144,15 @@ export function Shell({
   title,
   children,
   work,
+  onboarding,
 }: {
   session: Session;
   project?: Project;
   section?: Section;
   title: string;
-  children: ReactNode;
+  children?: ReactNode;
   work?: Workspace;
+  onboarding?: Onboarding;
 }) {
   const [panel, setPanel] = useState<ProjectFilter | undefined>(() => {
     if (typeof window === "undefined" || location.pathname !== "/beranda")
@@ -157,6 +167,7 @@ export function Shell({
       };
   });
   const [modal, show] = useState(() => {
+    if (onboarding?.automatic) return "pertama";
     if (typeof window === "undefined" || location.pathname !== "/beranda")
       return "";
     const mode = new URLSearchParams(location.search).get("buat");
@@ -261,7 +272,9 @@ export function Shell({
     </>
   );
   return (
-    <ProjectLauncher.Provider value={show}>
+    <ProjectLauncher.Provider
+      value={(mode) => show(mode === "proyek" && onboarding ? "pertama" : mode)}
+    >
       <div className={"rw app" + (compact ? " compact" : "")}>
         <AccountGuard session={session} />
         <a href="#isi" className="skip">
@@ -326,7 +339,14 @@ export function Shell({
               </button>
             </div>
           </header>
-          <main id="isi">{children}</main>
+          <main id="isi">
+            {children ?? (
+              <Welcome
+                name={session.name}
+                resume={!!onboarding?.recovery?.current}
+              />
+            )}
+          </main>
         </div>
         {panel ? (
           <ProjectsHub
@@ -335,10 +355,12 @@ export function Shell({
             initial={panel}
             close={() => setPanel(undefined)}
           />
-        ) : modal === "proyek" || modal === "draf" ? (
+        ) : modal === "proyek" || modal === "draf" || modal === "pertama" ? (
           <CreateProject
             session={session}
             draft={modal === "draf"}
+            firstProject={modal === "pertama"}
+            recovery={modal === "pertama" ? onboarding?.recovery : undefined}
             close={() => show("")}
           />
         ) : (
@@ -402,12 +424,23 @@ export function Shell({
 }
 const projectIdPattern = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 
+// Older browsers stored just the ID. Keep the start time with the ID so
+// a slower tab cannot replace a newer selection after its request finishes.
+function lastProject(session: Session): { id?: string; openedAt?: number } {
+  try {
+    const value = localStorage.getItem(lastKey(session));
+    if (!value) return {};
+    if (projectIdPattern.test(value)) return { id: value };
+    const { id, openedAt } = JSON.parse(value);
+    if (typeof id === "string" && Number.isFinite(openedAt))
+      return { id, openedAt };
+  } catch {}
+  return {};
+}
+
 // The saved ID is only a hint. Recheck access and archive status on every visit.
 async function currentProject(session: Session, signal: AbortSignal) {
-  let lastId: string | null = null;
-  try {
-    lastId = localStorage.getItem(lastKey(session));
-  } catch {}
+  const lastId = lastProject(session).id;
   if (lastId && projectIdPattern.test(lastId)) {
     try {
       const project = await getProject(lastId, signal);
@@ -420,6 +453,33 @@ async function currentProject(session: Session, signal: AbortSignal) {
   return items[0];
 }
 
+async function firstProjectMode(
+  session: Session,
+  signal: AbortSignal,
+): Promise<Onboarding | undefined> {
+  const params = new URLSearchParams(location.search);
+  if (
+    location.pathname !== "/beranda" ||
+    params.has("panel") ||
+    params.has("buat")
+  )
+    return;
+
+  try {
+    const archived = await listProjects({ archived: true, limit: 1 }, signal);
+    if (archived.items.length) return;
+    const prompt = await claimFirstProjectPrompt(session.csrfToken, signal);
+    const recovery = await openRecovery(session.accountId, prompt.recoveryKey);
+    const saved = recovery?.current;
+    return { automatic: saved ? !saved.deferred : prompt.show, recovery };
+  } catch (error) {
+    // A failed invitation must not block manual creation or archive recovery.
+    if (signal.aborted || (error instanceof ApiError && error.status === 401))
+      throw error;
+    return;
+  }
+}
+
 export function ProjectFrame({
   projectId,
   section,
@@ -430,6 +490,7 @@ export function ProjectFrame({
   children: (ctx: Context) => ReactNode;
 }) {
   const [load] = useState(() => async (signal: AbortSignal) => {
+    const openedAt = performance.timeOrigin + performance.now();
     const session = await fetchSession(signal);
     if (projectId !== undefined && !projectIdPattern.test(projectId))
       throw new ApiError(404, "not_found", "Proyek tidak tersedia.");
@@ -440,13 +501,30 @@ export function ProjectFrame({
       throw new DOMException("Archived project", "AbortError");
     }
     const project = requested ?? (await currentProject(session, signal));
-    if (!project) return { session };
-    const work = await getWorkspace(project.id, signal);
-    if (work && !signal.aborted)
+    const onboarding = project
+      ? undefined
+      : await firstProjectMode(session, signal);
+    const work = project ? await getWorkspace(project.id, signal) : undefined;
+
+    // AccountGuard mounts only after loading. A different account may have
+    // signed in on another tab while this tab was waiting for its data.
+    const current = await fetchSession(signal);
+    signal.throwIfAborted();
+    if (current.accountId !== session.accountId) {
+      location.replace("/beranda");
+      throw new DOMException("Account changed", "AbortError");
+    }
+    if (!project) return { session: current, onboarding };
+    // Also clear a completed draft if the create response was lost.
+    forgetOnboarding(current.accountId);
+    if (work && (lastProject(session).openedAt ?? 0) < openedAt)
       try {
-        localStorage.setItem(lastKey(session), project.id);
+        localStorage.setItem(
+          lastKey(session),
+          JSON.stringify({ id: project.id, openedAt }),
+        );
       } catch {}
-    return { session, project, work };
+    return { session: current, project, work };
   });
   const { data, waiting } = useData(load);
   const [updated, replace] = useState<Workspace>();
@@ -454,9 +532,7 @@ export function ProjectFrame({
   const { session, project } = data;
   if (!project || !data.work)
     return (
-      <Shell session={session} title="Beranda">
-        <Welcome name={session.name} />
-      </Shell>
+      <Shell session={session} title="Beranda" onboarding={data.onboarding} />
     );
   const work = updated ?? data.work;
   const root = "/proyek/" + project.id;

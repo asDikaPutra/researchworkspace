@@ -235,6 +235,7 @@ export class ProjectStore {
           key,
           input.context,
           input.draftText,
+          input.entry,
         );
       return project;
     });

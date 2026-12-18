@@ -50,9 +50,9 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 | U02 · Daftar | /daftar | Masukkan surel dan kata sandi. Verifikasi lewat tautan lalu masuk di U03. |
 | U03 · Masuk | /masuk | Buka A01 atau lanjutkan tautan internal yang masih diizinkan. |
 | U04 · Pemulihan | /pulihkan | Minta tautan, ganti kata sandi, lalu masuk ulang di U03. |
-| A01 · Beranda | /beranda | Tampilkan I01 langsung untuk proyek terakhir atau tawarkan A03 jika tidak ada proyek aktif. |
+| A01 · Beranda | /beranda | Tampilkan I01 untuk proyek terakhir. Jika daftar aktif dan arsip kosong, buka A03 otomatis sekali per akun. Jika ada jawaban tersimpan, tawarkan **Lanjutkan**, **Mulai ulang** atau **Nanti saja**. Setelah ditunda, buka A03 lewat **Lanjutkan persiapan** atau **Buat proyek** jika belum ada jawaban. |
 | A02 · Proyek saya | Panel samping Workspace | Cari proyek di tab Aktif atau Arsip, buka I01 atau pulihkan proyek. |
-| A03 · Buat proyek | Modal di Beranda, Proyek saya atau pemilih proyek | Isi nama kerja, jenjang, bidang, bahasa dan tahap. Setelah tersimpan, lanjut ke A04. |
+| A03 · Buat proyek | Modal di Beranda, Proyek saya atau pemilih proyek | Untuk proyek pertama di Beranda kosong, pilih titik awal lalu jenjang dan nama kerja opsional. Masuk langsung ke bagian pilihan. Proyek tambahan dan pintasan langsung memakai formulir lengkap lalu A04. |
 | A04 · Persiapan | P/mulai | Pilih titik awal dari ide, topik, sumber atau draf. Pilih Atur nanti untuk membuka Beranda. |
 | A05 · Akun | /akun | Kelola akses, ambil data pribadi, keluar atau hapus akun dengan autentikasi ulang. |
 | I01 · Beranda proyek | P | Tautan langsung ke Beranda untuk proyek tertentu. Lihat progres dan buka tugas prioritas. |
@@ -96,11 +96,11 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 
 ![Pilihan awal dari ide, sumber atau draf](flows/mulai.svg)
 
-**F02 · Persiapan.** A03 menerima nama kerja tanpa judul final. Konteks riset dapat diisi sebagian atau dilewati. Tampilkan judul, topik, rumusan masalah dan tujuan terlebih dahulu. Detail mencakup latar belakang, ruang lingkup, metode, sumber data dan kontribusi. Profil penelitian memperbarui data yang sama dengan Eksplorasi dan Rancangan. A04 langsung menawarkan empat titik awal. Pengguna yang memilih ekstraksi AI meninjau dan menyetujui teks sebelum mengirimnya.
+**F02 · Persiapan.** A03 menerima nama kerja tanpa judul final. Konteks riset dapat diisi sebagian atau dilewati. Tampilkan judul, topik, rumusan masalah dan tujuan terlebih dahulu. Detail mencakup latar belakang, ruang lingkup, metode, sumber data dan kontribusi. Profil penelitian memperbarui data yang sama dengan Eksplorasi dan Rancangan. A04 menawarkan empat titik awal bila pengguna belum memilih di A03. Pengguna yang memilih ekstraksi AI meninjau dan menyetujui teks sebelum mengirimnya.
 
 - **Ide atau topik.** Bedakan “Belum tahu” dan topik yang sudah ada. Keduanya masuk E01. Pengguna bertopik dapat langsung memeriksa kelayakan tanpa membuat alternatif baru.
 - **Sumber.** Bawa DOI, PDF atau entri manual ke P01. Simpan pertanyaan eksplorasi jika bukti belum cukup. Sumber boleh disimpan tanpa keputusan.
-- **Draf.** Pilih PDF berteks, DOCX atau TXT di A03 atau saat memilih jalur draf di A04. Isian manual dipertahankan. Periksa usulan bertanda Dari draf, koreksi atau kosongkan, lalu setujui sebelum menyimpan. Teks lengkap dapat disertakan sebagai Draf awal di N01 atau dikecualikan. Jika berkas tak terbaca, pilih berkas lain atau lanjutkan dengan menempel per bagian di N01. Setelah izin dikonfirmasi, [ekstraksi AI opsional](context-extraction.md) menawarkan kutipan dari teks pilihan. Persetujuan pengiriman dan persetujuan pengisian profil dilakukan terpisah.
+- **Draf.** Pilih PDF berteks, DOCX atau TXT di A03 atau saat memilih jalur draf di A04. Isian manual dipertahankan. Periksa usulan bertanda Dari draf, koreksi atau kosongkan, lalu setujui sebelum menyimpan. Teks lengkap dapat disertakan sebagai Draf awal di N01 atau dikecualikan. Jika berkas tak terbaca, pilih berkas lain atau lanjutkan dengan menempel per bagian di N01. Di A03 untuk proyek pertama, **Ya, bantu aku!** membuka pratinjau teks dan model. **Buat proyek dan ekstrak** menyimpan proyek dasar. Setelah izin dikonfirmasi, [ekstraksi AI opsional](context-extraction.md) menawarkan kutipan dari teks pilihan. Persetujuan pengiriman dan persetujuan pengisian profil dilakukan terpisah.
 
 Jika tidak ada topik layak, tawarkan mempersempit objek atau membuat tugas verifikasi akses. Tunda tanpa mengisi keputusan fiktif. Tampilkan kemajuan yang benar saat proyek dibuka kembali.
 

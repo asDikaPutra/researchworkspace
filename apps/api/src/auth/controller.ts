@@ -121,6 +121,36 @@ export class AuthController {
     return reply.send({ accountId, name, email, expiresAt, csrfToken });
   }
 
+  @Post("first-project-prompt")
+  async firstProjectPrompt(
+    @Req() req: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ) {
+    browserHeaders(req, reply);
+    const id = this.identity;
+    const session = await id.session(req.headers.cookie ?? "");
+    if (!session) return problem(reply, 401, "unauthenticated");
+    if (
+      req.headers.origin !== id.config.origin ||
+      !id.validCsrf(req.headers["x-csrf-token"], session.csrfToken)
+    )
+      return problem(reply, 403, "forbidden");
+    const key = z.uuid().safeParse(req.headers["idempotency-key"]);
+    if (!key.success) return problem(reply, 422, "invalid_input");
+
+    // Concurrent tabs compete for one invitation. Replaying its key is safe.
+    const result = await id.pool.query(
+      `UPDATE authn."user" SET first_project_prompt_key=$2
+       WHERE id=$1 AND (first_project_prompt_key IS NULL OR first_project_prompt_key=$2)`,
+      [session.accountId, key.data],
+    );
+    // Only this account can reopen its local draft after signing in again.
+    return reply.code(200).send({
+      show: result.rowCount === 1,
+      recoveryKey: id.digest("onboarding:v1:" + session.accountId),
+    });
+  }
+
   @Post(["logout", "logout-all"])
   async logout(@Req() req: FastifyRequest, @Res() reply: FastifyReply) {
     browserHeaders(req, reply);

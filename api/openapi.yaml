@@ -413,6 +413,43 @@ paths:
           $ref: '#/components/responses/Error429'
         '503':
           $ref: '#/components/responses/Error503'
+  /first-project-prompt:
+    post:
+      tags:
+      - Akses
+      operationId: claimFirstProjectPrompt
+      summary: Catat undangan otomatis untuk proyek pertama
+      description: Panggil dari Beranda setelah daftar aktif dan arsip kosong. Hanya kunci pertama per akun yang memperoleh show=true, termasuk saat dicoba ulang. Tidak membuat proyek.
+      parameters:
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Apakah Beranda perlu membuka langkah pertama
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [show, recoveryKey]
+                properties:
+                  show:
+                    type: boolean
+                  recoveryKey:
+                    description: Kunci enkripsi progres lokal per akun. Gunakan hanya di memori dan jangan catat atau simpan bersama progres.
+                    type: string
+                    pattern: ^[A-Za-z0-9_-]{43}$
+              example:
+                show: true
+                recoveryKey: demo_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '503':
+          $ref: '#/components/responses/Error503'
   /logout:
     post:
       tags:
@@ -939,6 +976,26 @@ paths:
               change:
                 kind: start
                 entry: topic
+  /projects/context-extraction:
+    get:
+      tags: [Proyek]
+      operationId: getOnboardingContextOptions
+      summary: Periksa model dan kuota akun sebelum membuat proyek pertama
+      description: Hanya membaca hak akun dalam sesi. Tidak menerima teks, membuat proyek atau memakai kuota. Ekstraksi memerlukan proyek dan persetujuan terpisah.
+      responses:
+        '200':
+          description: Model yang tersedia untuk akun dan sisa unit tinjauan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContextOptions'
+              example:
+                routes: [OpenAI/gpt-4.1-mini]
+                available: 10
+        '401':
+          $ref: '#/components/responses/Error401'
+        '503':
+          $ref: '#/components/responses/Error503'
   /projects/{projectId}/context-extraction:
     get:
       tags: [Proyek]
@@ -5147,6 +5204,10 @@ components:
       - language
       - stage
       properties:
+        entry:
+          type: string
+          enum: [idea, topic, source, draft]
+          description: Bila dipilih saat membuat proyek, siapkan titik awal dan tugas dalam transaksi yang sama. Tanpa pilihan, lanjutkan ke persiapan proyek.
         context:
           $ref: '#/components/schemas/ResearchContext'
         draftText:

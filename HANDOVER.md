@@ -6,7 +6,7 @@ Tim bekerja dari [repositori researchworkspace](https://github.com/asDikaPutra/r
 
 1. Pemilik repositori mengatur akses GitHub sesuai peran. Kontributor yang memakai Codex menghubungkan akun GitHub miliknya dan memilih repositori ini. Periksa bahwa cabang yang dibuka memuat dokumen ini.
 2. Baca [instruksi kerja](AGENTS.md), [konteks produk](PROJECT_CONTEXT.md) dan [status](PROJECT_STATUS.md). Gunakan [catatan keputusan](DECISIONS.md) untuk memahami perbedaan dengan rancangan lama.
-3. Pilih satu tugas di [backlog](BACKLOG.md). Rekomendasi awal adalah S1-07 untuk pengujian isolasi. S1-03 dapat ditangani terpisah oleh orang yang memiliki akses staging. Periksa cabang atau PR aktif sebelum mulai.
+3. Pilih satu tugas di [backlog](BACKLOG.md). Lihat [hasil isolasi S1-07](docs/s1-07.md). Lanjutkan S1-03 bila ada akses staging atau jalankan ulang pengujian onboarding dan ekstraksi. Periksa cabang atau PR aktif sebelum mulai.
 
 ### Pesan siap pakai untuk akun Codex lain
 
@@ -14,7 +14,7 @@ Tim bekerja dari [repositori researchworkspace](https://github.com/asDikaPutra/r
 
 Setelah pembagian tugas disepakati, contoh instruksi pelaksanaan berikut dapat dipakai.
 
-> Kerjakan S1-07 sesuai BACKLOG.md di cabang tugas tersendiri. Gunakan dua akun sintetis dengan dua proyek per akun. Uji akses silang dan respons terlambat. Jalankan pemeriksaan yang relevan, catat hasil dan kendala di PROJECT_STATUS.md serta perbarui BACKLOG.md. Jangan sertakan kredensial atau data pribadi.
+> Periksa kembali alur S1-10 di cabang tugas tersendiri. Gunakan data sintetis dan penyedia simulasi. Jalankan pemeriksaan yang relevan, catat hasil dan kendala di PROJECT_STATUS.md serta perbarui BACKLOG.md. Jangan sertakan kredensial atau data pribadi.
 
 ## Menjalankan aplikasi pertama kali
 
@@ -31,7 +31,7 @@ Periksa keadaan lokal. Untuk pekerjaan baru dari `main` yang bersih, contoh alur
 git status -sb
 git switch main
 git pull --ff-only origin main
-git switch -c qa/s1-07-isolasi
+git switch -c qa/s1-06a-ekstraksi
 ~~~
 
 Siapkan lingkungan lokal dari akar repositori.
@@ -50,7 +50,7 @@ npm run dev
 - Tanpa SMTP, buka nilai `link` pada pesan untuk akun sintetis sendiri di `apps/api/.auth-mail/` lalu tekan **Verifikasi email**. Hapus pesan setelah digunakan. [Panduan akun](AUTHENTICATION.md) menjelaskan konfigurasi origin, Google dan SMTP.
 - Masuk, buat proyek dari modal, pilih titik awal, simpan satu perubahan di Profil penelitian dan muat ulang. Pastikan konteks tetap ada. Coba pindah proyek lalu kembali.
 - Kunci AI dan worker tidak diperlukan untuk alur dasar. Jika tombol ekstraksi tidak muncul, periksa [konfigurasi penyedia](docs/context-extraction.md), fitur `review` dan periode paket. Jangan menyalin konfigurasi milik orang lain.
-- Hentikan layanan dengan Ctrl+C. Gunakan `npm run db:stop` untuk menghentikan database tanpa menghapus volume. Untuk volume lama, buat cadangan sebelum migrasi, pertahankan rahasia lokal dan ikuti [panduan pengembangan](ENGINEERING.md). Versi ini memerlukan migrasi 010.
+- Hentikan layanan dengan Ctrl+C. Gunakan `npm run db:stop` untuk menghentikan database tanpa menghapus volume. Untuk volume lama, buat cadangan sebelum migrasi, pertahankan rahasia lokal dan ikuti [panduan pengembangan](ENGINEERING.md). Versi ini memerlukan migrasi 011.
 
 ## Memeriksa perubahan
 
@@ -70,7 +70,12 @@ source .venv/bin/activate
 python -m pip install playwright
 python -m playwright install chromium
 python tools/check_auth_ui.py
+python tools/check_onboarding_ui.py
+python tools/check_recovery_ui.py
+python tools/check_isolation_ui.py
 ~~~
+
+Untuk menguji AI saat onboarding, jalankan `python tools/check_onboarding_ai.py` setelah build dengan Compose aktif dan port 3000 serta 4100 kosong. Skrip menjalankan web dan API sendiri, membuat database sementara, lalu menghapus database uji setelah selesai. Model simulasi memakai respons sintetis tanpa kunci penyedia. Pemeriksaan ini mencakup pengulangan permintaan dan jumlah unit yang terpakai.
 
 Bila mengubah kontrak, regenerasi katalog sesuai [AGENTS.md](AGENTS.md). Untuk worker, ikuti [panduan Python](apps/worker-python/README.md). Bandingkan hasil dengan [GitHub Actions](https://github.com/asDikaPutra/researchworkspace/actions). Catat pemeriksaan yang belum dapat dijalankan.
 

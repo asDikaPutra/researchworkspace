@@ -1,6 +1,6 @@
 import { ContextExtractionService } from "./context-extraction.js";
 import { extractionSchema } from "./context-model.js";
-import { changeSchema, initialFields } from "./workspace.js";
+import { changeSchema, entrySchema, initialFields } from "./workspace.js";
 import {
   Catch,
   Controller,
@@ -131,6 +131,7 @@ const listQuerySchema = z.strictObject({
 
 const newProjectSchema = z.strictObject({
   ...initialFields,
+  entry: entrySchema.optional(),
   name: nonBlankText(140),
   degree: z.enum(["S1", "S2"]),
   field: nonBlankText(120).optional(),
@@ -208,6 +209,15 @@ export class ProjectsController {
     if (!parsed.success) throw new ProjectError(422, "invalid_input");
     const project = await this.projects.create(session, key, parsed.data);
     return reply.code(201).send(project);
+  }
+
+  @Get("context-extraction")
+  async onboardingOptions(
+    @Req() req: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ) {
+    const session = await this.authenticate(req, reply);
+    return reply.code(200).send(await this.extraction.options(session));
   }
 
   @Get(":projectId")

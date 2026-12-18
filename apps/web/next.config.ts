@@ -7,6 +7,7 @@ const config: NextConfig = {
     const api = [
       "auth/:path*",
       "session",
+      "first-project-prompt",
       "logout",
       "logout-all",
       "billing/entitlements",

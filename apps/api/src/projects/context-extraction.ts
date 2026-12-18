@@ -43,15 +43,19 @@ export class ContextExtractionService {
   ) {}
   async options(
     session: Session,
-    id: string,
+    id?: string,
   ): Promise<components["schemas"]["ContextOptions"]> {
-    const record = await this.db.projects
-      .contextTransaction(
-        session,
-        id,
-        async (_client, entitlements) => entitlements,
-      )
-      .catch(translate);
+    // The first-project form can check availability without creating a project.
+    // A model request still needs a project, its version and a quota reservation.
+    const record = await (
+      id === undefined
+        ? this.db.projects.entitlements(session)
+        : this.db.projects.contextTransaction(
+            session,
+            id,
+            async (_client, entitlements) => entitlements,
+          )
+    ).catch(translate);
     return {
       routes: allowed(record) ? [...this.model.routes.keys()] : [],
       available: buildEntitlements(record).quota?.available ?? 0,

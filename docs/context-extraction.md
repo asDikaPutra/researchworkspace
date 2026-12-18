@@ -2,16 +2,21 @@
 
 ## Penggunaan
 
-1. Pilih **Saya sudah punya draf**, unggah PDF berteks, DOCX atau TXT dan periksa hasil pembacaan peramban. Pertahankan pilihan **Simpan teks di Naskah** jika ingin memakai teks itu pada langkah berikutnya.
-2. Setelah proyek tersimpan, pilih **Sudah punya draf** di layar **Mulai dari mana?**. Draf juga bisa dibawa langsung pada langkah ini.
-3. Pilih **Ekstrak konteks dengan AI**. Tentukan satu model, periksa pratinjau, hapus identitas, rahasia dan data mentah responden. Untuk dokumen panjang, ganti potongan awal dengan bagian yang relevan. Setujui pengiriman lalu pilih **Ekstrak konteks**.
-4. Centang hanya kutipan yang tepat, pilih **Gunakan pilihan** dan koreksi isian. **Mulai riset** menyimpan konteks saat persiapan. Di **Profil penelitian**, gunakan **Simpan konteks**. Menutup modal tanpa memilih tidak mengubah profil.
+### Saat menyiapkan proyek pertama
 
-Jika teks tidak disimpan di Naskah, pengguna dapat menempelkan bagian yang diperlukan di Profil penelitian. Peramban dapat membaca struktur dokumen tanpa panggilan model.
+1. Unggah PDF berteks, DOCX atau TXT. Browser langsung membaca struktur draf. Pemeriksaan paket dan kuota berjalan tanpa mengirim dokumen.
+2. Jika tersedia, pilih **Ya, bantu aku!** pada tawaran AI atau **Isi sendiri**. Periksa model dan pratinjau teks. Hapus identitas, rahasia dan data mentah responden. Pada dokumen panjang, ganti potongan awal dengan bagian yang relevan.
+3. Beri persetujuan lalu pilih **Buat proyek dan ekstrak**. Risetku menyimpan detail proyek serta isian manual terlebih dahulu. Hanya teks di pratinjau yang dikirim ke model. Perubahan teks atau model membatalkan persetujuan sebelumnya.
+4. Tinjau kutipan, centang yang sesuai dan pilih **Gunakan pilihan**. Periksa isian bertanda **Kutipan AI**. Pilih apakah teks lengkap akan disimpan sebagai **Draf awal** di Naskah. Setujui penyimpanan lalu pilih **Mulai riset**.
+5. Jika AI gagal, tutup dialog dan lengkapi isian sendiri. Proyek yang sudah dibuat tetap ada. **Atur nanti** membuka Beranda proyek. Unggah ulang berkas jika kamu menunda sebelum menyimpan draf.
+
+### Setelah proyek dibuat
+
+Pada persiapan proyek tambahan, pilih **Sudah punya draf**. Di persiapan atau **Profil penelitian**, pilih **Ekstrak konteks dengan AI**. Periksa teks dan model, beri persetujuan lalu pilih **Ekstrak konteks**. Terapkan kutipan yang sesuai dan simpan dengan **Mulai riset** atau **Simpan konteks**. Jika teks belum disimpan di Naskah, tempelkan bagian yang diperlukan di Profil penelitian.
 
 ## Konfigurasi NestJS
 
-Jalankan `npm run db:up` untuk migrasi 010. Muat variabel berikut lewat pengelola rahasia atau `.env.api` yang diabaikan Git, kemudian mulai ulang API. Jangan menaruh kunci di Next.js, repositori, tiket atau percakapan. Aktifkan hanya model yang mendukung Chat Completions, keluaran JSON dan batas token di adaptor. Tetapkan model setelah memeriksa ketentuan pemrosesan data dan biaya setiap penyedia.
+Jalankan `npm run db:up` untuk migrasi hingga 011. Muat variabel berikut lewat pengelola rahasia atau `.env.api` yang diabaikan Git, kemudian mulai ulang API. Jangan menaruh kunci di Next.js, repositori, tiket atau percakapan. Aktifkan hanya model yang mendukung Chat Completions, keluaran JSON dan batas token di adaptor. Tetapkan model setelah memeriksa ketentuan pemrosesan data dan biaya setiap penyedia.
 
 | Penyedia | Variabel nama model | Variabel rahasia |
 | --- | --- | --- |
@@ -31,6 +36,7 @@ Akun harus memiliki langganan aktif atau masa percobaan yang sah, periode kuota 
 
 ## Batas dan penyimpanan
 
+- `GET /api/v1/projects/context-extraction` memeriksa opsi akun sebelum proyek pertama dibuat. Operasi ini tidak memakai kuota.
 - `GET /api/v1/projects/{projectId}/context-extraction` memberikan pilihan model dan saldo. `POST` menerima kutipan 30–12.000 karakter dengan kunci idempotensi. Dokumen sumber, profil lengkap dan kunci penyedia tidak disertakan dalam pesan pengguna ke model.
 - Pemanggilan sinkron dibatasi 25 detik, 1.500 token keluaran, empat percobaan per proyek per menit dan satu permintaan aktif per proyek. Model tidak mendapat alat. Pemeriksaan pola identitas dan rahasia terbatas. Pengguna tetap harus menyamarkan data sensitif sebelum menyetujui.
 - Usulan harus berupa kutipan yang ditemukan dalam teks setelah normalisasi spasi. Pencocokan tidak menjamin klasifikasi akademiknya benar. Ringkasan bebas, OCR dan penentuan keputusan otomatis berada di luar cakupan ini.

@@ -6,9 +6,9 @@ Model bisnisnya SaaS berlangganan. Pekerjaan inti bisa dilanjutkan tanpa AI. Fit
 
 ## Perjalanan mahasiswa
 
-1. Setelah masuk, **Beranda** memilih proyek aktif terakhir untuk akun di peramban tersebut atau proyek aktif terbaru yang bisa dibuka. Tanpa proyek aktif, mahasiswa dapat mulai dari awal atau membawa draf.
+1. Setelah masuk, **Beranda** memilih proyek aktif terakhir untuk akun di peramban tersebut atau proyek aktif terbaru yang bisa dibuka. Jika daftar aktif dan arsip kosong, Beranda otomatis menanyakan **Kamu sudah sampai mana?** sekali per akun. Mahasiswa memilih titik awal, jenjang dan nama sementara. Nama kosong memakai **Skripsi pertamaku** atau **Tesis pertamaku**. **Mulai riset** langsung membuka bagian yang dipilih. Setelah memilih titik awal, mahasiswa bisa memulihkan jawaban manual di browser dan akun yang sama selama tujuh hari sejak penyimpanan terakhir. Setelah menunda, gunakan **Lanjutkan persiapan** jika ada jawaban tersimpan atau **Buat proyek** jika belum ada.
 2. Klik nama proyek untuk berpindah, membuka panel **Proyek saya**, mengelola arsip, atau membuat proyek lewat modal. Nama kerja cukup untuk memulai. Mahasiswa memilih jenjang, bahasa dan tahap. Bidang studi dan judul final dapat dilengkapi nanti.
-3. Setelah menyimpan, mahasiswa memilih titik awal atau **Atur nanti**. Pilihan awal hanya menentukan ke mana mahasiswa diarahkan.
+3. Untuk proyek tambahan dan pintasan langsung, mahasiswa memilih titik awal atau **Atur nanti** setelah menyimpan. Pilihan awal hanya menentukan ke mana mahasiswa diarahkan.
 
 | Titik awal | Tujuan | Langkah pertama |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Model bisnisnya SaaS berlangganan. Pekerjaan inti bisa dilanjutkan tanpa AI. Fit
 [Sembilan isian opsional](apps/web/app/proyek/draft-context.ts) mencakup judul, topik, rumusan masalah, tujuan, latar belakang, ruang lingkup, metode, sumber data dan sampel, serta manfaat dan kontribusi. Profil penelitian, Eksplorasi dan Rancangan berbagi data yang sama.
 
 - **Impor** berjalan di peramban untuk PDF berteks, DOCX dan TXT. Periksa usulan dari struktur dokumen. Pengguna dapat menyimpan konteks tanpa menyimpan teks di Naskah. Berkas asli tetap di perangkat. Dokumen pindai memerlukan OCR yang belum tersedia.
-- **Ekstraksi AI** hanya mengirim potongan teks yang disetujui ke satu model pilihan. OpenAI, Gemini dan Ollama dapat dikonfigurasi bersamaan. Pengguna meninjau kutipan, memilih isian lalu menyimpan. Satu hasil terverifikasi memakai satu unit meski usulan akhirnya tidak dipakai. Lihat [konfigurasi dan rekonsiliasi](docs/context-extraction.md).
+- **Ekstraksi AI** hanya mengirim potongan teks yang disetujui ke satu model pilihan. Saat onboarding pertama, **Buat proyek dan ekstrak** menyimpan detail proyek dan isian manual sebelum meminta kutipan. **Mulai riset** menyimpan pilihan akhir. OpenAI, Gemini dan Ollama dapat dikonfigurasi bersamaan. Pengguna meninjau kutipan, memilih isian lalu menyimpan. Satu hasil terverifikasi memakai satu unit meski usulan akhirnya tidak dipakai. Lihat [konfigurasi dan rekonsiliasi](docs/context-extraction.md).
 - **Privasi** berlaku per akun dan proyek. Perlakukan teks dokumen sebagai data yang tidak tepercaya. Pengguna harus dapat menyelesaikan alur tanpa panggilan model.
 
 ## Peta kode
