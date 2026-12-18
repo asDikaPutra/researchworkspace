@@ -2,6 +2,12 @@
 
 Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa dapat menelusuri alasan keputusan, memeriksa bukti dan menilai dampak revisi sebelum mengubah proposal.
 
+## Mulai berkolaborasi
+
+**[Panduan serah terima](HANDOVER.md)** memuat langkah untuk akun Codex baru, contoh instruksi, instalasi dan cara membagi tugas. Baca [konteks produk](PROJECT_CONTEXT.md) dan [status implementasi](PROJECT_STATUS.md) sebelum memilih pekerjaan dari [backlog](BACKLOG.md). Rujuk [catatan keputusan](DECISIONS.md) dan [panduan agen](AGENTS.md) saat membuat perubahan.
+
+## Aplikasi saat ini
+
 **Ruang kerja** · Setelah masuk, Beranda langsung menampilkan progres dan prioritas proyek terakhir yang dibuka di peramban ini. Jika proyek itu sudah diarsipkan atau tidak dapat diakses, Beranda membuka proyek aktif terbaru. Tanpa proyek aktif, kamu bisa membuat proyek dari ide, topik, sumber, atau draf. Klik nama proyek untuk berpindah, membuat proyek baru, atau membuka **Kelola semua proyek**. Panel **Proyek saya** menyediakan pencarian, perpindahan proyek dan pemulihan arsip tanpa meninggalkan halaman kerja. Formulir **Buat proyek** terbuka dalam modal di atas halaman saat ini. Setelah proyek tersimpan, langsung pilih titik awal riset atau pilih **Atur nanti**. Materi penelitian tersimpan di PostgreSQL melalui API proyek. Peramban hanya menyimpan ID proyek terakhir per akun. Jalankan `npm run db:up` sebelum menjalankan versi ini agar migrasi 010 diterapkan.
 
 **Konteks riset** · Saat membuat proyek, buka Konteks riset atau pilih Saya sudah punya draf. Sembilan isian bersifat opsional dan dapat diubah melalui Profil penelitian. Topik serta alasan digunakan juga di Eksplorasi. Rumusan masalah, tujuan dan metode terhubung ke Rancangan.
