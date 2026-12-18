@@ -82,3 +82,7 @@ Perintah db:up menyusun infra/local.sql dari bootstrap, migrasi berurutan dan sk
 | Tipe atau aset tidak ditemukan | Jalankan npm ci dan npm run generate dari akar proyek. Gunakan skrip akar agar tipe dan materi latihan dibangun sebelum Next.js. |
 
 Deploy, akses penyedia AI, distribusi kredensial Google dan SMTP dan pembayaran nyata belum diaktifkan. Lihat [kriteria rilis](IMPLEMENTATION_ROADMAP.md#07--rilis-dan-pemulihan).
+
+### PDF.js tidak ditemukan setelah git pull
+
+Jika persiapan aset gagal pada `pdf.worker.min.mjs`, hentikan server dengan Ctrl+C. Dari folder yang berisi `package-lock.json` jalankan `npm ci`, lalu `npm run dev`. Gunakan Node.js 24 dan npm 11. Instalasi ini mengganti `node_modules` sesuai lockfile dan mempertahankan database. Di PowerShell, gunakan `npm.cmd` bila eksekusi skrip PowerShell dibatasi.
