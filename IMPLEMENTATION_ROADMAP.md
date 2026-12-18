@@ -44,7 +44,7 @@ Selesaikan skenario pada satu baris sebelum mengaktifkan kemampuan yang bergantu
 | Sprint | Hasil yang didemonstrasikan | Syarat keluar |
 | --- | --- | --- |
 | S0 · Persiapan | Web, API, skema, validasi kontrak dan build lokal. | Instalasi bersih, pengujian serta pemeriksaan HTTP lulus. Catat status CI secara terpisah. |
-| S1 · Akses | Masuk, buat dan buka kembali proyek, pedoman dan paket uji. | Dua akun dengan empat proyek terisolasi. Mode awal manual. U01. |
+| S1 · Akses | Masuk, buat dan buka kembali proyek serta periksa paket. | Dua akun dengan empat proyek terisolasi. Empat titik awal riset. U01. |
 | S2 · Naskah | Editor paragraf dan tabel, simpan otomatis, perbandingan serta pemulihan. | Dua tab menghasilkan konflik yang dapat diselesaikan. Riwayat utuh. U05. |
 | S3 · Revisi | Keputusan, peta hubungan, catatan bimbingan, tugas dan progres. | Skenario Arif 5/8 → 4/8 → 5/8. Penutupan dua arahan independen. U02 dan U06. |
 | S4 · Bukti | Pustaka, karantina PDF, ekstraksi, kutipan, matriks serta penilaian klaim. | Skenario Rani dan studi berlawanan. Sumber dicabut tidak dipakai ulang. U03 dan U04. |
@@ -59,17 +59,17 @@ P1 mencakup riwayat revisi rinci, PDF, laporan AI dan latihan seminar. Pembayara
 
 ### Demo akhir sprint
 
-Rani masuk, membuat proyek S1 tanpa judul final, menyimpan pedoman dan keluar. Setelah masuk lagi ia melihat proyek yang sama. Arif tidak dapat membukanya lewat alamat langsung. Bantuan AI masih manual dan tidak memanggil penyedia.
+Rani masuk, membuat proyek S1 tanpa judul final, memilih titik awal dan keluar. Setelah masuk lagi ia melihat proyek yang sama. Arif tidak dapat membukanya lewat alamat langsung. Membuat proyek tidak memanggil penyedia AI.
 
 | ID dan penanggung jawab | Pekerjaan beserta penerimaan |
 | --- | --- |
 | S1-01 · Platform | Better Auth, verifikasi email, pemulihan, Google opsional, CSRF, audit dan sesi yang dapat dicabut. Uji penolakan, PKCE, nonce dan state sekali pakai. |
-| S1-02 · Data | Migrasi 005 dan ProjectStore menyimpan versi proyek, bukti konfirmasi pedoman dan hasil permintaan. Teruji pada skema kosong dan pembaruan dari 004. |
+| S1-02 · Data | ProjectStore menyimpan versi proyek dan hasil permintaan. Teruji pada skema kosong dan pembaruan dari 004. |
 | S1-03 · API | Validasi alur Google dan SMTP di staging. Uji kuki Secure, HttpOnly, SameSite=Lax, CSRF dan Origin melalui HTTPS di belakang proxy. |
 | S1-04 · API | Setelah 03, implementasikan createProject, listProjects, getProject dan updateProject. Turunkan aktor dari sesi. Uji ID pengguna lain, proyek terarsip dan pengulangan kunci. |
-| S1-05 · Aplikasi | Setelah 04, implementasikan getPolicy, setPolicy dan getEntitlements. Tolak pengaturan yang melonggarkan aturan institusi. Tidak ada periode aktif berarti fitur berbayar tidak tersedia. |
+| S1-05 · Aplikasi | Setelah 04, implementasikan getEntitlements untuk memeriksa fitur paket dan saldo. Tidak ada periode aktif berarti fitur berbayar tidak tersedia. |
 | S1-06 · Web | Hubungkan U03, A02–A04, I01 dan X03 ke tipe kontrak. Sediakan keadaan kosong, kesalahan isian, sesi habis dan perpindahan proyek tanpa data lama. |
-| S1-06a · Konteks riset | [Ekstraksi opsional](docs/context-extraction.md) setelah konfirmasi pedoman. Periksa kutipan terhadap draf dan simpan hanya pilihan pengguna ke profil. Uji biaya, pengulangan dan pembatalan akses. |
+| S1-06a · Konteks riset | [Ekstraksi opsional](docs/context-extraction.md) setelah persetujuan pengiriman teks. Periksa kutipan terhadap draf dan simpan hanya pilihan pengguna ke profil. Uji biaya, pengulangan dan pembatalan akses. |
 | S1-07 · QA | Jalankan dua akun, masing-masing dua proyek, melalui HTTP dan browser. Paksa penggunaan ulang koneksi dan respons terlambat. Simpan hasil uji tersamarkan. |
 
 [Sprint 1.1](AUTHENTICATION.md) mencakup rute akun, sesi dan halaman Next.js. Pengujian lokal memakai pesan sintetis dan simulasi Google. [Sprint 1.2](database/README.md) menyediakan transaksi proyek privat. Berikutnya, uji kredensial eksternal secara terpisah di staging sebelum menghubungkan API proyek.
@@ -100,7 +100,7 @@ Batas unggahan pilot mengikuti kontrak API sebesar 20 MiB. Pembatasan awal 250 h
 
 | Pengujian | Syarat lulus |
 | --- | --- |
-| Memori dan pedoman | Mode manual menghasilkan nol panggilan AI termasuk embedding. Konteks hanya memakai fakta aktif, bagian dan bukti pilihan. Perubahan kebijakan menutup sesi alat yang lama. |
+| Memori dan privasi | Bekerja tanpa AI menghasilkan nol panggilan AI termasuk embedding. Konteks hanya memakai fakta aktif, bagian dan bukti pilihan. Periksa kembali akses saat memakai alat. |
 | Prompt dan alat | Uji dokumen berisi instruksi palsu, argumen tambahan, kunci asing serta upaya ketujuh. Pekerja memeriksa izin, masa sewa dan nomor urut. Hanya mahasiswa boleh menyetujui perubahan. |
 | Tagihan dan vendor | Rebutkan satu unit terakhir dari dua tab. Setelah timeout ambigu, tahan reservasi dan hentikan pengalihan. Rekonsiliasi dua kali menghasilkan satu penyelesaian. Ukur biaya per percobaan terpisah. |
 | Draf | Cocokkan kutipan dan lokasi lalu nilai dukungan makna secara independen. Kegagalan satu klaim menahan seluruh draf. Sumber yang dicabut tidak dapat diterapkan kembali. |

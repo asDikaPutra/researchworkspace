@@ -36,7 +36,7 @@ Bagaimana mahasiswa memulai penelitian, menemukan bukti dan menuntaskan revisi t
 | Tinjauan | Apa yang perlu diperbaiki? | Temuan, catatan bimbingan, dampak |
 | Seminar | Apa yang siap saya bawa? | Kesiapan, ekspor, latihan P1 |
 
-**Keputusan desain.** Beranda akun dan ikhtisar proyek menjadi satu layar. Peta kerja dan profil menjadi tab Beranda. Klik nama proyek untuk berpindah proyek, membuat proyek baru atau membuka pengelolaan semua proyek. Revisi berada di Tinjauan. Ekspor tersedia dari Seminar dan pintasan Naskah. Pengaturan proyek diakses dari nama proyek. Menu akun tetap terpisah agar perubahan mode AI berlaku hanya pada proyek yang dipilih.
+**Keputusan desain.** Beranda akun dan ikhtisar proyek menjadi satu layar. Peta kerja dan profil menjadi tab Beranda. Klik nama proyek untuk berpindah proyek, membuat proyek baru atau membuka pengelolaan semua proyek. Revisi berada di Tinjauan. Ekspor tersedia dari Seminar dan pintasan Naskah. Pengaturan proyek diakses dari nama proyek. Menu akun tetap terpisah dari pengaturan proyek.
 
 Aktivitas menampung hasil pekerjaan yang tertunda. Usulan notifikasi lintas proyek ditunda untuk mengurangi risiko memperlihatkan isi proyek lain. Mentor dapat ditutup dan selalu menunjukkan cakupan aktif.
 
@@ -53,7 +53,7 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 | A01 · Beranda | /beranda | Tampilkan I01 langsung untuk proyek terakhir atau tawarkan A03 jika tidak ada proyek aktif. |
 | A02 · Proyek saya | Panel samping Workspace | Cari proyek di tab Aktif atau Arsip, buka I01 atau pulihkan proyek. |
 | A03 · Buat proyek | Modal di Beranda, Proyek saya atau pemilih proyek | Isi nama kerja, jenjang, bidang, bahasa dan tahap. Setelah tersimpan, lanjut ke A04. |
-| A04 · Persiapan | P/mulai | Tentukan pedoman dan titik masuk ke E01, P01 atau N01. |
+| A04 · Persiapan | P/mulai | Pilih titik awal dari ide, topik, sumber atau draf. Pilih Atur nanti untuk membuka Beranda. |
 | A05 · Akun | /akun | Kelola akses, ambil data pribadi, keluar atau hapus akun dengan autentikasi ulang. |
 | I01 · Beranda proyek | P | Tautan langsung ke Beranda untuk proyek tertentu. Lihat progres dan buka tugas prioritas. |
 | I02 · Peta kerja | P/tugas | Periksa prasyarat, tenggat dan hasil. Tautkan tugas ke bagian terkait. |
@@ -66,7 +66,7 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 
 **Modal pembuatan.** Tombol Batal, tombol tutup dan Escape mengembalikan pengguna ke halaman sebelumnya tanpa menghapus isian halaman itu. Saat penyimpanan berlangsung, formulir terkunci. Tautan lama `/proyek/baru` membuka modal di Beranda dan tetap mengenali `?jalur=draft`.
 
-**Keadaan kosong.** Beranda pertama menawarkan “Buat proyek” dan “Saya sudah punya draf”. Pilihan kedua mengisi titik masuk A04 tanpa melewati penetapan pemilik atau pedoman. Jika persiapan ditunda, proyek tersimpan menawarkan “Lanjutkan persiapan”.
+**Keadaan kosong.** Beranda pertama menawarkan “Buat proyek” dan “Saya sudah punya draf”. Pilihan kedua mengisi titik masuk A04 dengan jalur draf. Jika persiapan ditunda, proyek tersimpan menawarkan “Lanjutkan persiapan”.
 
 ## 03 · Inventaris ruang kerja
 
@@ -86,7 +86,7 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 | S03 · Latihan P1 | P/latihan | Jawab, refleksikan dan setujui tugas belajar ke I02. |
 | X01 · Mentor | Panel konteks | Pilih lingkup dan tinjau usulan. Tutup untuk kembali ke layar asal. |
 | X02 · Aktivitas | P/aktivitas | Tinjau status, batalkan atau buka hasil pada versi asal. |
-| X03 · Pengaturan | P/pengaturan | Kelola pedoman, mode, struktur, arsip dan penghapusan proyek. |
+| X03 · Pengaturan | P/pengaturan | Kelola detail dan arsip proyek. Periksa paket serta kuota. |
 
 **Kontrak kembali.** Simpan identitas bagian, versi, seleksi dan posisi baca sebelum berpindah panel. Jika versi berubah, arahkan ke perbandingan. Tautan tanpa hak akses mengarah ke A02 dengan pesan umum tanpa judul proyek.
 
@@ -96,7 +96,7 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 
 ![Pilihan awal dari ide, sumber atau draf](flows/mulai.svg)
 
-**F02 · Persiapan.** A03 menerima nama kerja tanpa judul final. Konteks riset dapat diisi sebagian atau dilewati. Tampilkan judul, topik, rumusan masalah dan tujuan terlebih dahulu. Detail mencakup latar belakang, ruang lingkup, metode, sumber data dan kontribusi. Profil penelitian memperbarui data yang sama dengan Eksplorasi dan Rancangan. A04 menyimpan struktur, identitas pedoman dan versi. Mode manual berlaku sampai ada konfirmasi. Jika aturan bertentangan, tampilkan keduanya dan pakai batas lebih ketat.
+**F02 · Persiapan.** A03 menerima nama kerja tanpa judul final. Konteks riset dapat diisi sebagian atau dilewati. Tampilkan judul, topik, rumusan masalah dan tujuan terlebih dahulu. Detail mencakup latar belakang, ruang lingkup, metode, sumber data dan kontribusi. Profil penelitian memperbarui data yang sama dengan Eksplorasi dan Rancangan. A04 langsung menawarkan empat titik awal. Pengguna yang memilih ekstraksi AI meninjau dan menyetujui teks sebelum mengirimnya.
 
 - **Ide atau topik.** Bedakan “Belum tahu” dan topik yang sudah ada. Keduanya masuk E01. Pengguna bertopik dapat langsung memeriksa kelayakan tanpa membuat alternatif baru.
 - **Sumber.** Bawa DOI, PDF atau entri manual ke P01. Simpan pertanyaan eksplorasi jika bukti belum cukup. Sumber boleh disimpan tanpa keputusan.
@@ -238,7 +238,7 @@ Buka **wireframe.html** secara lokal. Pilih skenario melalui menu “Skenario”
 
 | Layar | Susunan dan aksi dominan | Hal yang diamati |
 | --- | --- | --- |
-| A · Mulai | Jenjang, bahan awal dan mode manual. Pilih jalur. | Apakah pengguna tahu cara membawa sumber atau draf? |
+| A · Mulai | Jenjang dan bahan awal. Pilih jalur. | Apakah pengguna tahu cara membawa sumber atau draf? |
 | B · Ikhtisar | Progres, keputusan, tugas prioritas dan alasannya. | Apakah perubahan progres mudah dijelaskan? |
 | C · Eksplorasi dan rancangan | Alternatif, akses data, pertanyaan dan metode. | Dapatkah peserta memilih arah yang layak? |
 | D · Bukti dan naskah | Klaim, halaman sumber, kutipan dan pengeditan. | Apakah peserta memeriksa dukungan sebelum menyimpan? |
@@ -258,13 +258,13 @@ Buka **wireframe.html** secara lokal. Pilih skenario melalui menu “Skenario”
 
 1. **Rani, S1.** Anda hanya punya akses ke satu fakultas. Pilih arah yang dapat diteliti, periksa apakah bukti mendukung kalimat naskah dan simpan versi yang dapat Anda pertanggungjawabkan.
 2. **Arif, S2.** Pembimbing meminta fokus UMKM. Tunjukkan dampaknya tanpa menyimpan. Ulangi dan terapkan perubahan. Perbaiki kriteria sampel tanpa menghapus studi pembanding. Jelaskan tugas yang masih terbuka.
-3. **Kedua jenjang.** Temukan versi yang bisa dibawa ke bimbingan dan jelaskan peringatan yang tersisa. Ulangi pekerjaan dengan mode manual. Cari sumber yang hanya memiliki metadata dan jelaskan simpulan yang boleh ditarik.
+3. **Kedua jenjang.** Temukan versi yang bisa dibawa ke bimbingan dan jelaskan peringatan yang tersisa. Ulangi pekerjaan tanpa AI. Cari sumber yang hanya memiliki metadata dan jelaskan simpulan yang boleh ditarik.
 
 ### Peta ke PRD
 
 | Kelompok alur | Persyaratan | Bukti pengujian yang diharapkan |
 | --- | --- | --- |
-| F01, F02, F12 | FR-01–06 · U01 | Akses pulih, proyek privat, tiga pintu masuk, mode awal manual. |
+| F01, F02, F12 | FR-01–06 · U01 | Akses pulih, proyek privat, empat titik awal, ekstraksi opsional. |
 | F03, F04, F09 | FR-07–12 · U02 | Riwayat keputusan tetap ada dan hanya tugas terkait dibuka kembali. |
 | F03, F05 | FR-13–18 · U03 | Kelayakan dan kontribusi sesuai bukti dan variasi metode. |
 | F05, F06 | FR-19–24 · U04 | Bukti menuju lokasi yang tepat dan sumber hilang ditandai. |

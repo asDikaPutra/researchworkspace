@@ -10,7 +10,6 @@ import {
   Param,
   Patch,
   Post,
-  Put,
   Req,
   Res,
   UseFilters,
@@ -25,7 +24,7 @@ import type { ProjectProblemCode } from "./service.js";
 
 const titles: Record<ProjectProblemCode, string> = {
   extraction_blocked:
-    "Ekstraksi AI tidak tersedia untuk pedoman, paket, atau model yang dipilih. Kamu tetap bisa mengisi sendiri.",
+    "Ekstraksi AI tidak tersedia untuk paket atau model yang dipilih. Kamu tetap bisa mengisi sendiri.",
   extraction_failed:
     "Tidak ada kutipan yang bisa diverifikasi. Periksa teks atau lengkapi konteks secara manual. Kuota tidak terpakai.",
   extraction_unknown:
@@ -42,8 +41,6 @@ const titles: Record<ProjectProblemCode, string> = {
   invalid_request: "Permintaan tidak terbaca.",
   unauthenticated: "Silakan masuk kembali.",
   forbidden: "Permintaan ditolak. Muat ulang halaman.",
-  policy_restricted:
-    "Pengaturan tidak boleh melonggarkan kebijakan institusi atau batas pedoman.",
   not_found: "Proyek tidak tersedia.",
   stale_version: "Versi proyek sudah berubah. Muat ulang versi terbaru.",
   request_conflict: "Kunci permintaan sudah dipakai dengan isi berbeda.",
@@ -118,46 +115,8 @@ const nonBlankText = (max: number) =>
     .regex(/^[^\p{Cc}]+$/u)
     .refine((value) => /\S/.test(value));
 
-function hasDisallowedControlChar(value: string) {
-  for (let i = 0; i < value.length; i++) {
-    const code = value.charCodeAt(i);
-    if (
-      (code >= 0 && code <= 8) ||
-      code === 11 ||
-      code === 12 ||
-      (code >= 14 && code <= 31) ||
-      code === 127
-    ) {
-      return true;
-    }
-  }
-  return false;
-}
-
-const nonBlankMultilineText = (max: number) =>
-  z
-    .string()
-    .min(1)
-    .max(max)
-    .refine((value) => !hasDisallowedControlChar(value) && /\S/.test(value));
-
 const uuidSchema = z.uuid();
 const stageSchema = z.enum(["explore", "proposal", "revision", "seminar"]);
-const aiModeSchema = z.enum(["manual", "review", "draft"]);
-
-const guidelineSchema = z.strictObject({
-  origin: nonBlankText(120),
-  maximumMode: aiModeSchema,
-  rules: nonBlankMultilineText(4000),
-});
-
-const policyUpdateSchema = z.strictObject({
-  baseVersion: z.number().int().min(1).max(2147483647),
-  aiMode: aiModeSchema,
-  guideline: guidelineSchema.optional(),
-  confirm: z.literal(true),
-});
-
 const listQuerySchema = z.strictObject({
   archived: z.enum(["true", "false"]).optional(),
   q: nonBlankText(100).optional(),
@@ -353,39 +312,5 @@ export class ProjectsController {
         input: input.data,
       }),
     );
-  }
-
-  @Get(":projectId/policy")
-  async getPolicy(
-    @Param("projectId") rawId: string,
-    @Req() req: FastifyRequest,
-    @Res() reply: FastifyReply,
-  ) {
-    const session = await this.authenticate(req, reply);
-    const id = uuidSchema.safeParse(rawId);
-    if (!id.success) throw new ProjectError(422, "invalid_input");
-    const policy = await this.projects.getPolicy(session, id.data);
-    return reply.code(200).send(policy);
-  }
-
-  @Put(":projectId/policy")
-  async setPolicy(
-    @Param("projectId") rawId: string,
-    @Req() req: FastifyRequest,
-    @Res() reply: FastifyReply,
-  ) {
-    const session = await this.authenticate(req, reply);
-    const key = this.assertMutation(req, session);
-    const id = uuidSchema.safeParse(rawId);
-    if (!id.success) throw new ProjectError(422, "invalid_input");
-    const parsed = policyUpdateSchema.safeParse(req.body);
-    if (!parsed.success) throw new ProjectError(422, "invalid_input");
-    const policy = await this.projects.setPolicy(
-      session,
-      id.data,
-      key,
-      parsed.data,
-    );
-    return reply.code(200).send(policy);
   }
 }

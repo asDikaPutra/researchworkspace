@@ -3,7 +3,7 @@ import { ProjectOnboarding } from "./onboarding";
 import "../../workspace.css";
 
 export const metadata: Metadata = {
-  title: "Persiapan & pedoman · Risetku",
+  title: "Persiapan proyek · Risetku",
   referrer: "no-referrer",
 };
 

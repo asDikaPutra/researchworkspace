@@ -14,6 +14,11 @@ type Props = {
 };
 export function ContextAssistant(props: Props) {
   const [open, show] = useState(false);
+  const [load] = useState(
+    () => (signal: AbortSignal) => contextOptions(props.ctx.project.id, signal),
+  );
+  const { data } = useData(load);
+  if (!data?.routes.length) return null;
   return (
     <>
       <button
@@ -54,7 +59,6 @@ function ExtractionDialog({
     route: model,
     consent: true as const,
     baseVersion: ctx.work.version,
-    policyVersion: data?.policyVersion ?? 0,
   };
   const ready =
     !!data &&
@@ -125,7 +129,7 @@ function ExtractionDialog({
           </div>
         </>
       ) : !data ? (
-        <p role="status">{error || "Memeriksa izin proyek…"}</p>
+        <p role="status">{error || "Memeriksa model dan kuota…"}</p>
       ) : !model || !data.available ? (
         <p role="status">
           {!model
@@ -183,8 +187,8 @@ function ExtractionDialog({
                 checked={consent}
                 onChange={(e) => allow(e.target.checked)}
               />
-              Saya memiliki izin untuk mengirim teks di atas ke {model} dan
-              menyimpan usulan yang terverifikasi.
+              Saya setuju mengirim teks di atas ke {model} dan menyimpan usulan
+              yang terverifikasi.
             </label>
           </fieldset>
           <small>

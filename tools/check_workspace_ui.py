@@ -12,6 +12,13 @@ from playwright.sync_api import expect
 
 def check_workspace(page, base):
     errors = []
+    policy_requests = []
+    page.on(
+        "request",
+        lambda req: (
+            policy_requests.append(req.url) if req.url.endswith("/policy") else None
+        ),
+    )
     page.on("pageerror", lambda error: errors.append(error))
 
     def click(text):
@@ -91,8 +98,9 @@ def check_workspace(page, base):
     fill("name", "Skripsi Rani")
     layout(360, "buat")
     click("Buat dan lanjutkan")
-    click("Lanjutkan tanpa AI")
+    expect(page.locator("main h1")).to_have_text("Mulai dari mana?")
     expect(page.locator(".choice:has-text('Sudah punya draf') input")).to_be_checked()
+    layout(1440, "mulai")
     layout(360, "mulai")
     click("Mulai riset")
     expect(page).to_have_url(re.compile("/naskah$"))
@@ -169,6 +177,8 @@ def check_workspace(page, base):
     expect(page.locator(".rail nav a[aria-current]")).to_have_text("Beranda")
     expect(page.locator(".switch")).to_contain_text("Skripsi Rani")
     expect(page.locator(".journey")).to_be_visible()
+    expect(page.locator("main")).not_to_contain_text("Atur izin AI")
+    expect(page.locator(".profile-summary")).to_contain_text("Konteks riset")
     expect(page.locator(".vista a")).to_have_attribute(
         "href", re.compile("/eksplorasi$")
     )
@@ -179,6 +189,10 @@ def check_workspace(page, base):
     page.goto(root)
     expect(page.locator(".vista a")).to_have_attribute("href", re.compile("/tinjauan$"))
     click("Pengaturan")
+    expect(page.locator("main")).to_contain_text("Paket dan kuota")
+    expect(page.locator("main")).not_to_contain_text("Pedoman")
+    expect(page.locator("main")).to_contain_text("Status paket")
+    layout(1440, "pengaturan")
     click("Arsipkan proyek")
     click("Ya, arsipkan")
     expect(page.get_by_text("Pulihkan", exact=True)).to_be_visible()
@@ -215,13 +229,7 @@ def check_workspace(page, base):
             expect(page.locator(".vista")).to_contain_text("Lanjutkan persiapan")
             page.goto(base + "/beranda")
             click("Lanjutkan persiapan")
-            page.locator('input[type="checkbox"]').first.check()
-            fill("origin", "Pedoman Fakultas")
-            fill("rules", "Penulisan mandiri.")
-            page.locator('input[type="checkbox"]').last.check()
-            click("Konfirmasi pedoman")
-        else:
-            click("Lanjutkan tanpa AI")
+        expect(page.locator("main h1")).to_have_text("Mulai dari mana?")
         page.locator(".choice").get_by_text(entry, exact=True).click()
         click("Mulai riset")
         expect(page).to_have_url(re.compile("/" + route + "$"))
@@ -398,7 +406,7 @@ Contoh referensi"""
         assert create.evaluate("el=>el.scrollWidth <= el.clientWidth")
     confirm.check()
     submit.click()
-    click("Lanjutkan tanpa AI")
+    expect(page.locator("main h1")).to_have_text("Mulai dari mana?")
     click("Mulai riset")
     expect(page.locator('[name="body"]')).to_have_value(draft)
     newroot = page.url.removesuffix("/naskah")
@@ -425,7 +433,7 @@ Contoh referensi"""
     page.locator(".context-toggle").click()
     fill("title", "Judul sementara")
     click("Buat dan lanjutkan")
-    click("Lanjutkan tanpa AI")
+    expect(page.locator("main h1")).to_have_text("Mulai dari mana?")
     click("Sudah punya draf")
     attach("catatan.txt", b"Judul: Judul berbeda\nTopic: Libraries")
     expect(page.locator('[name="title"]')).to_have_value("Judul sementara")
@@ -442,6 +450,7 @@ Contoh referensi"""
     )
     page.goto(previous)
     expect(page.locator(".switch")).to_contain_text("Literasi digital")
+    assert not policy_requests
     assert not errors, errors
     print(
         "OK · proyek, persiapan, tujuh bagian, tugas, arsip, pemulihan dan empat titik awal"

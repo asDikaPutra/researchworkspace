@@ -4,10 +4,9 @@ import type { components } from "@risetku/contracts";
 import { Database } from "../database.js";
 import type { Session } from "../project-store.js";
 import {
-  buildPolicy,
   buildEntitlements,
-  type PolicyRecord,
-} from "../policy/entitlements.js";
+  type EntitlementRecord,
+} from "../billing/entitlements.js";
 import { ProjectError } from "./service.js";
 import {
   ContextModel,
@@ -17,11 +16,8 @@ import {
   type Suggestions,
 } from "./context-model.js";
 
-function allowed(record: PolicyRecord) {
-  return (
-    buildPolicy(record).effectiveMode !== "manual" &&
-    buildEntitlements(record.entitlements).operations.includes("review")
-  );
+function allowed(record: EntitlementRecord) {
+  return buildEntitlements(record).operations.includes("review");
 }
 function translate(e: unknown): never {
   if (e instanceof ProjectError) throw e;
@@ -49,12 +45,16 @@ export class ContextExtractionService {
     session: Session,
     id: string,
   ): Promise<components["schemas"]["ContextOptions"]> {
-    const record = await this.db.projects.getPolicy(session, id);
-    if (!record || record.archived) throw new ProjectError(404, "not_found");
+    const record = await this.db.projects
+      .contextTransaction(
+        session,
+        id,
+        async (_client, entitlements) => entitlements,
+      )
+      .catch(translate);
     return {
       routes: allowed(record) ? [...this.model.routes.keys()] : [],
-      policyVersion: record.policyVersion,
-      available: buildEntitlements(record.entitlements).quota?.available ?? 0,
+      available: buildEntitlements(record).quota?.available ?? 0,
     };
   }
   async extract(
@@ -71,11 +71,7 @@ export class ContextExtractionService {
     const projects = this.db.projects;
     const claim = await projects
       .contextTransaction(session, id, async (c, record, version) => {
-        if (
-          !route ||
-          !allowed(record) ||
-          record.policyVersion !== input.policyVersion
-        )
+        if (!route || !allowed(record))
           throw new ProjectError(403, "extraction_blocked");
         if (version !== input.baseVersion)
           throw new ProjectError(409, "workspace_changed");
@@ -111,7 +107,7 @@ export class ContextExtractionService {
         if (recent.uncertain) throw new ProjectError(409, "extraction_unknown");
         if (recent.running || recent.attempts >= 4)
           throw new ProjectError(429, "extraction_busy");
-        const period = record.entitlements.period?.id;
+        const period = record.period?.id;
         if (!period) throw new ProjectError(429, "quota_unavailable");
         const job = (
           await c.query(
@@ -136,9 +132,8 @@ export class ContextExtractionService {
       .contextTransaction(session, id, async (c, record, version) => {
         const current =
           authorized &&
-          record.policyVersion === input.policyVersion &&
           version === input.baseVersion &&
-          record.entitlements.period?.id === claim.period &&
+          record.period?.id === claim.period &&
           allowed(record);
         const outcome =
           result.status === "unknown"

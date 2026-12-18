@@ -8,19 +8,12 @@ import type { components } from "@risetku/contracts";
 import type { Pool, PoolClient } from "pg";
 import type { Identity } from "./auth/identity.js";
 import type {
-  AiMode,
   EntitlementRecord,
-  PolicyRecord,
   SubscriptionRecord,
-} from "./policy/entitlements.js";
-import {
-  buildEntitlements,
-  computeEffectiveMode,
-} from "./policy/entitlements.js";
-
+} from "./billing/entitlements.js";
 export type Session = NonNullable<Awaited<ReturnType<Identity["session"]>>>;
 type Schemas = components["schemas"];
-export type ProjectMetadata = Omit<Schemas["Project"], "effectiveMode">;
+export type ProjectMetadata = Schemas["Project"];
 export type ProjectCursor = { createdAt: string; id: string };
 export type ProjectListOptions = {
   archived: boolean;
@@ -29,10 +22,6 @@ export type ProjectListOptions = {
   cursor?: ProjectCursor;
 };
 type ProjectRow = Omit<ProjectMetadata, "field"> & { field: string | null };
-type Confirmation = Pick<Schemas["PolicyUpdate"], "baseVersion" | "confirm"> & {
-  guideline: Schemas["Guideline"];
-};
-
 function toMetadata(row: ProjectRow): ProjectMetadata {
   const project: ProjectMetadata = {
     id: row.id,
@@ -42,8 +31,6 @@ function toMetadata(row: ProjectRow): ProjectMetadata {
     stage: row.stage,
     version: row.version,
     archived: row.archived,
-    policyVersion: row.policyVersion,
-    aiMode: row.aiMode,
   };
   return row.field === null ? project : { ...project, field: row.field };
 }
@@ -121,124 +108,19 @@ async function selectEntitlements(
   };
 }
 
-async function selectActiveGuidelineCeilings(client: PoolClient): Promise<{
-  guideline: Schemas["Guideline"] | null;
-  confirmedAt: string | null;
-  institutionalCeiling: AiMode | null;
-}> {
-  const latestResult = await client.query<{
-    origin: string;
-    maximumMode: AiMode;
-    rules: string | null;
-    confirmedAt: string;
-  }>(
-    `SELECT origin,
-            maximum_mode AS "maximumMode",
-            rules->>'rules' AS rules,
-            to_char(confirmed_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "confirmedAt"
-       FROM riset.guidelines
-      WHERE project_id = riset.active_project()
-        AND confirmed_at IS NOT NULL
-        AND maximum_mode IS NOT NULL
-      ORDER BY version DESC
-      LIMIT 1`,
-  );
-  const instResult = await client.query<{ ceiling: AiMode | null }>(
-    `SELECT CASE min(riset.mode_rank(maximum_mode))
-              WHEN 0 THEN 'manual'
-              WHEN 1 THEN 'review'
-              WHEN 2 THEN 'draft'
-            END AS ceiling
-       FROM riset.guidelines
-      WHERE project_id = riset.active_project()
-        AND institutional IS TRUE
-        AND confirmed_at IS NOT NULL
-        AND maximum_mode IS NOT NULL`,
-  );
-  const latest = latestResult.rows[0];
-  return {
-    guideline:
-      latest && typeof latest.rules === "string"
-        ? {
-            origin: latest.origin,
-            maximumMode: latest.maximumMode,
-            rules: latest.rules,
-          }
-        : null,
-    confirmedAt: latest ? latest.confirmedAt : null,
-    institutionalCeiling: instResult.rows[0]?.ceiling ?? null,
-  };
-}
-
-async function selectActivePolicy(
-  client: PoolClient,
-): Promise<PolicyRecord | null> {
-  const projectResult = await client.query<{
-    policyVersion: number;
-    aiMode: AiMode;
-    archived: boolean;
-  }>(
-    `SELECT policy_version AS "policyVersion",
-            ai_mode AS "aiMode",
-            archived_at IS NOT NULL AS archived
-       FROM riset.projects
-      WHERE id = riset.active_project()`,
-  );
-  const row = projectResult.rows[0];
-  if (!row) return null;
-  const ceilings = await selectActiveGuidelineCeilings(client);
-  const entitlements = await selectEntitlements(client);
-  return {
-    policyVersion: row.policyVersion,
-    aiMode: row.aiMode,
-    archived: row.archived,
-    guideline: ceilings.guideline,
-    confirmedAt: ceilings.confirmedAt,
-    institutionalCeiling: ceilings.institutionalCeiling,
-    entitlements,
-  };
-}
-
-async function attachEffectiveMode(
-  client: PoolClient,
-  project: ProjectMetadata,
-  operations: readonly ("review" | "draft")[],
-): Promise<Schemas["Project"]> {
-  if (project.archived || project.aiMode === "manual") {
-    return { ...project, effectiveMode: "manual" };
-  }
-  await client.query(
-    "SELECT set_config('riset.project_id',$1::uuid::text,true)",
-    [project.id],
-  );
-  const ceilings = await selectActiveGuidelineCeilings(client);
-  return {
-    ...project,
-    effectiveMode: computeEffectiveMode({
-      aiMode: project.aiMode,
-      archived: project.archived,
-      guidelineCeiling: ceilings.guideline?.maximumMode ?? null,
-      institutionalCeiling: ceilings.institutionalCeiling,
-      operations,
-    }),
-  };
-}
-
 async function selectActiveProject(
   client: PoolClient,
 ): Promise<ProjectMetadata | null> {
   const result = await client.query<ProjectRow>(
     `SELECT id,name,degree,field,language,stage,version,
-            archived_at IS NOT NULL AS archived,
-            policy_version AS "policyVersion",
-            ai_mode AS "aiMode"
+            archived_at IS NOT NULL AS archived
        FROM riset.projects WHERE id=riset.active_project()`,
   );
   return result.rows[0] ? toMetadata(result.rows[0]) : null;
 }
 
 // Internal only. Resolve the session anew for each request. Tenant and author
-// are never accepted as fields of a project or a guideline.
+// are never accepted as fields of a project.
 export class ProjectStore {
   constructor(private readonly pool: Pool) {}
 
@@ -278,7 +160,7 @@ export class ProjectStore {
     id: string,
     work: (
       client: PoolClient,
-      policy: PolicyRecord,
+      entitlements: EntitlementRecord,
       version: number,
     ) => Promise<T>,
   ) {
@@ -288,14 +170,12 @@ export class ProjectStore {
         "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
         ["context:" + id],
       );
-      const policy = await selectActivePolicy(client);
-      if (!policy || policy.archived)
-        throw Object.assign(Error("not_found"), { code: "P0002" });
+      const entitlements = await selectEntitlements(client);
       const snapshot = await client.query(
         "SELECT version FROM riset.workspace WHERE project_id=$1 FOR SHARE",
         [id],
       );
-      return work(client, policy, snapshot.rows[0]?.version ?? 0);
+      return work(client, entitlements, snapshot.rows[0]?.version ?? 0);
     });
   }
 
@@ -356,8 +236,7 @@ export class ProjectStore {
           input.context,
           input.draftText,
         );
-      const entitlement = buildEntitlements(await selectEntitlements(client));
-      return attachEffectiveMode(client, project, entitlement.operations);
+      return project;
     });
   }
 
@@ -385,8 +264,6 @@ export class ProjectStore {
       const result = await client.query<ProjectRow & { createdAt: string }>(
         `SELECT id,name,degree,field,language,stage,version,
                 archived_at IS NOT NULL AS archived,
-                policy_version AS "policyVersion",
-                ai_mode AS "aiMode",
                 to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "createdAt"
            FROM riset.projects
           WHERE ${conditions.join(" AND ")}
@@ -397,17 +274,7 @@ export class ProjectStore {
       const hasMore = result.rows.length > options.limit;
       const page = hasMore ? result.rows.slice(0, options.limit) : result.rows;
       const last = hasMore ? page[page.length - 1] : undefined;
-      const metadata = page.map((row) => toMetadata(row));
-      const needsPolicy = metadata.some(
-        (item) => !item.archived && item.aiMode !== "manual",
-      );
-      const operations = needsPolicy
-        ? buildEntitlements(await selectEntitlements(client)).operations
-        : [];
-      const items: Schemas["Project"][] = [];
-      for (const item of metadata) {
-        items.push(await attachEffectiveMode(client, item, operations));
-      }
+      const items = page.map(toMetadata);
       return {
         items,
         next: last ? { createdAt: last.createdAt, id: last.id } : undefined,
@@ -419,18 +286,6 @@ export class ProjectStore {
     return this.transaction(session, id, (client) =>
       selectActiveProject(client),
     );
-  }
-
-  getWithEffectiveMode(session: Session, id: string) {
-    return this.transaction(session, id, async (client) => {
-      const project = await selectActiveProject(client);
-      if (!project) return null;
-      const operations =
-        !project.archived && project.aiMode !== "manual"
-          ? buildEntitlements(await selectEntitlements(client)).operations
-          : [];
-      return attachEffectiveMode(client, project, operations);
-    });
   }
 
   update(
@@ -461,11 +316,7 @@ export class ProjectStore {
       );
       const project = await selectActiveProject(client);
       if (!project) throw Object.assign(Error("not_found"), { code: "P0002" });
-      const operations =
-        !project.archived && project.aiMode !== "manual"
-          ? buildEntitlements(await selectEntitlements(client)).operations
-          : [];
-      return attachEffectiveMode(client, project, operations);
+      return project;
     });
   }
 
@@ -473,53 +324,5 @@ export class ProjectStore {
     return this.transaction(session, null, (client) =>
       selectEntitlements(client),
     );
-  }
-
-  getPolicy(session: Session, id: string) {
-    return this.transaction(session, id, (client) =>
-      selectActivePolicy(client),
-    );
-  }
-
-  setPolicy(
-    session: Session,
-    id: string,
-    key: string,
-    input: Schemas["PolicyUpdate"],
-  ) {
-    return this.transaction(session, id, async (client) => {
-      await client.query(
-        "SELECT riset.set_policy($1,$2,$3,$4,$5,$6,$7,$8) AS version",
-        [
-          id,
-          key,
-          input.baseVersion,
-          input.aiMode,
-          input.confirm,
-          input.guideline?.origin ?? null,
-          input.guideline?.maximumMode ?? null,
-          input.guideline?.rules ?? null,
-        ],
-      );
-      const policy = await selectActivePolicy(client);
-      if (!policy) throw Object.assign(Error("not_found"), { code: "P0002" });
-      return policy;
-    });
-  }
-
-  confirmGuideline(
-    session: Session,
-    id: string,
-    key: string,
-    input: Confirmation,
-  ) {
-    return this.transaction(session, id, async (client) => {
-      const { origin, maximumMode, rules } = input.guideline;
-      const result = await client.query<{ version: number }>(
-        "SELECT riset.confirm_guideline($1,$2,$3,$4,$5,$6,$7) AS version",
-        [id, key, input.baseVersion, input.confirm, origin, maximumMode, rules],
-      );
-      return result.rows[0]!.version;
-    });
   }
 }

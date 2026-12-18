@@ -58,9 +58,8 @@ Di NestJS, [ProjectStore](../apps/api/src/project-store.ts) menerima sesi yang b
 | create | Mengambil tenant dari sesi, membuat proyek manual dan menyimpan versi pertama. Mengembalikan UUID proyek. |
 | get | Mengambil metadata milik pemanggil. Proyek asing dan terhapus menghasilkan null. Hak efektif AI harus diperiksa terpisah. |
 | update | Mengunci proyek dan memeriksa baseVersion. Mengembalikan nomor versi metadata baru. Riwayat mencatat nama, tahap, waktu arsip, waktu pencatatan dan aktor. |
-| confirmGuideline | Memerlukan konfirmasi eksplisit dan baseVersion yang mengacu ke policyVersion. Menyimpan asal, aturan, batas mode, waktu server dan aktor. Mengembalikan versi kebijakan baru tanpa mengubah versi metadata. |
 
-Konfirmasi pribadi tidak mengaktifkan AI. Operasi ini terbatas pada proyek manual. Penerapan kebijakan institusi dan paket masuk S1-05. Saat proyek diarsipkan, riwayat metadata tetap tersedia bagi pemilik. Isi penelitian dan pedoman disembunyikan. Untuk memulihkan, kirim nama dan tahap yang sama dengan archived bernilai false. Selesaikan pekerjaan dan reservasi yang belum ditutup sebelum mengarsipkan.
+Saat proyek diarsipkan, riwayat metadata tetap tersedia bagi pemilik. Isi penelitian disembunyikan. Untuk memulihkan, kirim nama dan tahap yang sama dengan archived bernilai false. Selesaikan pekerjaan dan reservasi yang belum ditutup sebelum mengarsipkan.
 
 ### Pengulangan dan konflik
 
@@ -88,3 +87,5 @@ Migrasi `007_workspace.sql` menambahkan pilihan awal dan profil penelitian, penc
 Migrasi `008_research_context.sql` memperluas profil di `riset.workspace` dengan judul, ruang lingkup, sumber data dan kontribusi. Proyek lama memakai nilai kosong untuk kolom baru. Pembuatan proyek, konteks dan teks Draf awal berjalan dalam satu transaksi. Sidik jari isi awal mencegah pengulangan permintaan mengubah profil. Penyuntingan berikutnya memeriksa versi ruang kerja dan kebijakan akses proyek.
 
 Migrasi `009_context_extraction.sql` menghubungkan tinjauan konteks dengan reservasi kuota, klaim pekerjaan, jejak percobaan dan penyelesaian. Pekerjaan sinkron ditandai terkirim dalam transaksi reservasi. Panduan [rekonsiliasi operator](../docs/context-extraction.md#rekonsiliasi-operator) menjelaskan cara menangani panggilan yang statusnya belum pasti.
+
+Migrasi `010_retire_project_policy.sql` menghapus fungsi pengaturan AI proyek dan mencabut akses aplikasi ke tabel pedoman. Catatan lama dipertahankan untuk riwayat. Reservasi dan penyelesaian AI memeriksa fitur langganan dan periode kuota tanpa bergantung pada pengaturan lama. Jalankan `npm run db:up` sebelum memulai API versi ini.

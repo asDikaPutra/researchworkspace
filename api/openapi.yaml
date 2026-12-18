@@ -3,7 +3,7 @@ info:
   title: Risetku · API aplikasi
   version: 0.2.0
   description: Draf kontrak. REST satu origin. Mutasi memerlukan Origin tepercaya dan CSRF. Gunakan kunci idempotensi pada rute yang menentukannya.
-    Mode awal manual. Semua contoh sintetis.
+    Semua contoh sintetis.
 servers:
 - url: /api/v1
 security:
@@ -605,9 +605,6 @@ paths:
                   language: id
                   stage: proposal
                   archived: false
-                  policyVersion: 1
-                  aiMode: manual
-                  effectiveMode: manual
                   version: 1
         '400':
           $ref: '#/components/responses/Error400'
@@ -658,7 +655,7 @@ paths:
       tags:
       - Proyek
       operationId: createProject
-      summary: Buat proyek dalam mode manual
+      summary: Buat proyek penelitian
       responses:
         '201':
           description: Tersimpan
@@ -674,9 +671,6 @@ paths:
                 language: id
                 stage: proposal
                 archived: false
-                policyVersion: 1
-                aiMode: manual
-                effectiveMode: manual
                 version: 1
         '400':
           $ref: '#/components/responses/Error400'
@@ -734,9 +728,6 @@ paths:
                 language: id
                 stage: proposal
                 archived: false
-                policyVersion: 1
-                aiMode: manual
-                effectiveMode: manual
                 version: 1
         '400':
           $ref: '#/components/responses/Error400'
@@ -779,9 +770,6 @@ paths:
                 language: id
                 stage: explore
                 archived: true
-                policyVersion: 1
-                aiMode: manual
-                effectiveMode: manual
                 version: 2
         '400':
           $ref: '#/components/responses/Error400'
@@ -972,7 +960,6 @@ paths:
                 $ref: '#/components/schemas/ContextOptions'
               example:
                 routes: [OpenAI/gpt-4.1-mini]
-                policyVersion: 2
                 available: 10
         '401':
           $ref: '#/components/responses/Error401'
@@ -1006,7 +993,6 @@ paths:
               route: OpenAI/gpt-4.1-mini
               consent: true
               baseVersion: 0
-              policyVersion: 2
       responses:
         '200':
           description: Usulan terverifikasi. Profil tidak berubah sampai pengguna menyimpan.
@@ -1086,110 +1072,6 @@ paths:
             example:
               baseVersion: 1
               confirm: delete
-  /projects/{projectId}/policy:
-    get:
-      tags:
-      - Proyek
-      operationId: getPolicy
-      summary: Baca pedoman dan izin efektif
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Policy'
-              example:
-                policyVersion: 1
-                aiMode: manual
-                effectiveMode: manual
-        '400':
-          $ref: '#/components/responses/Error400'
-        '401':
-          $ref: '#/components/responses/Error401'
-        '403':
-          $ref: '#/components/responses/Error403'
-        '404':
-          $ref: '#/components/responses/Error404'
-        '409':
-          $ref: '#/components/responses/Error409'
-        '429':
-          $ref: '#/components/responses/Error429'
-        '503':
-          $ref: '#/components/responses/Error503'
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-    put:
-      tags:
-      - Proyek
-      operationId: setPolicy
-      summary: Konfirmasi pedoman dan mode bantuan
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Policy'
-              example:
-                policyVersion: 2
-                aiMode: review
-                effectiveMode: review
-                confirmedAt: '2026-08-10T02:00:00Z'
-                guideline:
-                  origin: Pedoman fakultas
-                  maximumMode: review
-                  rules: Tinjauan saja.
-        '400':
-          $ref: '#/components/responses/Error400'
-        '401':
-          $ref: '#/components/responses/Error401'
-        '403':
-          $ref: '#/components/responses/Error403'
-        '404':
-          $ref: '#/components/responses/Error404'
-        '409':
-          $ref: '#/components/responses/Error409'
-        '413':
-          $ref: '#/components/responses/Error413'
-        '415':
-          $ref: '#/components/responses/Error415'
-        '422':
-          $ref: '#/components/responses/Error422'
-        '429':
-          $ref: '#/components/responses/Error429'
-        '503':
-          $ref: '#/components/responses/Error503'
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - $ref: '#/components/parameters/X-CSRF-Token'
-      - $ref: '#/components/parameters/Idempotency-Key'
-      description: baseVersion menunjuk policyVersion. Tanpa pedoman, izin efektif manual. Naikkan versi, hentikan
-        antrean terlarang dan tutup alat lama. Pedoman kampus terverifikasi tidak dapat dilonggarkan pengguna.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PolicyUpdate'
-            example:
-              baseVersion: 1
-              aiMode: review
-              confirm: true
-              guideline:
-                origin: Pedoman fakultas
-                maximumMode: review
-                rules: Tinjauan saja.
   /projects/{projectId}/decisions:
     get:
       tags:
@@ -3450,7 +3332,6 @@ paths:
             schema:
               $ref: '#/components/schemas/PreviewInput'
             example:
-              policyVersion: 2
               section:
                 sectionId: 00000000-0000-4000-8000-000000000002
                 version: 3
@@ -3530,7 +3411,6 @@ paths:
             schema:
               $ref: '#/components/schemas/NewJob'
             example:
-              policyVersion: 2
               section:
                 sectionId: 00000000-0000-4000-8000-000000000002
                 version: 3
@@ -4555,22 +4435,19 @@ components:
     ContextOptions:
       type: object
       additionalProperties: false
-      required: [routes, policyVersion, available]
+      required: [routes, available]
       properties:
         routes:
           type: array
           items:
             type: string
-        policyVersion:
-          type: integer
-          minimum: 1
         available:
           type: integer
           minimum: 0
     ContextExtraction:
       type: object
       additionalProperties: false
-      required: [route, text, consent, baseVersion, policyVersion]
+      required: [route, text, consent, baseVersion]
       properties:
         route:
           type: string
@@ -4585,9 +4462,6 @@ components:
         baseVersion:
           type: integer
           minimum: 0
-        policyVersion:
-          type: integer
-          minimum: 1
     ResearchContext:
       type: object
       additionalProperties: false
@@ -5314,9 +5188,6 @@ components:
       - language
       - stage
       - archived
-      - policyVersion
-      - aiMode
-      - effectiveMode
       - version
       properties:
         id:
@@ -5349,22 +5220,6 @@ components:
           - seminar
         archived:
           type: boolean
-        policyVersion:
-          type: integer
-          minimum: 1
-          maximum: 2147483647
-        aiMode:
-          type: string
-          enum:
-          - manual
-          - review
-          - draft
-        effectiveMode:
-          type: string
-          enum:
-          - manual
-          - review
-          - draft
         version:
           type: integer
           minimum: 1
@@ -5426,80 +5281,6 @@ components:
         confirm:
           type: string
           const: delete
-    Guideline:
-      type: object
-      additionalProperties: false
-      required:
-      - origin
-      - maximumMode
-      - rules
-      properties:
-        origin:
-          type: string
-          minLength: 1
-          maxLength: 120
-        maximumMode:
-          type: string
-          enum:
-          - manual
-          - review
-          - draft
-        rules:
-          type: string
-          minLength: 1
-          maxLength: 4000
-    Policy:
-      type: object
-      additionalProperties: false
-      required:
-      - policyVersion
-      - aiMode
-      - effectiveMode
-      properties:
-        policyVersion:
-          type: integer
-          minimum: 1
-          maximum: 2147483647
-        aiMode:
-          type: string
-          enum:
-          - manual
-          - review
-          - draft
-        effectiveMode:
-          type: string
-          enum:
-          - manual
-          - review
-          - draft
-        guideline:
-          $ref: '#/components/schemas/Guideline'
-        confirmedAt:
-          type: string
-          format: date-time
-    PolicyUpdate:
-      type: object
-      additionalProperties: false
-      required:
-      - baseVersion
-      - aiMode
-      - confirm
-      properties:
-        baseVersion:
-          type: integer
-          minimum: 1
-          maximum: 2147483647
-        aiMode:
-          type: string
-          enum:
-          - manual
-          - review
-          - draft
-        guideline:
-          $ref: '#/components/schemas/Guideline'
-        confirm:
-          const: true
-          type: boolean
     Progress:
       type: object
       additionalProperties: false
@@ -6796,7 +6577,6 @@ components:
       required:
       - operation
       - config
-      - policyVersion
       - section
       - memory
       - evidence
@@ -6808,10 +6588,6 @@ components:
           - draft
         config:
           $ref: '#/components/schemas/Settings'
-        policyVersion:
-          type: integer
-          minimum: 1
-          maximum: 2147483647
         section:
           $ref: '#/components/schemas/SectionRef'
         memory:
@@ -6911,7 +6687,6 @@ components:
       - operation
       - templateId
       - templateVersion
-      - policyVersion
       - section
       - memory
       - evidence
@@ -6923,10 +6698,6 @@ components:
           type: string
           format: uuid
         templateVersion:
-          type: integer
-          minimum: 1
-          maximum: 2147483647
-        policyVersion:
           type: integer
           minimum: 1
           maximum: 2147483647
@@ -6969,7 +6740,6 @@ components:
       - operation
       - templateId
       - templateVersion
-      - policyVersion
       - section
       - memory
       - evidence
@@ -6981,10 +6751,6 @@ components:
           type: string
           format: uuid
         templateVersion:
-          type: integer
-          minimum: 1
-          maximum: 2147483647
-        policyVersion:
           type: integer
           minimum: 1
           maximum: 2147483647

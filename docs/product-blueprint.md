@@ -38,7 +38,7 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2, dari pemilihan masalah sampai 
 | Tahap | Yang harus dapat dilakukan | Bukti selesai |
 | --- | --- | --- |
 | Prototipe awal | Mencoba dua perjalanan dengan data sintetis, termasuk membatalkan revisi. | Peserta menemukan dampak dan menjelaskan keputusan tanpa diarahkan. |
-| P0 · Pilot terbatas | Mengelola proyek privat, pedoman, memori, tugas, eksplorasi, pencarian, PDF berteks, matriks, metode, mentor, editor, versi, sitasi, draf berbukti, tinjauan dan revisi dasar. | Proposal DOCX, bukti yang dapat dibuka dan daftar tindak lanjut untuk bimbingan. |
+| P0 · Pilot terbatas | Mengelola proyek privat, memori, tugas, eksplorasi, pencarian, PDF berteks, matriks, metode, mentor, editor, versi, sitasi, draf berbukti, tinjauan dan revisi dasar. | Proposal DOCX, bukti yang dapat dibuka dan daftar tindak lanjut untuk bimbingan. |
 | P1 · Pelengkap R1 | Melacak perubahan sebelum dan sesudah, berlatih seminar teks, mengevaluasi jawaban dan mengekspor PDF serta laporan AI. | Paket seminar dari versi pilihan dan tugas belajar yang disetujui. |
 | R2 dan R3 | R2 mencakup instrumen, data, analisis dan pembahasan. R3 mencakup naskah akhir, sidang dan koreksi. | Keputusan terpisah setelah evaluasi R1. |
 
@@ -48,15 +48,16 @@ Ruang kerja penelitian untuk mahasiswa S1 dan S2, dari pemilihan masalah sampai 
 
 Acuan PRD · hlm. 3, 7–9, 27–28 dan 32.
 
-## 02 · Tiga pintu masuk, dua perjalanan
+## 02 · Empat titik awal, dua perjalanan
 
 ### Membuat proyek
 
-Sesudah verifikasi akun, mahasiswa memberi nama kerja, memilih S1 atau S2, bidang, bahasa naskah dan tahap awal. Judul final boleh kosong. Ia dapat menyesuaikan struktur wajib dan menyimpan versi pedoman. Bantuan AI dimulai dalam mode manual.
+Sesudah verifikasi akun, mahasiswa memberi nama kerja, memilih S1 atau S2, bidang, bahasa naskah dan tahap awal. Judul final boleh kosong. Konteks riset opsional. Setelah proyek dibuat, mahasiswa langsung memilih titik awal atau menundanya.
 
 | Titik masuk | Tindakan pertama | Hasil yang dibawa ke Ikhtisar |
 | --- | --- | --- |
 | Ide awal | Catat fenomena, waktu dan akses. Bandingkan hingga tiga topik menurut cakupan, data dan risiko. | Arah yang dipilih atau tugas memeriksa akses yang belum diketahui. |
+| Sudah punya topik | Periksa ruang lingkup dan kelayakan topik. | Topik dan batasan awal. |
 | Sudah punya sumber | Tambahkan DOI, entri manual atau PDF berteks. Tandai satu potongan beserta lokasinya. | Sumber tersimpan dan satu pertanyaan eksplorasi yang bisa ditelusuri. |
 | Sudah punya draf | Tempel per bagian. Isi profil manual atau tinjau usulan identifikasi bila diizinkan. | Naskah tersimpan. Hanya isian yang dikonfirmasi menjadi keputusan. |
 
@@ -83,7 +84,7 @@ Acuan PRD · hlm. 6, 9, 11 dan 13. Kedua tokoh bersifat ilustratif.
 | Layar | Tindakan utama | Hasil dan tujuan berikutnya |
 | --- | --- | --- |
 | Beranda | Buat proyek, kembali ke proyek terakhir, arsipkan atau pulihkan. | Ikhtisar proyek terpilih dengan tahap terakhir. |
-| Ikhtisar | Periksa keputusan aktif, pedoman, tugas dan alasan rekomendasi. | Konfirmasi satu keputusan dan buka tugas prioritas di lokasi kerja. |
+| Ikhtisar | Periksa keputusan aktif, profil, tugas dan alasan rekomendasi. | Konfirmasi satu keputusan dan buka tugas prioritas di lokasi kerja. |
 | Eksplorasi | Bandingkan kelayakan topik, bedakan fenomena, masalah praktis dan celah literatur. | Simpan arah ke profil atau cari bukti di Pustaka. |
 | Pustaka | Cari, simpan, tandai dan bandingkan studi. | Buka kutipan dari klaim atau gunakan matriks di Rancangan. |
 | Rancangan | Petakan tiap pertanyaan ke tujuan, data, pengumpulan dan analisis. | Buka celah pemetaan atau lanjut ke bagian Naskah terkait. |
@@ -106,7 +107,7 @@ Acuan PRD · hlm. 8, 10–11 dan 17–18.
 
 | Objek | Informasi yang disimpan | Hubungan yang perlu dijaga |
 | --- | --- | --- |
-| Proyek dan pedoman | Pemilik, jenjang, bidang, tahap, struktur, mode, versi aturan dan asalnya. | Membatasi akses, bantuan dan tugas wajib. |
+| Proyek dan profil | Pemilik, jenjang, bidang, tahap, struktur dan konteks riset. | Menentukan akses, titik awal dan tugas wajib. |
 | Keputusan | Jenis, nilai, asal, alasan, status, waktu, versi dan pengganti. | Satu nilai aktif per kunci tunggal. Setiap pertanyaan jamak punya identitas sendiri. |
 | Rancangan | Masalah, tujuan, pertanyaan, kontribusi, metode dan data. | Beberapa pertanyaan dapat berbagi metode. Simpan hubungan per versi. |
 | Sumber dan bukti | Identitas publikasi, akses, versi berkas, lokasi dan kutipan. | Satu klaim dapat memiliki beberapa bukti yang mendukung atau membantahnya. |
@@ -117,7 +118,7 @@ Acuan PRD · hlm. 8, 10–11 dan 17–18.
 
 ### Cara menentukan langkah berikutnya
 
-1. Bentuk tugas dari metode, pedoman dan tahap. Tolak prasyarat yang membentuk siklus. Tampilkan satu prioritas dan paling banyak dua alternatif beserta alasannya.
+1. Bentuk tugas dari metode, struktur dan tahap. Tolak prasyarat yang membentuk siklus. Tampilkan satu prioritas dan paling banyak dua alternatif beserta alasannya.
 2. Dahulukan prasyarat revisi yang menghambat. Lalu pilih tugas wajib yang siap dikerjakan dengan tenggat terdekat. Mahasiswa dapat mengatur ulang urutannya.
 3. Gunakan status **Belum dimulai**, **Dikerjakan**, **Terhambat**, **Perlu ditinjau** dan **Selesai**. Hasil harus tersedia dan dikonfirmasi sebelum tugas selesai.
 
@@ -179,22 +180,22 @@ Acuan PRD · hlm. 13–14, 19–20 dan 25. Artikel latihan tidak merujuk publika
 
 **Sebelum mengaktifkan AI**, jelaskan jenis data, tujuan dan retensi penyedia. Pelatihan model memerlukan persetujuan terpisah.
 
-**Sebelum mengirim** tampilkan nama proyek, mode, bagian aktif dan cakupan. Pengguna dapat mempersempit cakupan ke seleksi, bagian atau sumber tertentu. Jika ia memilih dua sumber, minta izin lagi sebelum menggunakan sumber ketiga.
+**Sebelum mengirim** tampilkan nama proyek, model tujuan, bagian aktif dan cakupan. Pengguna dapat mempersempit cakupan ke seleksi, bagian atau sumber tertentu. Jika ia memilih dua sumber, minta izin lagi sebelum menggunakan sumber ketiga.
 
-| Mode | Aksi yang tersedia | Jika permintaan melampaui izin |
+| Fitur | Aksi yang tersedia | Batasan |
 | --- | --- | --- |
-| Manual · bawaan | Editor, pustaka, tugas, ekspor dan pemeriksaan kelengkapan berbasis aturan. | Jangan kirim isi ke AI, termasuk untuk ringkasan otomatis. Berikan cara manual. |
-| Tinjauan | Penjelasan, pertanyaan, kritik dan pemeriksaan tulisan sesuai pedoman. | Berikan pertanyaan penuntun. Blokir paragraf siap sisip dan penggantian teks otomatis. |
+| Tanpa AI | Editor, pustaka, tugas, ekspor dan pemeriksaan kelengkapan berbasis aturan. | Jangan kirim isi ke AI, termasuk untuk ringkasan otomatis. Berikan cara manual. |
+| Tinjauan | Penjelasan, pertanyaan, kritik dan pemeriksaan tulisan. | Berikan pertanyaan penuntun. Blokir paragraf siap sisip dan penggantian teks otomatis. |
 | Draf berbasis sumber | Kerangka terpilih dan usulan satu subbagian dengan bukti untuk setiap klaim ilmiah. | Jika bukti kurang, minta sumber atau tawarkan kerangka. Arahkan permintaan satu karya penuh ke satu subbagian. |
 
 ### Siklus satu usulan
 
-1. **Periksa izin.** Server memeriksa pemilik, proyek aktif, mode, kuota dan versi. Bila pedoman bertentangan, tampilkan keduanya dan gunakan aturan lebih ketat sampai pengguna menyelesaikan konflik.
+1. **Periksa izin.** Server memeriksa pemilik, proyek aktif, persetujuan pengiriman teks, fitur paket, kuota dan versi ruang kerja.
 2. **Batasi konteks.** Gunakan keputusan aktif yang disetujui dan bukti yang diizinkan. Perlakukan isi PDF sebagai bahan bacaan. Bedakan fakta sumber, rencana, saran dan hal yang belum diketahui.
 3. **Tinjau.** Tampilkan alasan, bukti dan perbedaan. Mahasiswa dapat menolak, mengubah atau menerima usulan. Menutup panel tidak mengubah proyek. Dilarang membuat data, hasil, rujukan atau persetujuan dosen fiktif.
-4. **Terapkan sekali.** Periksa ulang mode, versi dan bukti ketika menerima. Simpan asal serta cakupan perubahan. Hasil usang memerlukan pemeriksaan baru. Kenakan kuota sekali setelah hasil lengkap tersedia.
+4. **Terapkan sekali.** Periksa ulang akses, versi dan bukti ketika menerima. Simpan asal serta cakupan perubahan. Hasil usang memerlukan pemeriksaan baru. Kenakan kuota sekali setelah hasil lengkap tersedia.
 
-> Jika mode berubah ke manual, batalkan antrean yang belum dikirim dan blokir penerapan keluaran lama. Jelaskan bila pemrosesan sudah dimulai. Hasil terlambat tetap di proyek asal. Menghapus percakapan mempertahankan keputusan yang telah disimpan.
+> Jika akses dicabut, batalkan antrean yang belum dikirim dan blokir penerapan keluaran lama. Jelaskan bila pemrosesan sudah dimulai. Hasil terlambat tetap di proyek asal. Menghapus percakapan mempertahankan keputusan yang telah disimpan.
 
 Acuan PRD · hlm. 11, 15 dan 18–20.
 
@@ -232,7 +233,7 @@ Gunakan dua proyek sintetis dari bagian 02. Siapkan cuplikan artikel A, satu stu
 
 | Layar prototipe | Isi minimum dan aksi | Perubahan yang harus terlihat |
 | --- | --- | --- |
-| A · Mulai | Pilih jenjang, tahap, pedoman dan jalur masuk. Tombol **Buat proyek**. | Profil boleh belum lengkap. Mode manual terlihat. |
+| A · Mulai | Pilih jenjang, tahap dan jalur masuk. Tombol **Buat proyek**. | Profil boleh belum lengkap. |
 | B · Ikhtisar | Satu prioritas, alasan, keputusan aktif dan progres. **Lihat tugas**. | Rani masuk ke pemilihan topik. Arif membuka catatan bimbingan. |
 | C · Rancangan | Dua alternatif topik dan satu baris pemetaan pertanyaan. **Simpan keputusan**. | Tugas berikutnya muncul. Isian yang belum diketahui tetap ditandai. |
 | D · Bukti dan naskah | Pilih klaim, buka kutipan, cek halaman dan **Tautkan bukti**. | Kembali ke paragraf yang sama dengan tautan aktif. |
@@ -280,7 +281,7 @@ Gunakan data sintetis, dua akun dan minimal dua proyek per akun. Uji kedua jenja
 
 | Acuan | Uji | Bukti yang diperiksa |
 | --- | --- | --- |
-| FR-01–06 | U01 | Proyek tanpa judul final bisa dibuka ulang. Pedoman tersimpan dan AI tetap manual. |
+| FR-01–06 | U01 | Proyek tanpa judul final bisa dibuka ulang. Pengguna bebas memilih salah satu dari empat titik awal. |
 | FR-07–12 | U02 | Perubahan populasi membuka tepat satu tugas selesai, dari 5/8 ke 4/8 dengan alasan. |
 | FR-13–18 | U03 | Studi bertentangan tetap terlihat. Kontribusi S2 punya batas. Uji kuantitatif, kualitatif dan campuran. |
 | FR-19–24 | U04 | DOI ganda, pindaian, abstrak saja dan sumber terhapus memberikan respons berbeda. |
@@ -306,7 +307,7 @@ Acuan PRD · hlm. 21, 24–25 dan 31–32. U01–U10 belum dijalankan.
 | Tahap | Hasil yang ditinjau | Syarat melangkah |
 | --- | --- | --- |
 | A · Penemuan | Prototipe bagian 09 dan hasil uji bagian 10. | Pemilik produk menyepakati masalah utama, batas bantuan dan perjalanan S1 serta S2. |
-| B · Fondasi | Proyek privat, pedoman, keputusan, peta kerja, editor manual dan versi. | Akses lintas akun ditolak. Penyimpanan, pemulihan dan penghapusan teruji. |
+| B · Fondasi | Proyek privat, profil, keputusan, peta kerja, editor manual dan versi. | Akses lintas akun ditolak. Penyimpanan, pemulihan dan penghapusan teruji. |
 | C · Bukti dan AI | Pustaka, ekstraksi, pemetaan, mentor, usulan dan tinjauan. | Evaluasi akademik lulus dan jalur manual tetap berfungsi. |
 | D · Pilot P0 | Revisi dasar, DOCX dan seluruh kemampuan P0. | Semua P0 lulus, masalah kritis ditutup, pemulihan teruji dan peserta menyetujui pilot. |
 | E · Rilis R1 | P1 lengkap, evaluasi pilot dan kesiapan layanan. | P0 serta P1 lulus pada kedua jenjang dan pemilik produk menerima hasilnya. |
@@ -314,7 +315,7 @@ Acuan PRD · hlm. 21, 24–25 dan 31–32. U01–U10 belum dijalankan.
 ### Daftar keputusan terbuka
 
 - **Pemilik produk, sebelum memfinalkan R1.** Tetapkan batas seminar proposal dan program studi pilot. Rekomendasi awal adalah menguji kedua jenjang dengan variasi metode dan aturan AI.
-- **Produk dan penelaah akademik, sebelum menyusun kasus uji.** Pilih contoh pedoman, struktur, gaya sitasi, rubrik dan batas bantuan. Sertakan pedoman yang melarang draf AI.
+- **Produk dan penelaah akademik, sebelum menyusun kasus uji.** Pilih contoh pedoman, struktur, gaya sitasi, rubrik dan batas bantuan.
 - **Pemilik layanan dan privasi, sebelum data nyata.** Tetapkan dasar pemrosesan, lokasi, persetujuan, penyedia, retensi, penghapusan dan penanganan insiden. Hindari data mentah responden pada R1.
 - **Tim teknis dan bisnis, sebelum integrasi produksi.** Uji cakupan literatur Indonesia, izin teks, kualitas PDF dan DOCX, biaya per hasil serta kapasitas tim. Pilih teknologi, kuota, harga dan jadwal setelah ada bukti.
 

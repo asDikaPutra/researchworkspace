@@ -2,17 +2,17 @@
 
 Ruang kerja penelitian untuk mahasiswa S1 dan S2. Dalam rancangan ini, mahasiswa dapat menelusuri alasan keputusan, memeriksa bukti dan menilai dampak revisi sebelum mengubah proposal.
 
-**Ruang kerja** · Setelah masuk, Beranda langsung menampilkan progres dan prioritas proyek terakhir yang dibuka di peramban ini. Jika proyek itu sudah diarsipkan atau tidak dapat diakses, Beranda membuka proyek aktif terbaru. Tanpa proyek aktif, kamu bisa membuat proyek dari ide, topik, sumber, atau draf. Klik nama proyek untuk berpindah, membuat proyek baru, atau membuka **Kelola semua proyek**. Panel **Proyek saya** menyediakan pencarian, perpindahan proyek dan pemulihan arsip tanpa meninggalkan halaman kerja. Formulir **Buat proyek** terbuka dalam modal di atas halaman saat ini. Setelah proyek tersimpan, lanjutkan ke persiapan pedoman dan pemilihan titik awal. Materi penelitian tersimpan di PostgreSQL melalui API proyek. Peramban hanya menyimpan ID proyek terakhir per akun. Jalankan `npm run db:up` sebelum menjalankan versi ini agar migrasi 009 diterapkan.
+**Ruang kerja** · Setelah masuk, Beranda langsung menampilkan progres dan prioritas proyek terakhir yang dibuka di peramban ini. Jika proyek itu sudah diarsipkan atau tidak dapat diakses, Beranda membuka proyek aktif terbaru. Tanpa proyek aktif, kamu bisa membuat proyek dari ide, topik, sumber, atau draf. Klik nama proyek untuk berpindah, membuat proyek baru, atau membuka **Kelola semua proyek**. Panel **Proyek saya** menyediakan pencarian, perpindahan proyek dan pemulihan arsip tanpa meninggalkan halaman kerja. Formulir **Buat proyek** terbuka dalam modal di atas halaman saat ini. Setelah proyek tersimpan, langsung pilih titik awal riset atau pilih **Atur nanti**. Materi penelitian tersimpan di PostgreSQL melalui API proyek. Peramban hanya menyimpan ID proyek terakhir per akun. Jalankan `npm run db:up` sebelum menjalankan versi ini agar migrasi 010 diterapkan.
 
 **Konteks riset** · Saat membuat proyek, buka Konteks riset atau pilih Saya sudah punya draf. Sembilan isian bersifat opsional dan dapat diubah melalui Profil penelitian. Topik serta alasan digunakan juga di Eksplorasi. Rumusan masalah, tujuan dan metode terhubung ke Rancangan.
 
 **Impor draf** · Pilih PDF berteks hingga 100 halaman, DOCX atau TXT UTF-8. Batas berkas 10 MB dan teks 100.000 karakter. Peramban membaca teks, mengenali judul bagian Indonesia dan Inggris, lalu menampilkan usulan untuk ditinjau. Periksa kembali hasilnya terutama untuk tata letak multikolom. Pembacaan awal tidak memakai AI dan tidak menyertakan gambar, format dokumen atau OCR. Berkas asli tidak diunggah. Jika disetujui, teks disimpan di Naskah sebagai Draf awal. Hilangkan centang penyimpanan teks untuk menyimpan konteks saja. Jalankan `npm ci` setelah memperbarui kode agar pembaca dokumen tersedia.
 
-**Ekstraksi AI opsional** · Setelah konfirmasi pedoman, pengguna dengan izin tinjauan dan kuota dapat memeriksa kutipan draf melalui OpenAI, Gemini atau Ollama. Pilih usulan yang akan dimasukkan ke profil. Lihat [panduan konfigurasi dan privasi](docs/context-extraction.md).
+**Ekstraksi AI opsional** · Setelah menyetujui pengiriman teks, pengguna dengan paket yang mendukung tinjauan dan kuota tersedia dapat memeriksa kutipan draf melalui OpenAI, Gemini atau Ollama. Pilih usulan yang akan dimasukkan ke profil. Lihat [panduan konfigurasi dan privasi](docs/context-extraction.md).
 
-Alur manual mencakup referensi yang dimasukkan sendiri, naskah per bagian, catatan bimbingan dan pencetakan. Pembaca PDF, ekspor DOCX dan percakapan Mentor AI masih terpisah dari aplikasi. Pengaturan menampilkan izin AI efektif dan kuota bila tersedia.
+Alur manual mencakup referensi yang dimasukkan sendiri, naskah per bagian, catatan bimbingan dan pencetakan. Pembaca PDF, ekspor DOCX dan percakapan Mentor AI masih terpisah dari aplikasi. Pengaturan menampilkan paket dan kuota bila tersedia.
 
-**Sprint 1.2** · [Lapisan data proyek](database/README.md#data-proyek--sprint-12) menyimpan proyek privat, riwayat, status arsip dan konfirmasi pedoman. Permintaan identik dengan kunci sama menghasilkan satu perubahan.
+**Sprint 1.2** · [Lapisan data proyek](database/README.md#data-proyek--sprint-12) menyimpan proyek privat, riwayat dan status arsip. Permintaan identik dengan kunci sama menghasilkan satu perubahan.
 
 **Sprint 1.1** · [Panduan akun Better Auth](AUTHENTICATION.md). Pendaftaran, verifikasi email, login, pemulihan kata sandi dan pencabutan sesi sudah terhubung ke PostgreSQL. Google dan SMTP memerlukan konfigurasi.
 
@@ -44,7 +44,7 @@ Buka [Risetku lokal](http://127.0.0.1:3000) dan [status kesiapan](http://127.0.0
 
 [Panduan API](API_SPECIFICATION.md) · [PDF](docs/api-specification.pdf) · [Katalog interaktif](docs/api.html) · [OpenAPI aplikasi](api/openapi.yaml) · [OpenAPI internal](api/internal.yaml)
 
-Unduh HTML dan buka secara lokal. Cari `previewDecision` untuk menelusuri revisi Arif atau `saveSection` lalu pilih 409 untuk melihat konflik dua tab. Kontrak memisahkan 75 operasi aplikasi dari dua operasi pekerja. Semua contoh sintetis. Autentikasi, sesi, proyek, izin paket, kebijakan dan penyimpanan ruang kerja sudah tersedia. Katalog juga memuat operasi untuk tahap berikutnya.
+Unduh HTML dan buka secara lokal. Cari `previewDecision` untuk menelusuri revisi Arif atau `saveSection` lalu pilih 409 untuk melihat konflik dua tab. Kontrak memisahkan 75 operasi aplikasi dari dua operasi pekerja. Semua contoh sintetis. Autentikasi, sesi, proyek, hak paket dan penyimpanan ruang kerja sudah tersedia. Katalog juga memuat operasi untuk tahap berikutnya.
 
 ### Validasi dan pembuatan katalog
 

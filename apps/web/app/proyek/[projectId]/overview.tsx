@@ -2,19 +2,19 @@
 import { useState } from "react";
 import { Art, LineIcon } from "../art";
 import { ProjectFrame, type Context, type Area } from "../shell";
-import { MODE_LABELS, LANGUAGE_LABELS, STAGE_LABELS } from "../api";
+import { LANGUAGE_LABELS, STAGE_LABELS } from "../api";
 import { Journey, pending, Tasks } from "./tasks";
 import { ContextAssistant } from "../context-assistant";
-import { contextOf } from "../draft-context";
+import { contextOf, keys } from "../draft-context";
 import { ContextFields } from "../research-input";
 import { Editor, ResearchArea } from "./research";
 function Dashboard({ ctx }: { ctx: Context }) {
-  const { session, project, work, root } = ctx;
+  const { session, work, root } = ctx;
   const next = pending(work);
   const count = work.tasks.length;
   const done = count - next.length;
   const percent = count ? Math.round((100 * done) / count) : 0;
-  const [mentor, show] = useState(true);
+  const filled = Object.keys(contextOf(work)).length;
   return (
     <>
       <section className="vista">
@@ -47,39 +47,22 @@ function Dashboard({ ctx }: { ctx: Context }) {
         <Journey ctx={ctx} />
         <div className="stack">
           <Tasks ctx={ctx} />
-          {mentor ? (
-            <section className="card mentor">
-              <div className="spread">
-                <h2>
-                  <Art name="star" /> Mentor AI
-                </h2>
-                <button
-                  aria-label="Tutup Mentor AI"
-                  className="icon"
-                  onClick={() => show(false)}
-                >
-                  <LineIcon name="x" size={17} />
-                </button>
-              </div>
-              <p>
-                {project.effectiveMode === "manual"
-                  ? "Mode manual aktif. Kamu mengerjakan riset tanpa bantuan AI."
-                  : "Izin proyek · " +
-                    MODE_LABELS[project.effectiveMode] +
-                    ". Periksa cakupan sesuai pedoman kampus."}
-              </p>
-              <a className="action outline" href={root + "/pengaturan#pedoman"}>
-                Atur izin AI <LineIcon name="arrowRight" size={16} />
-              </a>
-            </section>
-          ) : (
-            <button className="text" onClick={() => show(true)}>
-              Tampilkan Mentor AI
-            </button>
-          )}
-          <a className="text" href={root + "/profil"}>
-            Profil penelitian <LineIcon name="arrowRight" size={16} />
-          </a>
+          <section className="card profile-summary">
+            <h2>
+              <Art name="compass" /> Konteks riset
+            </h2>
+            <p>
+              {filled
+                ? filled +
+                  " dari " +
+                  keys.length +
+                  " isian profil sudah terisi."
+                : "Catat topik, pertanyaan, dan tujuan penelitianmu di satu tempat."}
+            </p>
+            <a className="action outline" href={root + "/profil"}>
+              Profil penelitian <LineIcon name="arrowRight" size={16} />
+            </a>
+          </section>
         </div>
       </div>
     </>
@@ -102,21 +85,20 @@ function Profile({ ctx }: { ctx: Context }) {
         Semua isian opsional. Perubahan di sini juga berlaku di Eksplorasi dan
         Rancangan.
       </p>
-      {p.effectiveMode !== "manual" && (
-        <ContextAssistant
-          ctx={ctx}
-          draft={
-            w.drafts.find((d) => d.chapter === "Draf awal")?.body ??
-            w.drafts[0]?.body ??
-            ""
-          }
-          value={value}
-          apply={(next) => {
-            change(next);
-            setRevision((n) => n + 1);
-          }}
-        />
-      )}
+
+      <ContextAssistant
+        ctx={ctx}
+        draft={
+          w.drafts.find((d) => d.chapter === "Draf awal")?.body ??
+          w.drafts[0]?.body ??
+          ""
+        }
+        value={value}
+        apply={(next) => {
+          change(next);
+          setRevision((n) => n + 1);
+        }}
+      />
       <Editor
         key={revision}
         initiallyDirty={revision > 0}

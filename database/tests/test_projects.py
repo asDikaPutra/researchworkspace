@@ -1,4 +1,4 @@
-"""Run against a disposable database with 005 applied, never against user data."""
+"""Run against a disposable database with all migrations applied, never against user data."""
 
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
@@ -10,7 +10,6 @@ from test_database import context, one, reject
 
 create = "SELECT create_project(%s,%s,'S1',NULL,'id','explore')"
 update = "SELECT update_project(%s,%s,%s,%s,'proposal',%s)"
-confirm = "SELECT confirm_guideline(%s,%s,%s,%s,'Fakultas','review',%s)"
 
 
 def race(actor, project, sql, attempts):
@@ -66,10 +65,10 @@ def check():
             context(c, actor, active)
             with reject(c, "P0002"):
                 one(c, update, a, key, 1, "Other", False)
-            with reject(c, "P0002"):
-                one(c, confirm, a, key, 1, True, "Other")
+
         context(c, rani, a)
         for sql in [
+            "SELECT * FROM guidelines",
             "UPDATE projects SET name='bypass'",
             "INSERT INTO projects(tenant_id,name,degree) SELECT id,'bypass','S1' FROM tenants",
             "INSERT INTO guidelines(project_id,version,origin,rules) VALUES(active_project(),1,'x','{}')",
@@ -89,38 +88,25 @@ def check():
     results = race(rani, a, update, writes)
     assert sorted(map(str, results)) == ["2", "stale_version"]
     winner = writes[results.index(2)]
-    proof = (a, key, 1, True, "Tinjauan saja")
-    assert race(rani, a, confirm, [proof, proof]) == [2, 2]
     with pg.connect() as c:
         context(c, rani, a)
         assert one(c, update, *winner) == 2
         with reject(c, "P0001", "request_conflict"):
             one(c, update, a, winner[1], 1, "Changed", False)
-        with reject(c, "P0001", "request_conflict"):
-            one(c, confirm, *proof[:-1], "Changed")
-        with reject(c, "P0001", "stale_version"):
-            one(c, confirm, a, uuid4(), 1, True, "New")
-        with reject(c, "P0001", "invalid_input"):
-            one(c, confirm, a, uuid4(), 2, False, "New")
-        assert (
-            c.execute("""SELECT confirmed_by,confirmed_at IS NOT NULL,policy_version,
-                            maximum_mode,rules->>'rules' FROM guidelines""").fetchall()
-            == [(rani, True, 2, "review", "Tinjauan saja")]
+        assert one(c, "SELECT version FROM projects WHERE id=%s", a) == 2
+        assert one(
+            c,
+            "SELECT to_regprocedure('riset.confirm_guideline(uuid,uuid,integer,boolean,text,text,text)') IS NULL",
         )
-        assert c.execute(
-            "SELECT version,policy_version,ai_mode FROM projects WHERE id=%s", (a,)
-        ).fetchone() == (2, 2, "manual")
         assert one(c, "SELECT count(*) FROM project_versions") == 2
         assert one(c, "SELECT name FROM project_versions WHERE version=2") == winner[3]
         context(c, rani, b)
-        assert one(c, "SELECT count(*) FROM guidelines") == 0
         assert one(c, update, b, winner[1], 1, "Changed", False) == 2
         context(c, arif, a)
-        assert one(c, "SELECT count(*) FROM guidelines") == 0
         assert one(c, "SELECT count(*) FROM project_versions") == 0
         with reject(c, "P0002"):
             one(c, update, *winner)
-    print("PASS two tabs, independent versions, confirmed evidence and scoped retries")
+    print("PASS two tabs, independent versions, retired settings and scoped retries")
 
     with pg.connect() as c:
         context(c, rani, a)
@@ -131,35 +117,12 @@ def check():
         assert one(c, "SELECT count(*) FROM project_versions") == 2
         assert one(c, update, *archive) == 3
         assert one(c, update, *archive) == 3
-        assert one(c, "SELECT count(*) FROM guidelines") == 0
-        with reject(c, "P0002"):
-            one(c, confirm, *proof)
+
         with reject(c, "P0001", "project_archived"):
             one(c, update, a, uuid4(), 3, "Bypass", False)
         assert one(c, update, a, uuid4(), 3, winner[3], False) == 4
-        assert one(c, "SELECT count(*) FROM guidelines") == 1
         assert one(c, update, *winner) == 2
         assert one(c, "SELECT count(*) FROM project_versions") == 4
-        c.commit()
-        # Verified institutional guideline cannot be loosened via set_policy.
-        c.execute(
-            """INSERT INTO riset.guidelines(
-                 project_id, version, origin, rules, confirmed_at, confirmed_by,
-                 policy_version, maximum_mode, institutional
-               ) VALUES (%s, 2, 'Senat Universitas', '{"rules":"Tinjauan saja"}',
-                         now(), %s, 99, 'review', true)""",
-            (a, rani),
-        )
-        context(c, rani, a)
-        set_pol = "SELECT set_policy(%s,%s,%s,%s,%s,%s,%s,%s)"
-        with reject(c, "P0001", "policy_restricted"):
-            one(c, set_pol, a, uuid4(), 2, "draft", True, None, None, None)
-        with reject(c, "P0001", "policy_restricted"):
-            one(c, set_pol, a, uuid4(), 2, "review", True, "Pribadi", "draft", "Longgar")
-        pol_key = uuid4()
-        assert one(c, set_pol, a, pol_key, 2, "review", True, None, None, None) == 3
-        assert one(c, set_pol, a, pol_key, 2, "review", True, None, None, None) == 3
-        assert one(c, set_pol, a, uuid4(), 3, "manual", True, None, None, None) == 4
         c.commit()
         c.execute("UPDATE riset.projects SET deleted_at=now() WHERE id=%s", (a,))
         context(c, rani, a)

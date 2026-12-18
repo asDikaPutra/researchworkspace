@@ -4,7 +4,6 @@ import {
   updateProject,
   STAGE_LABELS,
   PLAN_STATE_LABELS,
-  MODE_LABELS,
   formatDateId,
   fetchEntitlements,
   type ProjectStage,
@@ -17,7 +16,6 @@ import {
   useData,
   type Context,
 } from "../../shell";
-import { PolicyForm } from "../policy";
 function Settings({ ctx }: { ctx: Context }) {
   const { project: p, session, root } = ctx;
   const [confirm, ask] = useState(false);
@@ -69,17 +67,11 @@ function Settings({ ctx }: { ctx: Context }) {
           Simpan perubahan
         </button>
       </form>
-      <section id="pedoman" className="card stack">
-        <PolicyForm ctx={ctx} />
+      <section className="card stack">
+        <h2>Paket dan kuota</h2>
         {data ? (
           <div className="item">
             <h3>Status paket · {PLAN_STATE_LABELS[data.state]}</h3>
-            {data.operations.length > 0 && (
-              <p>
-                Bantuan yang diizinkan paket ·{" "}
-                {data.operations.map((op) => MODE_LABELS[op]).join(", ")}
-              </p>
-            )}
             {data.quota && (
               <p>
                 Tersisa {data.quota.available} dari {data.quota.allowance} unit

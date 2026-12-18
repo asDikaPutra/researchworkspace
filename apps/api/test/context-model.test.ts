@@ -11,14 +11,13 @@ import {
 import { ContextExtractionService } from "../src/projects/context-extraction.js";
 import type { Database } from "../src/database.js";
 import type { Session } from "../src/project-store.js";
-import type { PolicyRecord } from "../src/policy/entitlements.js";
+import type { EntitlementRecord } from "../src/billing/entitlements.js";
 
 const text =
   "Tujuan penelitian ini adalah mengukur aktivitas membaca.\nMetode: survei kuantitatif.";
 const route = "OpenAI/fixture";
 const input = {
   route,
-  policyVersion: 2,
   baseVersion: 0,
   consent: true as const,
   text,
@@ -127,31 +126,23 @@ test("Send only the consented excerpt to one configured route, do not follow red
   assert.equal((await model.extract(selected, text)).status, "unknown");
   assert.equal(attempts, 2);
 });
-test("Manual mode, missing entitlements and stale inputs block calls, policy changes withhold results", async (t) => {
-  const policy: PolicyRecord = {
-    policyVersion: 2,
-    aiMode: "review",
-    archived: false,
-    confirmedAt: new Date().toISOString(),
-    institutionalCeiling: null,
-    guideline: { maximumMode: "review", origin: "Kampus", rules: "Tinjauan" },
-    entitlements: {
-      subscription: {
-        plan: "pro",
-        planVersion: 1,
-        state: "active",
-        accessUntil: "2030-01-01",
-        isActive: true,
-        features: { review: true },
-      },
-      period: {
-        id: randomUUID(),
-        startsAt: "2026-01-01",
-        endsAt: "2030-01-01",
-        allowance: 5,
-        reserved: 0,
-        used: 0,
-      },
+test("Missing entitlements and stale inputs block calls, subscription changes withhold results", async (t) => {
+  const entitlements: EntitlementRecord = {
+    subscription: {
+      plan: "pro",
+      planVersion: 1,
+      state: "active",
+      accessUntil: "2030-01-01",
+      isActive: true,
+      features: { review: true },
+    },
+    period: {
+      id: randomUUID(),
+      startsAt: "2026-01-01",
+      endsAt: "2030-01-01",
+      allowance: 5,
+      reserved: 0,
+      used: 0,
     },
   };
   const settlements: string[] = [];
@@ -162,7 +153,7 @@ test("Manual mode, missing entitlements and stale inputs block calls, policy cha
         _id: string,
         work: (
           client: unknown,
-          record: PolicyRecord,
+          record: EntitlementRecord,
           version: number,
         ) => Promise<unknown>,
       ) =>
@@ -175,7 +166,7 @@ test("Manual mode, missing entitlements and stale inputs block calls, policy cha
               return { rows: [{ attempts: 0, id: randomUUID() }] };
             },
           },
-          policy,
+          entitlements,
           0,
         ),
     },
@@ -187,7 +178,7 @@ test("Manual mode, missing entitlements and stale inputs block calls, policy cha
     url: "https://example.invalid",
   });
   const send = t.mock.method(model, "extract", async () => {
-    policy.aiMode = "manual";
+    entitlements.period = null;
     return {
       status: "succeeded",
       suggestions: { method: "survei kuantitatif" },
@@ -202,13 +193,10 @@ test("Manual mode, missing entitlements and stale inputs block calls, policy cha
       { ...input, ...patch },
       async () => true,
     );
-  policy.aiMode = "manual";
+  const period = entitlements.period;
+  entitlements.period = null;
   await assert.rejects(run(), { status: 403 });
-  policy.aiMode = "review";
-  const period = policy.entitlements.period;
-  policy.entitlements.period = null;
-  await assert.rejects(run(), { status: 403 });
-  policy.entitlements.period = period;
+  entitlements.period = period;
   await assert.rejects(run({ baseVersion: 1 }), { status: 409 });
   await assert.rejects(run({ text: text + " NIM: 123456" }), { status: 422 });
   await assert.rejects(run({ route: "other" }), { status: 403 });

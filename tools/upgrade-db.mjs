@@ -15,7 +15,7 @@ const input = [
   "\\if :upgrade_projects",
   read("database/migrations/005_projects.sql"),
   "\\endif",
-  "SELECT to_regprocedure('riset.set_policy(uuid,uuid,integer,text,boolean,text,text,text)') IS NULL AS upgrade_policy \\gset",
+  "SELECT NOT EXISTS (SELECT FROM pg_attribute WHERE attrelid='riset.guidelines'::regclass AND attname='institutional' AND NOT attisdropped) AS upgrade_policy \\gset",
   "\\if :upgrade_policy",
   read("database/migrations/006_policy.sql"),
   "\\endif",
@@ -30,6 +30,10 @@ const input = [
   "SELECT to_regprocedure('riset.claim_context_review(uuid,text,text)') IS NULL AS upgrade_extraction \\gset",
   "\\if :upgrade_extraction",
   read("database/migrations/009_context_extraction.sql"),
+  "\\endif",
+  "SELECT to_regprocedure('riset.set_policy(uuid,uuid,integer,text,boolean,text,text,text)') IS NOT NULL AS retire_project_policy \\gset",
+  "\\if :retire_project_policy",
+  read("database/migrations/010_retire_project_policy.sql"),
   "\\endif",
 ].join("\n");
 if (process.argv.includes("--sql")) {

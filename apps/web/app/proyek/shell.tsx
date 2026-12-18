@@ -485,10 +485,7 @@ export function ProjectFrame({
         <section className="vista">
           <div>
             <h1>{project.name}</h1>
-            <p>
-              Pilih pedoman dan titik awal untuk membuka ruang kerja
-              penelitianmu.
-            </p>
+            <p>Pilih titik awal untuk membuka ruang kerja penelitianmu.</p>
             <a className="action" href={root + "/mulai"}>
               Lanjutkan persiapan <LineIcon name="arrowRight" />
             </a>

@@ -521,7 +521,7 @@
   border-color: var(--green);
   color: var(--green);
 }
-.rw .mentor {
+.rw .profile-summary {
   color: #493679;
   background: linear-gradient(118deg, #f4f1ff 35%, #e7dfff);
   border-color: #dfd7fe;
@@ -530,8 +530,8 @@
   overflow: hidden;
   padding-block: 14px 20px;
 }
-.rw .mentor:after,
-.rw .mentor:before {
+.rw .profile-summary:after,
+.rw .profile-summary:before {
   content: "";
   width: 94px;
   height: 112px;
@@ -556,20 +556,20 @@
     39% 33%
   );
 }
-.rw .mentor:before {
+.rw .profile-summary:before {
   width: 48px;
   height: 57px;
   bottom: 81px;
   right: -15px;
   background: #cfabff;
 }
-.rw .mentor p {
+.rw .profile-summary p {
   color: #57467d;
   max-width: 78%;
   font-size: 14px;
   margin: 5px 0 14px;
 }
-.rw .mentor .action {
+.rw .profile-summary .action {
   padding: 8px 14px;
   font-size: 14px;
   min-height: 39px;
@@ -1038,7 +1038,7 @@ body:has(dialog[open]) {
   .rw .task .text {
     font-size: 12px;
   }
-  .rw .mentor p {
+  .rw .profile-summary p {
     max-width: 74%;
   }
 }

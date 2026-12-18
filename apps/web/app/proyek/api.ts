@@ -5,16 +5,12 @@ export type Project = components["schemas"]["Project"];
 export type ProjectPage = components["schemas"]["ProjectPage"];
 export type NewProject = components["schemas"]["NewProject"];
 export type ProjectUpdate = components["schemas"]["ProjectUpdate"];
-export type Policy = components["schemas"]["Policy"];
-export type PolicyUpdate = components["schemas"]["PolicyUpdate"];
-export type Guideline = components["schemas"]["Guideline"];
 export type Entitlements = components["schemas"]["Entitlements"];
 export type Problem = components["schemas"]["Problem"];
 
 export type ProjectStage = Project["stage"];
 export type ProjectDegree = Project["degree"];
 export type ProjectLanguage = Project["language"];
-export type AiMode = Project["aiMode"];
 
 export const STAGE_LABELS: Record<ProjectStage, string> = {
   explore: "Eksplorasi",
@@ -31,12 +27,6 @@ export const DEGREE_LABELS: Record<ProjectDegree, string> = {
 export const LANGUAGE_LABELS: Record<ProjectLanguage, string> = {
   id: "Bahasa Indonesia",
   en: "English",
-};
-
-export const MODE_LABELS: Record<AiMode, string> = {
-  manual: "Manual (tanpa AI)",
-  review: "Tinjauan",
-  draft: "Draf terbatas",
 };
 
 export const PLAN_STATE_LABELS: Record<Entitlements["state"], string> = {
@@ -88,7 +78,7 @@ export function redirectToLogin(currentPath?: string) {
 async function apiFetch<T>(
   path: string,
   options: {
-    method?: "GET" | "POST" | "PATCH" | "PUT";
+    method?: "GET" | "POST" | "PATCH";
     csrf?: string;
     idempotencyKey?: string;
     body?: unknown;
@@ -185,30 +175,6 @@ export function updateProject(
     idempotencyKey,
     body: input,
   });
-}
-
-export function getPolicy(projectId: string, signal?: AbortSignal) {
-  return apiFetch<Policy>(
-    "projects/" + encodeURIComponent(projectId) + "/policy",
-    { signal },
-  );
-}
-
-export function setPolicy(
-  projectId: string,
-  csrf: string,
-  input: PolicyUpdate,
-  idempotencyKey?: string,
-) {
-  return apiFetch<Policy>(
-    "projects/" + encodeURIComponent(projectId) + "/policy",
-    {
-      method: "PUT",
-      csrf,
-      idempotencyKey,
-      body: input,
-    },
-  );
 }
 
 export function formatDateId(iso: string): string {

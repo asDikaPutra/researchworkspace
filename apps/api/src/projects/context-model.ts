@@ -11,7 +11,6 @@ export const extractionSchema = z.strictObject({
     .max(12000)
     .refine((s) => !s.includes("\0")),
   consent: z.literal(true),
-  policyVersion: z.number().int().positive(),
   baseVersion: z.number().int().nonnegative(),
 });
 export type Extraction = z.infer<typeof extractionSchema>;

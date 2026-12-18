@@ -4,7 +4,7 @@ import type { components } from "@risetku/contracts";
 import { z } from "zod";
 import { Identity } from "../auth/identity.js";
 import { Database } from "../database.js";
-import { buildEntitlements, buildPolicy } from "../policy/entitlements.js";
+import { buildEntitlements } from "../billing/entitlements.js";
 import type { ProjectCursor, Session } from "../project-store.js";
 
 type Schemas = components["schemas"];
@@ -21,7 +21,6 @@ export type ProjectProblemCode =
   | "invalid_request"
   | "unauthenticated"
   | "forbidden"
-  | "policy_restricted"
   | "not_found"
   | "stale_version"
   | "request_conflict"
@@ -120,7 +119,6 @@ export class ProjectsService {
     error: unknown,
     session: Session,
     projectId?: string,
-    versionField: "version" | "policyVersion" = "version",
   ): Promise<never> {
     if (error instanceof ProjectError) throw error;
     const { code, message } = pgError(error);
@@ -132,12 +130,10 @@ export class ProjectsService {
           const current = await this.database.projects
             .get(session, projectId)
             .catch(() => null);
-          currentVersion = current?.[versionField];
+          currentVersion = current?.version;
         }
         throw new ProjectError(409, "stale_version", currentVersion);
       }
-      if (message === "policy_restricted")
-        throw new ProjectError(403, "policy_restricted");
       if (message === "request_conflict")
         throw new ProjectError(409, "request_conflict");
       if (message === "project_archived")
@@ -221,10 +217,7 @@ export class ProjectsService {
 
   async get(session: Session, projectId: string): Promise<Schemas["Project"]> {
     try {
-      const project = await this.database.projects.getWithEffectiveMode(
-        session,
-        projectId,
-      );
+      const project = await this.database.projects.get(session, projectId);
       if (!project) throw new ProjectError(404, "not_found");
       return project;
     } catch (error) {
@@ -246,39 +239,7 @@ export class ProjectsService {
         input,
       );
     } catch (error) {
-      return this.translateError(error, session, projectId, "version");
-    }
-  }
-
-  async getPolicy(
-    session: Session,
-    projectId: string,
-  ): Promise<Schemas["Policy"]> {
-    try {
-      const record = await this.database.projects.getPolicy(session, projectId);
-      if (!record) throw new ProjectError(404, "not_found");
-      return buildPolicy(record);
-    } catch (error) {
-      return this.translateError(error, session, projectId, "policyVersion");
-    }
-  }
-
-  async setPolicy(
-    session: Session,
-    projectId: string,
-    idempotencyKey: string,
-    input: Schemas["PolicyUpdate"],
-  ): Promise<Schemas["Policy"]> {
-    try {
-      const record = await this.database.projects.setPolicy(
-        session,
-        projectId,
-        idempotencyKey,
-        input,
-      );
-      return buildPolicy(record);
-    } catch (error) {
-      return this.translateError(error, session, projectId, "policyVersion");
+      return this.translateError(error, session, projectId);
     }
   }
 

@@ -174,8 +174,8 @@ export function useResearchInput(initial?: Workspace) {
       {!file && (
         <small>
           Berkas dibaca di perangkatmu tanpa AI. Hanya teks dan isian yang kamu
-          setujui yang disimpan. Ekstraksi AI bisa dipilih setelah konfirmasi
-          pedoman bila paketmu mendukungnya.
+          setujui yang disimpan. Jika paketmu mendukungnya, kamu bisa memilih
+          ekstraksi AI saat persiapan proyek.
         </small>
       )}
     </div>

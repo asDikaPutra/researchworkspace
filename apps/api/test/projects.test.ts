@@ -60,9 +60,6 @@ test("Projects HTTP controller validates auth, CSRF, headers, input, cursors and
     stage: "explore" as const,
     version: 1,
     archived: false,
-    policyVersion: 1,
-    aiMode: "manual" as const,
-    effectiveMode: "manual" as const,
   };
 
   // 1. Unauthenticated requests rejected with 401 and no-store
@@ -237,7 +234,7 @@ test("Projects HTTP controller validates auth, CSRF, headers, input, cursors and
     nextCursor?: string;
   };
   assert.equal(items.length, 1);
-  assert.equal(items[0]?.effectiveMode, "manual");
+  assert.equal("effectiveMode" in items[0]!, false);
   assert.ok(nextCursor);
 
   const crossUserCursor = await app.inject({

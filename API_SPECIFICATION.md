@@ -29,7 +29,7 @@ API aplikasi berada pada origin yang sama dengan Next.js di `/api/v1`. Hanya jar
 
 Tentukan akun dan tenant dari sesi. Pastikan seluruh ID pada jalur dan isi termasuk proyek tersebut. Dalam transaksi, tetapkan konteks RLS lokal dan gunakan peran runtime tanpa BYPASSRLS. Periksa juga referensi bersarang, termasuk setiap sumber, keputusan dan bagian. Kembalikan 404 seragam untuk objek privat yang tak terjangkau.
 
-**Batas kebijakan.** Proyek baru memakai manual. PUT policy mengirim setelan proyek lengkap dan versi kebijakan dasar. Tanpa pedoman yang dapat diverifikasi, pertahankan manual. Ambil izin paling ketat dari kebijakan institusi, pedoman terkonfirmasi dan mode proyek. Naikkan policyVersion dalam transaksi saat izin berubah. Paket hanya dapat membatasi fitur lebih lanjut.
+**Akses ekstraksi AI.** Server memeriksa kepemilikan proyek, fitur paket, periode kuota, versi ruang kerja dan persetujuan pengiriman teks ke model yang dipilih. Pengguna langsung memilih titik awal setelah membuat proyek.
 
 Semua respons privat memakai Cache-Control no-store. Catat requestId, operationId, kode hasil, ukuran, durasi serta ID tersamar. Samarkan pula parameter pencarian, token, kuki, alamat unduhan dan isi akademik pada log proxy.
 
@@ -132,7 +132,7 @@ POST /internal/v1/jobs/{jobId}/reconcile membutuhkan mandat jobs:reconcile terpi
 
 - **previewProposal** mengikat versi usulan dan muatan persis. Untuk keputusan tampilkan dampak yang sama dengan jalur manual. Token khusus usulan tidak sah di confirmDecision.
 - **resolveProposal** dengan accept membutuhkan versi dan token. Kunci seluruh dasar yang relevan. Terapkan satu tugas, keputusan atau versi naskah beserta jejak asal. Konflik atau pencabutan izin menutup penerapan. Untuk reject, kirim versi tanpa token. Menolak tidak menulis naskah atau memotong saldo lagi.
-- Validasi keluaran mencakup struktur, kutipan, versi, lokasi dan dukungan makna. Tahan seluruh draf bila satu klaim gagal. Setelah perubahan menjadi manual, blokir hasil AI lama. Hanya pengulangan yang dipastikan aman boleh mencoba rute lain, maksimal tiga percobaan total.
+- Validasi keluaran mencakup struktur, kutipan, versi, lokasi dan dukungan makna. Tahan seluruh draf bila satu klaim gagal. Jika akses dicabut, blokir penerapan hasil AI lama. Hanya pengulangan yang dipastikan aman boleh mencoba rute lain, maksimal tiga percobaan total.
 
 ## 07 · Ekspor dan siklus data
 
@@ -162,10 +162,10 @@ Durasi retensi, pengecualian hukum, batas ekspor arsip dan prosedur konfirmasi p
 
 | Tahap | Pekerjaan dan syarat lulus |
 | --- | --- |
-| Fondasi | NestJS, Fastify, Better Auth, sesi, CSRF, validasi JSON Schema, proyek, pedoman dan hak uji. Dua akun dengan empat proyek harus terisolasi termasuk setelah penggunaan ulang koneksi. |
+| Fondasi | NestJS, Fastify, Better Auth, sesi, CSRF, validasi JSON Schema, proyek dan hak paket. Dua akun dengan empat proyek harus terisolasi termasuk setelah penggunaan ulang koneksi. |
 | Revisi manual | Hubungkan save_section dan revise_decision. Tambah versi tugas, tautan bagian, token dampak, catatan idempotensi dan kunci dependensi. Uji dua tab, batal 5/8, konfirmasi 4/8, hasil 5/8. |
 | Pustaka dan ekspor | Karantina, pemindai, objek privat, pekerja, outbox dan masa sewa. Uji pencabutan sumber saat ekstraksi dan sebelum unduhan. Ulangi pesan tanpa menggandakan hasil. |
-| Mentor | Registri prompt, manifest konteks, panggilan alat, usulan berversi dan transaksi persetujuan. Uji mode manual tanpa panggilan AI, dua penyedia dan hasil usang. |
+| Mentor | Registri prompt, manifest konteks, panggilan alat, usulan berversi dan transaksi persetujuan. Uji alur manual tanpa panggilan AI, dua penyedia dan hasil usang. |
 | Kuota dan privasi | Uji dua permintaan untuk satu unit tersisa, unknown lintas periode, rekonsiliasi ganda dan penghapusan saat aktif. Ukur beban dan uji pemulihan. |
 
 ### Bukti saat ini

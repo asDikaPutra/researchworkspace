@@ -189,10 +189,13 @@ def check():
                 (b, decision, uuid4()),
             )
         reserve = "SELECT reserve_ai(%s,%s,%s,'review','abc',1)"
-        with reject(c, "P0001", "action_not_allowed"):
-            one(c, reserve, b, period, uuid4())
+        # The old manual flag no longer blocks a subscribed project. A plan
+        # without drafting still cannot reserve a drafting unit.
+        with c.transaction(force_rollback=True):
+            review = one(c, reserve, b, period, uuid4())
+            assert one(c, "SELECT settle_ai(%s,%s,'failed')", b, review) == "released"
         context(c, actor, a)
-        with reject(c, "P0001", "action_not_allowed"):
+        with reject(c, "P0001", "quota_or_entitlement"):
             one(c, "SELECT reserve_ai(%s,%s,%s,'draft','abc',1)", a, period, uuid4())
         with c.transaction(force_rollback=True):
             review = one(
@@ -225,7 +228,9 @@ def check():
             one(c, "SELECT update_project(%s,%s,1,'Demo','explore',true)", a, uuid4())
         assert one(c, "SELECT count(*) FROM outbox") == 1
         assert one(c, "SELECT settle_ai(%s,%s,'failed')", a, job) == "released"
-        print("PASS DOI, evidence, vector dimensions, AI modes, retry and release")
+        print(
+            "PASS DOI, evidence, vector dimensions, plan permissions, retry and release"
+        )
     with pg.connect() as c:
         context(c, actor, a)
         pending = one(c, reserve, a, period, uuid4())
@@ -243,11 +248,11 @@ def check():
             (a, pending),
         )
         c.execute(
-            "UPDATE riset.projects SET policy_version=2,ai_mode='manual' WHERE id=%s",
-            (a,),
+            "UPDATE riset.subscriptions SET state='cancelled' WHERE id=%s",
+            (sub,),
         )
         context(c, actor, a)
-        with reject(c, "P0001", "policy_changed"):
+        with reject(c, "P0001", "entitlement_changed"):
             one(
                 c,
                 "SELECT settle_ai(%s,%s,'succeeded',jsonb_build_object('result',1))",
@@ -257,11 +262,11 @@ def check():
         assert one(c, "SELECT settle_ai(%s,%s,'stale')", a, pending) == "released"
         c.commit()
         c.execute(
-            "UPDATE riset.projects SET policy_version=3,ai_mode='review' WHERE id=%s",
-            (a,),
+            "UPDATE riset.subscriptions SET state='active' WHERE id=%s",
+            (sub,),
         )
         print(
-            "PASS unresolved provider attempt and policy revocation during processing"
+            "PASS unresolved provider attempt and subscription cancellation during processing"
         )
     gate = Barrier(2)
 

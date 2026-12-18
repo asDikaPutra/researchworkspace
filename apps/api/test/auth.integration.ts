@@ -299,27 +299,13 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
           code: "P0002",
         });
         assert.equal(await projects.update(rani, id, randomUUID(), update), 2);
-        assert.equal(
-          await projects.confirmGuideline(rani, id, randomUUID(), {
-            baseVersion: 1,
-            confirm: true,
-            guideline: {
-              origin: "Fakultas",
-              maximumMode: "review",
-              rules: "Tinjauan saja.",
-            },
-          }),
-          2,
-        );
         assert.deepEqual(await projects.get(rani, id), {
           ...data,
           id,
           name: "Riset",
           stage: "proposal",
           version: 2,
-          policyVersion: 2,
           archived: false,
-          aiMode: "manual",
         });
         await assert.rejects(projects.update(rani, id, randomUUID(), update), {
           message: "stale_version",
@@ -379,9 +365,6 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         ...arifBody,
         id: arifProject.id,
         archived: false,
-        policyVersion: 1,
-        aiMode: "manual",
-        effectiveMode: "manual",
         version: 1,
       });
 
@@ -719,7 +702,6 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         route: "Ollama/fixture",
         consent: true,
         baseVersion: 9,
-        policyVersion: 1,
       };
       const attempt = (
         headers: ReturnType<typeof arifHeaders>,
@@ -745,111 +727,15 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         ).json().routes,
         [],
       );
-      // S1-05: Initial policy is manual with policyVersion 1; foreign user gets 404
-      const initialPolicy = await get(
-        `projects/${arifProject.id}/policy`,
-        googleCookie,
-      );
-      assert.equal(initialPolicy.statusCode, 200);
-      assert.deepEqual(initialPolicy.json(), {
-        policyVersion: 1,
-        aiMode: "manual",
-        effectiveMode: "manual",
-      });
-      assert.equal(
-        (await get(`projects/${arifProject.id}/policy`, emailLogin.cookie))
-          .statusCode,
-        404,
-      );
-
-      // S1-05: Confirming review guideline raises policyVersion, keeps effectiveMode manual without active period
-      const policyKey = randomUUID();
-      const reviewPolicyBody = {
-        baseVersion: 1,
-        aiMode: "review",
-        confirm: true,
-        guideline: {
-          origin: "Pedoman fakultas",
-          maximumMode: "review",
-          rules: "Tinjauan saja.",
-        },
-      };
-      const setPolicyRes = await app.inject({
-        method: "PUT",
-        url: `/api/v1/projects/${arifProject.id}/policy`,
-        headers: arifHeaders(policyKey),
-        payload: reviewPolicyBody,
-      });
-      assert.equal(setPolicyRes.statusCode, 200, setPolicyRes.body);
-      assert.equal(setPolicyRes.json().policyVersion, 2);
-      assert.equal(setPolicyRes.json().aiMode, "review");
-      assert.equal(setPolicyRes.json().effectiveMode, "manual");
-      assert.deepEqual(
-        setPolicyRes.json().guideline,
-        reviewPolicyBody.guideline,
-      );
-      assert.ok(setPolicyRes.json().confirmedAt);
-
-      // Idempotent retry of setPolicy returns 200 without bumping policyVersion
-      const retryPolicy = await app.inject({
-        method: "PUT",
-        url: `/api/v1/projects/${arifProject.id}/policy`,
-        headers: arifHeaders(policyKey),
-        payload: reviewPolicyBody,
-      });
-      assert.equal(retryPolicy.statusCode, 200);
-      assert.equal(retryPolicy.json().policyVersion, 2);
-
-      // Key conflict and stale baseVersion on setPolicy
-      const conflictPolicy = await app.inject({
-        method: "PUT",
-        url: `/api/v1/projects/${arifProject.id}/policy`,
-        headers: arifHeaders(policyKey),
-        payload: { ...reviewPolicyBody, aiMode: "manual" },
-      });
-      assert.equal(conflictPolicy.statusCode, 409);
-      assert.equal(conflictPolicy.json().code, "request_conflict");
-
-      const stalePolicy = await app.inject({
-        method: "PUT",
-        url: `/api/v1/projects/${arifProject.id}/policy`,
-        headers: arifHeaders(),
-        payload: { baseVersion: 1, aiMode: "manual", confirm: true },
-      });
-      assert.equal(stalePolicy.statusCode, 409);
-      assert.equal(stalePolicy.json().code, "stale_version");
-      assert.equal(stalePolicy.json().currentVersion, 2);
-
-      // Loosening aiMode beyond confirmed guideline ceiling is rejected with 403 policy_restricted
-      const loosenPolicy = await app.inject({
-        method: "PUT",
-        url: `/api/v1/projects/${arifProject.id}/policy`,
-        headers: arifHeaders(),
-        payload: { baseVersion: 2, aiMode: "draft", confirm: true },
-      });
-      assert.equal(loosenPolicy.statusCode, 403);
-      assert.equal(loosenPolicy.json().code, "policy_restricted");
-
-      // Foreign user cannot update policy
-      const foreignPolicyPut = await app.inject({
-        method: "PUT",
-        url: `/api/v1/projects/${arifProject.id}/policy`,
-        headers: raniHeaders(),
-        payload: { baseVersion: 2, aiMode: "manual", confirm: true },
-      });
-      assert.equal(foreignPolicyPut.statusCode, 404);
-
-      // Tightening back to manual succeeds and bumps policyVersion to 3
-      const tightenPolicy = await app.inject({
-        method: "PUT",
-        url: `/api/v1/projects/${arifProject.id}/policy`,
-        headers: arifHeaders(),
-        payload: { baseVersion: 2, aiMode: "manual", confirm: true },
-      });
-      assert.equal(tightenPolicy.statusCode, 200);
-      assert.equal(tightenPolicy.json().policyVersion, 3);
-      assert.equal(tightenPolicy.json().aiMode, "manual");
-      assert.equal(tightenPolicy.json().effectiveMode, "manual");
+      const retired = "/api/v1/projects/" + arifProject.id + "/policy";
+      for (const method of ["GET", "PUT"] as const) {
+        const response = await app.inject({
+          method,
+          url: retired,
+          headers: { cookie: googleCookie },
+        });
+        assert.equal(response.statusCode, 404);
+      }
     },
   );
   const tokens = await identity.pool.query(

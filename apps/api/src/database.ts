@@ -18,8 +18,7 @@ export const readinessQuery = `
     AND NOT has_any_column_privilege(current_user, 'riset.projects', 'UPDATE')
     AND has_function_privilege(current_user, 'riset.create_project(uuid,text,text,text,text,text)', 'EXECUTE')
     AND has_function_privilege(current_user, 'riset.update_project(uuid,uuid,integer,text,text,boolean)', 'EXECUTE')
-    AND has_function_privilege(current_user, 'riset.confirm_guideline(uuid,uuid,integer,boolean,text,text,text)', 'EXECUTE')
-    AND has_function_privilege(current_user, 'riset.set_policy(uuid,uuid,integer,text,boolean,text,text,text)', 'EXECUTE')
+    AND NOT has_table_privilege(current_user, 'riset.guidelines', 'SELECT')
     AND to_regprocedure('riset.claim_context_review(uuid,text,text)') IS NOT NULL
     AND to_regprocedure('riset.save_section(uuid,uuid,integer,uuid,jsonb)') IS NOT NULL
     AND EXISTS (SELECT FROM pg_extension WHERE extname = 'vector') AS ready
