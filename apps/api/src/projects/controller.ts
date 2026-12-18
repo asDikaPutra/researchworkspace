@@ -1,3 +1,5 @@
+import { ContextExtractionService } from "./context-extraction.js";
+import { extractionSchema } from "./context-model.js";
 import { changeSchema, initialFields } from "./workspace.js";
 import {
   Catch,
@@ -22,6 +24,18 @@ import { ProjectError, ProjectsService } from "./service.js";
 import type { ProjectProblemCode } from "./service.js";
 
 const titles: Record<ProjectProblemCode, string> = {
+  extraction_blocked:
+    "Ekstraksi AI tidak tersedia untuk pedoman, paket, atau model yang dipilih. Kamu tetap bisa mengisi sendiri.",
+  extraction_failed:
+    "Tidak ada kutipan yang bisa diverifikasi. Periksa teks atau lengkapi konteks secara manual. Kuota tidak terpakai.",
+  extraction_unknown:
+    "Status permintaan belum pasti. Satu unit kuota ditahan untuk pemeriksaan. Jangan kirim ulang.",
+  sensitive_input:
+    "Hapus identitas pribadi, data responden, dan kredensial dari kutipan sebelum melanjutkan.",
+  quota_unavailable:
+    "Kuota tinjauan tidak tersedia. Kamu bisa melanjutkan tanpa AI.",
+  extraction_busy:
+    "Permintaan sedang diproses atau terlalu sering. Tunggu sebentar sebelum mencoba kembali.",
   duplicate_source: "DOI ini sudah ada di pustaka proyek.",
   workspace_changed:
     "Ada perubahan dari sesi lain. Salin suntinganmu sebelum memuat ulang.",
@@ -184,6 +198,8 @@ export class ProjectsController {
   constructor(
     @Inject(Identity) private readonly identity: Identity,
     @Inject(ProjectsService) private readonly projects: ProjectsService,
+    @Inject(ContextExtractionService)
+    private readonly extraction: ContextExtractionService,
   ) {}
 
   private async authenticate(req: FastifyRequest, reply: FastifyReply) {
@@ -269,6 +285,43 @@ export class ProjectsController {
     return reply.code(200).send(project);
   }
 
+  @Get(":projectId/context-extraction")
+  async extractionOptions(
+    @Param("projectId") raw: string,
+    @Req() req: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ) {
+    const session = await this.authenticate(req, reply);
+    const id = uuidSchema.safeParse(raw);
+    if (!id.success) throw new ProjectError(422, "invalid_input");
+    return reply
+      .code(200)
+      .send(await this.extraction.options(session, id.data));
+  }
+  @Post(":projectId/context-extraction")
+  async extractContext(
+    @Param("projectId") raw: string,
+    @Req() req: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ) {
+    const session = await this.authenticate(req, reply);
+    const key = this.assertMutation(req, session);
+    const id = uuidSchema.safeParse(raw),
+      input = extractionSchema.safeParse(req.body);
+    if (!id.success || !input.success)
+      throw new ProjectError(422, "invalid_input");
+    const result = await this.extraction.extract(
+      session,
+      id.data,
+      key,
+      input.data,
+      async () => {
+        const current = await this.identity.session(req.headers.cookie ?? "");
+        return current?.sessionId === session.sessionId && !reply.raw.destroyed;
+      },
+    );
+    return reply.code(200).send(result);
+  }
   @Get(":projectId/workspace")
   async workspace(
     @Param("projectId") raw: string,

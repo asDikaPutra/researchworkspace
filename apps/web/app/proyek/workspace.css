@@ -1415,3 +1415,41 @@ body:has(dialog[open]) {
     padding: 10px;
   }
 }
+.rw dialog.extraction-dialog {
+  width: min(615px, 94vw);
+  overscroll-behavior: contain;
+}
+.rw .extraction-dialog fieldset {
+  gap: 16px;
+}
+.rw .extraction-dialog label.group {
+  align-items: flex-start;
+  font-size: 14px;
+}
+.rw .context-assistant {
+  align-self: flex-start;
+}
+.rw .quote-choice {
+  padding: 14px 16px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.rw .quote-choice:has(input:checked) {
+  border-color: var(--green);
+  background: #f0fbf6;
+}
+.rw .context-quote {
+  font-weight: 600;
+  line-height: 1.55;
+}
+@media (max-width: 550px) {
+  .rw .extraction-dialog > .stack {
+    padding: 16px;
+    gap: 14px;
+  }
+  .rw .extraction-dialog .action {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+}

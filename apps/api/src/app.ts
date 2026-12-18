@@ -20,6 +20,8 @@ import { BillingController } from "./billing/controller.js";
 import { DATABASE_CONFIG, Database } from "./database.js";
 import { ExtractionContract } from "./extraction-contract.js";
 import { ProjectsController } from "./projects/controller.js";
+import { ContextModel } from "./projects/context-model.js";
+import { ContextExtractionService } from "./projects/context-extraction.js";
 import { ProjectsService } from "./projects/service.js";
 
 @Controller("health")
@@ -119,6 +121,8 @@ export async function createApp(
       ? [
           { provide: Identity, useFactory: () => new Identity(config) },
           ProjectsService,
+          ContextModel,
+          ContextExtractionService,
         ]
       : []),
   ];

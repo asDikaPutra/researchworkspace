@@ -236,3 +236,22 @@ export function changeWorkspace(
     { method: "POST", csrf, body, idempotencyKey },
   );
 }
+
+export type ContextExtraction = components["schemas"]["ContextExtraction"];
+export function contextOptions(id: string, signal: AbortSignal) {
+  return apiFetch<components["schemas"]["ContextOptions"]>(
+    "projects/" + encodeURIComponent(id) + "/context-extraction",
+    { signal },
+  );
+}
+export function extractContext(
+  id: string,
+  csrf: string,
+  body: ContextExtraction,
+  idempotencyKey: string,
+) {
+  return apiFetch<components["schemas"]["ResearchContext"]>(
+    "projects/" + encodeURIComponent(id) + "/context-extraction",
+    { method: "POST", csrf, body, idempotencyKey },
+  );
+}

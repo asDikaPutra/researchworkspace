@@ -19,15 +19,17 @@ export function Editor({
   input,
   label,
   clear = false,
+  initiallyDirty = false,
 }: {
   ctx: Context;
   children: ReactNode;
   input: (data: FormData) => Change;
   label: string;
   clear?: boolean;
+  initiallyDirty?: boolean;
 }) {
   const a = useAction();
-  const [dirty, mark] = useState(false);
+  const [dirty, mark] = useState(initiallyDirty);
   useEffect(() => {
     if (!dirty) return;
     function warn(e: BeforeUnloadEvent) {

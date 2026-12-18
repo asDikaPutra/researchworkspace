@@ -194,6 +194,30 @@ def check():
         context(c, actor, a)
         with reject(c, "P0001", "action_not_allowed"):
             one(c, "SELECT reserve_ai(%s,%s,%s,'draft','abc',1)", a, period, uuid4())
+        with c.transaction(force_rollback=True):
+            review = one(
+                c,
+                "SELECT reserve_ai(%s,%s,%s,'review','context-v1:abc',1)",
+                a,
+                period,
+                uuid4(),
+            )
+            claim_review = "SELECT claim_context_review(%s,'Ollama','fixture')"
+            one(c, claim_review, review)
+            with reject(c, "P0001", "request_conflict"):
+                one(c, claim_review, review)
+            assert one(c, "SELECT count(*) FROM outbox WHERE sent_at IS NULL") == 0
+            assert one(c, "SELECT status FROM provider_attempts") == "running"
+            one(
+                c,
+                """SELECT finish_context_review(%s,'succeeded','{"suggestions":{"topic":"UMKM"}}',20,10)""",
+                review,
+            )
+            assert one(c, "SELECT status FROM provider_attempts") == "succeeded"
+            assert c.execute("SELECT reserved,used FROM quota_periods").fetchone() == (
+                0,
+                1,
+            )
         req = uuid4()
         job = one(c, reserve, a, period, req)
         assert job == one(c, reserve, a, period, req)

@@ -951,6 +951,92 @@ paths:
               change:
                 kind: start
                 entry: topic
+  /projects/{projectId}/context-extraction:
+    get:
+      tags: [Proyek]
+      operationId: getContextExtractionOptions
+      summary: Periksa pilihan model dan kuota ekstraksi yang diizinkan
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Pilihan yang boleh ditampilkan untuk proyek ini
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContextOptions'
+              example:
+                routes: [OpenAI/gpt-4.1-mini]
+                policyVersion: 2
+                available: 10
+        '401':
+          $ref: '#/components/responses/Error401'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '503':
+          $ref: '#/components/responses/Error503'
+    post:
+      tags: [Proyek]
+      operationId: extractResearchContext
+      summary: Usulkan kutipan konteks dari teks draf yang disetujui
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/X-CSRF-Token'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContextExtraction'
+            example:
+              text: Penelitian ini menggunakan survei pada sekolah dasar di Bandung.
+              route: OpenAI/gpt-4.1-mini
+              consent: true
+              baseVersion: 0
+              policyVersion: 2
+      responses:
+        '200':
+          description: Usulan terverifikasi. Profil tidak berubah sampai pengguna menyimpan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResearchContext'
+              example:
+                method: survei
+                scope: sekolah dasar di Bandung
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
   /projects/{projectId}/deletion:
     post:
       tags:
@@ -4466,6 +4552,42 @@ components:
             minimum: 1
             maximum: 2147483647
   schemas:
+    ContextOptions:
+      type: object
+      additionalProperties: false
+      required: [routes, policyVersion, available]
+      properties:
+        routes:
+          type: array
+          items:
+            type: string
+        policyVersion:
+          type: integer
+          minimum: 1
+        available:
+          type: integer
+          minimum: 0
+    ContextExtraction:
+      type: object
+      additionalProperties: false
+      required: [route, text, consent, baseVersion, policyVersion]
+      properties:
+        route:
+          type: string
+          maxLength: 140
+        text:
+          type: string
+          minLength: 30
+          maxLength: 12000
+        consent:
+          type: boolean
+          const: true
+        baseVersion:
+          type: integer
+          minimum: 0
+        policyVersion:
+          type: integer
+          minimum: 1
     ResearchContext:
       type: object
       additionalProperties: false

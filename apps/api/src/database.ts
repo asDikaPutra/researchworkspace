@@ -20,6 +20,7 @@ export const readinessQuery = `
     AND has_function_privilege(current_user, 'riset.update_project(uuid,uuid,integer,text,text,boolean)', 'EXECUTE')
     AND has_function_privilege(current_user, 'riset.confirm_guideline(uuid,uuid,integer,boolean,text,text,text)', 'EXECUTE')
     AND has_function_privilege(current_user, 'riset.set_policy(uuid,uuid,integer,text,boolean,text,text,text)', 'EXECUTE')
+    AND to_regprocedure('riset.claim_context_review(uuid,text,text)') IS NOT NULL
     AND to_regprocedure('riset.save_section(uuid,uuid,integer,uuid,jsonb)') IS NOT NULL
     AND EXISTS (SELECT FROM pg_extension WHERE extname = 'vector') AS ready
   FROM pg_roles WHERE rolname = current_user

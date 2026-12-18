@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Art, LineIcon } from "../../art";
 import { ProjectFrame, useAction, type Context } from "../../shell";
 import { MODE_LABELS, type Policy } from "../../api";
-import { useResearchInput } from "../../research-input";
+import { ContextAssistant } from "../../context-assistant";
+import { ContextFields, useResearchInput } from "../../research-input";
 import { PolicyForm } from "../policy";
 const entries = {
   idea: [
@@ -34,7 +35,9 @@ const entries = {
 function Setup({ ctx }: { ctx: Context }) {
   const [policy, confirm] = useState<Policy>();
   const research = useResearchInput(ctx.work);
-  const imported = ctx.work.drafts.some((d) => d.chapter === "Draf awal");
+  const imported = ctx.work.drafts.find((d) => d.chapter === "Draf awal");
+  const [applied, markApplied] = useState(false);
+  const source = imported?.body ?? research.source;
   const [entry, pick] = useState<keyof typeof entries>(
     ctx.work.entry ??
       (imported || new URLSearchParams(location.search).get("jalur") === "draft"
@@ -48,7 +51,7 @@ function Setup({ ctx }: { ctx: Context }) {
   const change = {
     kind: "start" as const,
     entry,
-    ...(canImport ? research.data : {}),
+    ...(canImport || (applied && !ctx.work.entry) ? research.data : {}),
   };
   return (
     <section className="card stack narrow">
@@ -99,6 +102,36 @@ function Setup({ ctx }: { ctx: Context }) {
             <p className="success">
               Draf awal tersimpan. Kamu bisa membukanya di Naskah.
             </p>
+          )}
+          {entry === "draft" &&
+            !ctx.work.entry &&
+            source &&
+            policy.effectiveMode !== "manual" &&
+            !a.busy && (
+              <ContextAssistant
+                key={source.length}
+                ctx={ctx}
+                draft={source}
+                value={research.value}
+                apply={(next) => {
+                  research.apply(next);
+                  markApplied(true);
+                }}
+              />
+            )}
+          {applied && imported && (
+            <fieldset className="stack" disabled={a.busy}>
+              <h2>Konteks riset</h2>
+              <p>
+                Periksa pilihanmu. Perubahan tersimpan saat kamu memilih Mulai
+                riset.
+              </p>
+              <ContextFields
+                value={research.value}
+                change={research.apply}
+                expanded
+              />
+            </fieldset>
           )}
           {a.feedback}
           <div className="spread">

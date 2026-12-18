@@ -174,7 +174,8 @@ export function useResearchInput(initial?: Workspace) {
       {!file && (
         <small>
           Berkas dibaca di perangkatmu tanpa AI. Hanya teks dan isian yang kamu
-          setujui yang disimpan.
+          setujui yang disimpan. Ekstraksi AI bisa dipilih setelah konfirmasi
+          pedoman bila paketmu mendukungnya.
         </small>
       )}
     </div>
@@ -262,6 +263,12 @@ export function useResearchInput(initial?: Workspace) {
   }
   return {
     render,
+    value,
+    apply(next: ResearchContext) {
+      edit(next);
+      toggle(true);
+    },
+    source: file?.text,
     data,
     blocked: busy || (!!file && !reviewed),
     hasFile: !!file,

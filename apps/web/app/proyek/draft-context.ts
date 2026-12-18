@@ -92,7 +92,7 @@ const headings: [Key, RegExp][] = [
   ],
 ];
 const boundary =
-  /^(?:bab\s+[ivx\d]+\b|chapter\s+|daftar |abstrak\b|abstract\b|kata kunci|keywords?|pendahuluan$|tinjauan pustaka|kajian |landasan |hipotesis|kerangka |definisi |sistematika |teknik |instrumen |hasil |pembahasan|kesimpulan|saran$|lampiran|references|introduction|literature review|results|discussion|conclusion|oleh\b|disusun |diajukan |nama\b|nim\b|program studi|fakultas|universitas|pembimbing|penulis\b|author\b|skripsi$|tesis$|proposal( penelitian)?$)/i;
+  /^(?:tujuan penelitian ini\b|bab\s+[ivx\d]+\b|chapter\s+|daftar |abstrak\b|abstract\b|kata kunci|keywords?|pendahuluan$|tinjauan pustaka|kajian |landasan |hipotesis|kerangka |definisi |sistematika |teknik |instrumen |hasil |pembahasan|kesimpulan|saran$|lampiran|references|introduction|literature review|results|discussion|conclusion|oleh\b|disusun |diajukan |nama\b|nim\b|program studi|fakultas|universitas|pembimbing|penulis\b|author\b|skripsi$|tesis$|proposal( penelitian)?$)/i;
 export function detectContext(text: string) {
   const context: ResearchContext = {};
   const tooLong: Key[] = [];
@@ -107,6 +107,10 @@ export function detectContext(text: string) {
     else if (value) context[current] = value;
   }
   const rows = text
+    .replace(
+      /([.!?]) +(?=(?:Tujuan penelitian ini|Judul:|Topik:|Metode:|Rumusan masalah:|Sampel:|Manfaat:))/gi,
+      "$1\n",
+    )
     .split(/\r?\n/)
     .map((s) => s.trim())
     .filter(Boolean);

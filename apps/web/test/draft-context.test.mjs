@@ -44,3 +44,11 @@ test("Unknown and excessive fields remain unset, context excludes unrelated cont
     { topic: "Minat baca" },
   );
 });
+
+test("An inline objective cannot leak into the title", () => {
+  const { context } = detectContext(
+    "Judul: Literasi digital. Tujuan penelitian ini adalah mengukur minat baca. Metode: survei.",
+  );
+  assert.equal(context.title, "Literasi digital.");
+  assert.equal(context.method, "survei.");
+});

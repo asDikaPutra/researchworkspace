@@ -27,6 +27,10 @@ const input = [
   "\\if :upgrade_context",
   read("database/migrations/008_research_context.sql"),
   "\\endif",
+  "SELECT to_regprocedure('riset.claim_context_review(uuid,text,text)') IS NULL AS upgrade_extraction \\gset",
+  "\\if :upgrade_extraction",
+  read("database/migrations/009_context_extraction.sql"),
+  "\\endif",
 ].join("\n");
 if (process.argv.includes("--sql")) {
   process.stdout.write(input);

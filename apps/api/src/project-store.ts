@@ -78,13 +78,14 @@ async function selectEntitlements(
   const sub = subResult.rows[0];
   if (!sub) return { subscription: null, period: null };
   const periodResult = await client.query<{
+    id: string;
     startsAt: string;
     endsAt: string;
     allowance: string;
     reserved: string;
     used: string;
   }>(
-    `SELECT to_char(starts_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "startsAt",
+    `SELECT id,to_char(starts_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "startsAt",
             to_char(ends_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "endsAt",
             allowance::text AS allowance,
             reserved::text AS reserved,
@@ -109,6 +110,7 @@ async function selectEntitlements(
     },
     period: period
       ? {
+          id: period.id,
           startsAt: period.startsAt,
           endsAt: period.endsAt,
           allowance: Number(period.allowance),
@@ -267,6 +269,34 @@ export class ProjectStore {
     } finally {
       client.release(discard);
     }
+  }
+
+  // Only short validation/settlement transactions run here. Never keep a pooled
+  // connection or project lock while waiting on a remote model.
+  contextTransaction<T>(
+    session: Session,
+    id: string,
+    work: (
+      client: PoolClient,
+      policy: PolicyRecord,
+      version: number,
+    ) => Promise<T>,
+  ) {
+    return this.transaction(session, id, async (client) => {
+      await client.query("SELECT riset.lock_workspace()");
+      await client.query(
+        "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+        ["context:" + id],
+      );
+      const policy = await selectActivePolicy(client);
+      if (!policy || policy.archived)
+        throw Object.assign(Error("not_found"), { code: "P0002" });
+      const snapshot = await client.query(
+        "SELECT version FROM riset.workspace WHERE project_id=$1 FOR SHARE",
+        [id],
+      );
+      return work(client, policy, snapshot.rows[0]?.version ?? 0);
+    });
   }
 
   workspace(

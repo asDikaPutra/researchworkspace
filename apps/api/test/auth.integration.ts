@@ -712,6 +712,39 @@ test("Better Auth · registration, sessions, recovery and isolation", async (t) 
         operations: [],
       });
 
+      const extractUrl =
+        "/api/v1/projects/" + arifProject.id + "/context-extraction";
+      const extraction = {
+        text: "Penelitian ini menggunakan survei di Bandung.",
+        route: "Ollama/fixture",
+        consent: true,
+        baseVersion: 9,
+        policyVersion: 1,
+      };
+      const attempt = (
+        headers: ReturnType<typeof arifHeaders>,
+        payload = extraction,
+      ) => app.inject({ method: "POST", url: extractUrl, headers, payload });
+      assert.equal((await attempt(raniHeaders())).statusCode, 404);
+      assert.equal(
+        (await attempt(arifHeaders(), { ...extraction, consent: false }))
+          .statusCode,
+        422,
+      );
+      assert.equal(
+        (await attempt({ ...arifHeaders(), "x-csrf-token": "bad" })).statusCode,
+        403,
+      );
+      assert.equal((await attempt(arifHeaders())).statusCode, 403);
+      assert.deepEqual(
+        (
+          await get(
+            "projects/" + arifProject.id + "/context-extraction",
+            googleCookie,
+          )
+        ).json().routes,
+        [],
+      );
       // S1-05: Initial policy is manual with policyVersion 1; foreign user gets 404
       const initialPolicy = await get(
         `projects/${arifProject.id}/policy`,

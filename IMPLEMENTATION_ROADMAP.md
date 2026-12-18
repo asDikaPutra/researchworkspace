@@ -69,6 +69,7 @@ Rani masuk, membuat proyek S1 tanpa judul final, menyimpan pedoman dan keluar. S
 | S1-04 · API | Setelah 03, implementasikan createProject, listProjects, getProject dan updateProject. Turunkan aktor dari sesi. Uji ID pengguna lain, proyek terarsip dan pengulangan kunci. |
 | S1-05 · Aplikasi | Setelah 04, implementasikan getPolicy, setPolicy dan getEntitlements. Tolak pengaturan yang melonggarkan aturan institusi. Tidak ada periode aktif berarti fitur berbayar tidak tersedia. |
 | S1-06 · Web | Hubungkan U03, A02–A04, I01 dan X03 ke tipe kontrak. Sediakan keadaan kosong, kesalahan isian, sesi habis dan perpindahan proyek tanpa data lama. |
+| S1-06a · Konteks riset | [Ekstraksi opsional](docs/context-extraction.md) setelah konfirmasi pedoman. Periksa kutipan terhadap draf dan simpan hanya pilihan pengguna ke profil. Uji biaya, pengulangan dan pembatalan akses. |
 | S1-07 · QA | Jalankan dua akun, masing-masing dua proyek, melalui HTTP dan browser. Paksa penggunaan ulang koneksi dan respons terlambat. Simpan hasil uji tersamarkan. |
 
 [Sprint 1.1](AUTHENTICATION.md) mencakup rute akun, sesi dan halaman Next.js. Pengujian lokal memakai pesan sintetis dan simulasi Google. [Sprint 1.2](database/README.md) menyediakan transaksi proyek privat. Berikutnya, uji kredensial eksternal secara terpisah di staging sebelum menghubungkan API proyek.

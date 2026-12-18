@@ -10,6 +10,12 @@ import type { ProjectCursor, Session } from "../project-store.js";
 type Schemas = components["schemas"];
 
 export type ProjectProblemCode =
+  | "extraction_blocked"
+  | "extraction_failed"
+  | "extraction_unknown"
+  | "sensitive_input"
+  | "quota_unavailable"
+  | "extraction_busy"
   | "duplicate_source"
   | "workspace_changed"
   | "invalid_request"

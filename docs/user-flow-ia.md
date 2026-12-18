@@ -100,7 +100,7 @@ Alamat di bawah adalah rute tampilan yang diusulkan. **P** mewakili awalan <code
 
 - **Ide atau topik.** Bedakan “Belum tahu” dan topik yang sudah ada. Keduanya masuk E01. Pengguna bertopik dapat langsung memeriksa kelayakan tanpa membuat alternatif baru.
 - **Sumber.** Bawa DOI, PDF atau entri manual ke P01. Simpan pertanyaan eksplorasi jika bukti belum cukup. Sumber boleh disimpan tanpa keputusan.
-- **Draf.** Pilih PDF berteks, DOCX atau TXT di A03 atau saat memilih jalur draf di A04. Isian manual dipertahankan. Periksa usulan bertanda Dari draf, koreksi atau kosongkan, lalu setujui sebelum menyimpan. Teks lengkap dapat disertakan sebagai Draf awal di N01 atau dikecualikan. Jika berkas tak terbaca, pilih berkas lain atau lanjutkan dengan menempel per bagian di N01.
+- **Draf.** Pilih PDF berteks, DOCX atau TXT di A03 atau saat memilih jalur draf di A04. Isian manual dipertahankan. Periksa usulan bertanda Dari draf, koreksi atau kosongkan, lalu setujui sebelum menyimpan. Teks lengkap dapat disertakan sebagai Draf awal di N01 atau dikecualikan. Jika berkas tak terbaca, pilih berkas lain atau lanjutkan dengan menempel per bagian di N01. Setelah izin dikonfirmasi, [ekstraksi AI opsional](context-extraction.md) menawarkan kutipan dari teks pilihan. Persetujuan pengiriman dan persetujuan pengisian profil dilakukan terpisah.
 
 Jika tidak ada topik layak, tawarkan mempersempit objek atau membuat tugas verifikasi akses. Tunda tanpa mengisi keputusan fiktif. Tampilkan kemajuan yang benar saat proyek dibuka kembali.
 

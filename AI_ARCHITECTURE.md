@@ -6,6 +6,8 @@ Satu layanan mengatur bantuan AI dari pemilihan sumber hingga persetujuan mahasi
 
 > Saat Rani menulis bahwa kemudahan penggunaan menyebabkan kenaikan niat pakai di seluruh Indonesia, sumbernya hanya menunjukkan korelasi di satu fakultas. Sekalipun kutipannya tepat, draf tersebut harus ditahan.
 
+**Implementasi Sprint 1** · [Ekstraksi konteks dari draf](docs/context-extraction.md) menggunakan satu panggilan tinjauan sinkron dengan persetujuan mahasiswa, verifikasi kutipan dan kuota. Pekerjaan lain tetap mengikuti rancangan berikut.
+
 ### Keputusan rancangan
 
 | Bagian | Keputusan untuk R1 |

@@ -14,6 +14,7 @@ export type SubscriptionRecord = {
 };
 
 export type QuotaPeriodRecord = {
+  id?: string;
   startsAt: string;
   endsAt: string;
   allowance: number;

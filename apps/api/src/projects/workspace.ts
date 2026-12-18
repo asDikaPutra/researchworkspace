@@ -23,7 +23,7 @@ const chapters = [
   "Metode penelitian",
   "Draf awal",
 ] as const;
-const contextSchema = z.strictObject({
+export const contextSchema = z.strictObject({
   title: text(500).optional(),
   topic: text(500).optional(),
   reason: text(4000).optional(),
